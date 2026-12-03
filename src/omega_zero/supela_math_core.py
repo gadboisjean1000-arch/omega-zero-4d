@@ -34,7 +34,11 @@ class ProofLatticeLevel(IntEnum):
 
 
 def verify_proof_lattice_axioms() -> dict[str, Any]:
-    """Vérifie exhaustivement les axiomes de treillis borné et la borne de Galois sur G0..G4."""
+    """Vérifie exhaustivement les axiomes de treillis borné et la borne d'autorité sur G0..G4.
+
+    Le qualificatif « Galois » ne désigne pas ici une connexion galoisienne : aucune adjonction
+    n'est définie. Voir quarantine/claims/GALOIS.md.
+    """
     elems = tuple(ProofLatticeLevel)
     bottom = ProofLatticeLevel.G0_BRUT
     top = ProofLatticeLevel.G4_SCELLE_LOCAL
@@ -104,7 +108,7 @@ def verify_proof_lattice_axioms() -> dict[str, Any]:
         "partial_order_ok": reflexive and antisymmetric and transitive,
         "lattice_laws_ok": commutative and associative and idempotent and absorptive,
         "bounded_ok": bounded,
-        "galois_authority_monotone": galois_authority_monotone,
+        "authority_bound_monotone": galois_authority_monotone,
         "all_axioms_verified": all_ok,
     }
 
@@ -319,7 +323,7 @@ class SGGv2Metric:
         norm_score = sum(
             (w * x for w, x in zip(self.NORMALIZED_WEIGHTS, components, strict=True)), Fraction(0)
         )
-        order_isomorphism_ok = norm_score == Fraction(5, 6) * raw_score
+        scaling_identity_ok = norm_score == Fraction(5, 6) * raw_score
         simplex_range_ok = Fraction(0) <= norm_score <= Fraction(1)
         return {
             "raw_weights_sum_exact": str(raw_sum_check),
@@ -330,13 +334,14 @@ class SGGv2Metric:
             "sgg_norm_exact": str(norm_score),
             "sgg_norm_float": float(norm_score),
             "order_preserving_scaling_factor": "5/6",
-            "order_isomorphism_verified": order_isomorphism_ok,
+            "scaling_identity_verified": scaling_identity_ok,
+            "order_isomorphism_on_cube_verified": False,
             "simplex_bounds_verified": simplex_range_ok,
             "raw_trace_preserved_without_erasure": raw_sum_check == Fraction(6, 5),
             "metric_verified": (
                 raw_sum_check == Fraction(6, 5)
                 and norm_sum_check == Fraction(1)
-                and order_isomorphism_ok
+                and scaling_identity_ok
                 and simplex_range_ok
             ),
         }
@@ -515,7 +520,8 @@ class GenericThermodynamicStep:
         Système GENERIC couplé non-trivial en dimension 3 : z = (q, p, s),
           E(q,p,s) = 0.5*(q^2 + p^2) + T_0 * s,  S(q,p,s) = s
           L symplectique non-nul + M = (gamma / T_0) * v v^T ⪰ 0 avec v = (0, T_0, -p)^T
-        Garantit L != 0, M != 0, L*grad_S = 0, M*grad_E = 0, dE/dt = 0 et dS/dt = gamma*p^2/T_0 > 0.
+        Garantit L != 0, M != 0, L*grad_S = 0, M*grad_E = 0, dE/dt = 0 et dS/dt = gamma*p^2/T_0.
+        Cette dérivée d'entropie est >= 0 et vaut 0 lorsque p = 0 (l'inégalité stricte universelle est fausse).
         """
         if temperature <= 0.0:
             raise ValueError("La température T_0 doit être strictement positive.")

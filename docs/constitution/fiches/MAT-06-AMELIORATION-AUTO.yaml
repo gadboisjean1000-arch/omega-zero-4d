@@ -11,7 +11,7 @@ auteur_source: "Jean-François Gadbois"
 contribution_ia: "Lien Copilot M365 ↔ Condition C10 & Politique PR #1 / Pages"
 origine: "Copilot M365 (https://m365.cloud.microsoft/chat/conversation/19:b__mSUKbgyV6KrsLScOwey2Ti8-Fa0EFmEGYVZlbgrM1@thread.v2), policies/omega_zero_invariants.rego (C10)"
 date_source: "2026-11-16"
-statut_epistemique: "PROUVÉ"
+statut_epistemique: "FONCTIONNEL_NON_PROUVE"
 portee: "Pipeline C10, promotion GitHub PR #1 → main, activation GitHub Pages"
 conditions:
   - "Décision finale humaine obligatoire (review_human / allow_human_review)"
@@ -46,4 +46,4 @@ conditions_reouverture: "Validation humaine explicite enregistrée pour une opé
 sources:
   - "Copilot M365: https://m365.cloud.microsoft/chat/conversation/19:b__mSUKbgyV6KrsLScOwey2Ti8-Fa0EFmEGYVZlbgrM1@thread.v2"
   - "policies/omega_zero_invariants.rego"
-notes: "Matérialisée directement dans le workflow GitHub Pages strictement manuel (workflow_dispatch)."
+notes: "Déplacé en quarantaine : quarantine/claims/PAGES-WORKFLOW-MANUEL.md (statut : FAUX)"

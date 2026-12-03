@@ -20,7 +20,7 @@ dependances:
   - "MAT-00-XERO-VIDE"
   - "MAT-08-TESTS-PARITE"
 implique: "Catalogue unifié des patterns, métriques MOG-E, pipeline Cuba et grammaire LAS sous statut SUPPORTÉ."
-n_implique_pas: "Un score SGG_v2 non normalisé (somme 1.20) ne constitue pas une métrique calibrée exécutée en Python."
+n_implique_pas: "Déplacé en quarantaine : quarantine/claims/SGG-NON-EXECUTE.md (statut : FAUX)"
 preuves:
   - "M365-SRC-09 : Corpus Unifié v3.0 Parties VII–X et Annexes C, E, F"
 tests:

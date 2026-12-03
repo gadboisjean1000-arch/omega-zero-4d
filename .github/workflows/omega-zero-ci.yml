@@ -21,7 +21,7 @@ jobs:
       - name: Static checks (ruff + mypy + Rule A12 anti-orphans + VR-01..VR-20)
         run: |
           ruff check src/ tests/ scripts/
-          mypy src/ scripts/verify_a12.py scripts/build_encyclopedie.py scripts/vr_compliance_check.py
+          mypy src/ scripts/verify_a12.py scripts/build_encyclopedie.py scripts/vr_compliance_check.py scripts/verify_claims.py
           python scripts/verify_a12.py
           python scripts/vr_compliance_check.py
       - name: Run harness twice to verify deterministic SHA-256 and WORM idempotence
@@ -39,6 +39,7 @@ jobs:
       - name: Run pytest suite and network bus pipeline
         run: |
           pytest -v
+          python scripts/verify_claims.py --check
           omega-network doctor
           omega-network pipeline
 

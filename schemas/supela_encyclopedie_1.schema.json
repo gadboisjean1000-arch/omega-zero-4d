@@ -523,7 +523,12 @@
               "HYPOTHÉTIQUE",
               "INCONNU",
               "CONTRADICTOIRE",
-              "RÉFUTÉ"
+              "RÉFUTÉ",
+              "DEMONTRE",
+              "FONCTIONNEL_NON_PROUVE",
+              "CONJECTURE",
+              "FAUX",
+              "NON_VERIFIABLE"
             ]
           },
           "etat_4d": {

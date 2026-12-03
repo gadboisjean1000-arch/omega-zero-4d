@@ -62,19 +62,13 @@ def render_laws_markdown(doc: dict[str, Any]) -> str:
         "",
         "| Indicateur | Mesure |",
         "|---|---|",
-        f"| Lois formelles vérifiées | **{s['laws_verified']} / {s['laws_total']}** |",
-        (
-            "| Pyramide normative internationale (`wiki.private.law` élevé & corrigé) | "
-            f"`{s['normative_pyramid_verified']}` |"
-        ),
-        (
-            "| Topologie géodésique 4D & ISO 19115 (apports ArcGIS Pro en 0 $ PMU) | "
-            f"`{s['geo_topology_4d_verified']}` |"
-        ),
-        f"| Indécidables Classe A isolés hors clôture binaire | `{s['class_a_isolated']}` |",
-        f"| Bornes discrètes Classe B vérifiées | `{s['class_b_discretized']}` |",
+        f"| Lois au statut DEMONTRE | **{s['laws_verified']} / {s['laws_total']}** |",
+        f"| Pyramide normative (conformité juridique) | {s['normative_pyramid_pointer']} |",
+        f"| Topologie géodésique et ISO 19115 | {s['geo_pointer']} |",
+        "| Classe A (Rice / Gödel / Turing) | Déplacé en quarantaine : quarantine/claims/LAW-12.md (statut : FAUX) |",
+        "| Bornes Classe B | Déplacé en quarantaine : quarantine/claims/LAW-12.md (statut : FAUX) |",
         "",
-        "## 2. Les 12 Lois Formelles Prouvées",
+        "## 2. Les 12 lois et leur statut de vérification",
         "",
         "| ID | Catégorie | Loi | Formule | Statut | Vérifié | Ce qu'elle n'implique pas |",
         "|---|---|---|---|---|---|---|",
@@ -89,7 +83,7 @@ def render_laws_markdown(doc: dict[str, Any]) -> str:
     lines.extend(
         [
             "",
-            "## 3. Pyramide Normative Internationale (`wiki.private.law` élevé & corrigé)",
+            "## 3. Pyramide normative (la conformité juridique revendiquée est en quarantaine)",
             "",
             "| Niveau | Strate | Instruments | Correction & Verrou Supela |",
             "|---|---|---|---|",
@@ -103,7 +97,7 @@ def render_laws_markdown(doc: dict[str, Any]) -> str:
     lines.extend(
         [
             "",
-            "## 4. Topologie Géodésique, Cube 4D & ISO 19115 (Apports ArcGIS Pro en 0 $ PMU)",
+            "## 4. Rectangles EPSG:4326 (revendication géodésique et ISO 19115 en quarantaine)",
             "",
         ]
     )
@@ -292,17 +286,17 @@ def render_laws_html(doc: dict[str, Any]) -> str:
         <span class="badge">SHA-256 : {digest[:16]}…</span>
       </div>
       <div class="kpi-grid">
-        <div class="kpi"><div class="val">{s['laws_verified']} / {s['laws_total']}</div><div class="lbl">Lois formelles exécutées &amp; prouvées</div></div>
-        <div class="kpi"><div class="val">4 Niveaux</div><div class="lbl">Pyramide Internationale L0–L3 (Kelsen)</div></div>
-        <div class="kpi"><div class="val">EPSG:4326</div><div class="lbl">Topologie ArcGIS-like &amp; Cube 4D + ISO 19115</div></div>
-        <div class="kpi"><div class="val">0 non-classifié</div><div class="lbl">4 Classe A isolées · 3 Classe B bornées</div></div>
+        <div class="kpi"><div class="val">{s['laws_verified']} / {s['laws_total']}</div><div class="lbl">Lois au statut DEMONTRE</div></div>
+        <div class="kpi"><div class="val">FAUX</div><div class="lbl">Conformité juridique : quarantaine</div></div>
+        <div class="kpi"><div class="val">AABB</div><div class="lbl">Rectangles EPSG:4326, pas une géodésie ISO</div></div>
+        <div class="kpi"><div class="val">FAUX</div><div class="lbl">Classe A / Classe B : quarantaine</div></div>
       </div>
     </div>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="Sections Supela Is The Laws">
     <div class="wrap" style="display:flex;flex-wrap:wrap;gap:0.5rem;">
-      <button type="button" class="active" data-tab="laws">1. Les 12 Lois Prouvées</button>
+      <button type="button" class="active" data-tab="laws">1. Les 12 lois et leurs statuts</button>
       <button type="button" data-tab="pyramid">2. Pyramide Internationale (wiki.private.law corrigé)</button>
       <button type="button" data-tab="geo">3. Topologie &amp; Cube 4D (ArcGIS Pro 0 $ PMU)</button>
       <button type="button" data-tab="lab">4. Laboratoire Interactif de Réfutation</button>
@@ -327,13 +321,11 @@ def render_laws_html(doc: dict[str, Any]) -> str:
     </section>
 
     <section id="tab-pyramid" class="panel">
-      <h2>Pyramide Normative Internationale · Supela au sommet du droit privé &amp; public</h2>
+      <h2>Pyramide normative — conformité juridique en quarantaine</h2>
       <p class="subtitle">
-        Intègre et corrige les problématiques multi-juridictionnelles (référence
-        <a href="https://wiki.private.law/" target="_blank" rel="noopener">wiki.private.law</a>)
-        en verrouillant la conformité impérative : transparence fiscale CRS/TPS-TVQ, substance économique réelle,
-        non-distribution OSBL (Québec Partie III), Convention de Berne, CVIM (Vienne 1980), Convention de New York (1958)
-        et Droit matériel suisse (CO).
+        Déplacé en quarantaine : quarantine/claims/PYRAMIDE-CONFORME.md (statut : FAUX).
+        Les noms d'instruments (Berne, CVIM 1980, New York 1958, CO suisse, Loi sur les compagnies du Québec)
+        restent une bibliographie. Les drapeaux booléens ne constatent pas une conformité.
       </p>
       <div id="pyramid-tiers" class="pyramid-box"></div>
       <h3>Corrections Supela face au droit privé déclaratif statique</h3>
@@ -346,13 +338,11 @@ def render_laws_html(doc: dict[str, Any]) -> str:
     </section>
 
     <section id="tab-geo" class="panel">
-      <h2>Topologie Géodésique, Cube Spatio-Temporel 4D &amp; ISO 19115 (Apports ArcGIS Pro en 0 $ PMU)</h2>
+      <h2>Rectangles EPSG:4326 — revendication géodésique et ISO 19115 en quarantaine</h2>
       <p class="subtitle">
-        Implémente en Python pur sans licence propriétaire les invariants structurants de
-        <a href="https://doc.esri.com/fr/arcgis-pro/latest/" target="_blank" rel="noopener">ArcGIS Pro</a> :
-        Topologie de géodatabase (<code>MUST_NOT_OVERLAP</code>, <code>MUST_BE_COVERED_BY</code>,
-        <code>MUST_NOT_HAVE_GAPS</code>), Cube Spatio-Temporel 4D, Branch Versioning multi-branches
-        et métadonnées <code>ISO 19115-1 / ISO 19139</code>.
+        Déplacé en quarantaine : quarantine/claims/GEO-ISO-19115.md (statut : FAUX).
+        Le calcul conservé compare des rectangles alignés sur les axes, en degrés, sans métrique géodésique
+        et sans document ISO 19115-3.
       </p>
       <div class="svg-box">
         <svg viewBox="0 0 760 230" width="100%" height="230" role="img" aria-label="Schéma topologique EPSG:4326">
@@ -489,7 +479,7 @@ def render_laws_html(doc: dict[str, Any]) -> str:
           <article class="card">
             <div class="card-head">
               <span class="law-id">${{esc(law.id)}} · ${{esc(law.categorie)}}</span>
-              <span class="badge ${{law.verifie ? "ok" : "warn"}}">${{law.verifie ? "PROUVÉ" : "ÉCHEC"}}</span>
+              <span class="badge ${{law.statut_epistemique === "DEMONTRE" ? "ok" : "warn"}}">${{esc(law.statut_epistemique)}}</span>
             </div>
             <strong>${{esc(law.nom)}}</strong>
             <div class="formula">${{esc(law.formule)}}</div>
@@ -557,7 +547,7 @@ def render_laws_html(doc: dict[str, Any]) -> str:
           <div class="formula">${{esc(JSON.stringify(br.conflicts || []))}}</div>
         </article>
         <article class="card">
-          <div class="card-head"><span class="law-id">MÉTADONNÉES ISO 19115</span><span class="badge info">${{esc(iso.crs)}}</span></div>
+          <div class="card-head"><span class="law-id">MÉTADONNÉES LOCALES (PAS UNE CONFORMITÉ ISO)</span><span class="badge info">${{esc(iso.crs)}}</span></div>
           <div class="meta-line"><strong>Standard :</strong> ${{esc(iso.standard)}}</div>
           <div class="meta-line"><strong>BBOX WGS84 :</strong> <code>${{esc(JSON.stringify(iso.extent_bbox_wgs84))}}</code></div>
           <div class="meta-line"><strong>Lignage SHA-256 :</strong> <code>${{esc((iso.lineage_sha256 || "").slice(0, 24))}}…</code></div>

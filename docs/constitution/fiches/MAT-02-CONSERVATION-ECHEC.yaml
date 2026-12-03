@@ -11,7 +11,7 @@ auteur_source: "Jean-François Gadbois"
 contribution_ia: "Inscription dans REGISTRE_CONTRADICTIONS.json (CONTR-T11)"
 origine: "Copilot M365 (https://m365.cloud.microsoft/chat/conversation/19:b__mSUKbgyV6KrsLScOwey2Ti8-Fa0EFmEGYVZlbgrM1@thread.v2) & Invariant I5"
 date_source: "2026-11-16"
-statut_epistemique: "PROUVÉ"
+statut_epistemique: "FONCTIONNEL_NON_PROUVE"
 portee: "Registre des contradictions, journaux WORM et historiques CI"
 conditions:
   - "Enregistrement immuable (effacement_interdit: true) dans REGISTRE_CONTRADICTIONS.json"

@@ -11,7 +11,7 @@ auteur_source: "Jean-François Gadbois"
 contribution_ia: "Alignement avec TR-14..TR-16 de STATUT_MANQUE.json et cone reopening de protocol.py"
 origine: "Copilot M365 (https://m365.cloud.microsoft/chat/conversation/19:b__mSUKbgyV6KrsLScOwey2Ti8-Fa0EFmEGYVZlbgrM1@thread.v2) & docs/constitution/STATUT_MANQUE.json"
 date_source: "2026-11-16"
-statut_epistemique: "PROUVÉ"
+statut_epistemique: "FONCTIONNEL_NON_PROUVE"
 portee: "Cycle de vie de toute fiche, contradiction, manque ou raccord dans Ω-ZERO"
 conditions:
   - "Traçabilité temporelle M5 conservant la cause de mise en latence et de réouverture"

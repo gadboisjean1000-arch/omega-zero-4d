@@ -29,7 +29,7 @@ Ce document répertorie de manière strictement vérifiable (règles `M3` : *Man
 - **Dépôts GitHub :** `15` (`4` originaux + `11` forks)
 - **Discussions IA / Docs / Notebooks répertoriés :** `54`
 - **Plateformes IA & Navigateurs suivis :** `9`
-- **Fichiers réels dans `omega-zero-4d` :** `207`
+- **Fichiers réels dans `omega-zero-4d` :** `227`
 - **Entrées locales `C:\` / `D:\` importées :** `0`
 
 ## 2. Dictionnaire Terminologique & Conceptuel
@@ -86,7 +86,7 @@ Ce document répertorie de manière strictement vérifiable (règles `M3` : *Man
 | `DICT-048` | **Revue Humaine Obligatoire** | `GOUVERNANCE_ET_NORMES` | `ADMISSIBLE_A_REVUE_HUMAINE` | `VERIFIE_EXECUTEE` | Statut maximal qu'un système automatisé Supela Ω-ZERO peut accorder après 8 paliers et 10 conditions ; aucune promotion autonome sur main. |
 | `DICT-049` | **Loi d'Autorité Bornée** | `GOUVERNANCE_ET_NORMES` | `Autorité(C) ≤ Preuve(C)` | `VERIFIE_EXECUTEE` | Invariant fondamental garantissant qu'aucune hypothèse, score statistique ou delta asynchrone ne reçoit une autorité supérieure à sa preuve vérifiée. |
 | `DICT-050` | **Fraîcheur Probante (15 minutes)** | `GOUVERNANCE_ET_NORMES` | `max_attestation_age_ns = 900000000000` | `VERIFIE_EXECUTEE` | Fenêtre temporelle maximale (900 s) exigée par OPA Rego v1 entre l'horodatage RFC 3339 d'attestation et l'évaluation de gouvernance. |
-| `DICT-051` | **Norme ISO-GDS-2026 & Modules HDR** | `GOUVERNANCE_ET_NORMES` | `ISO-GDS-2026` | `DOCUMENTE_NORMATIF` | Spécification normative dérivée du corpus doctoral GDS = ⟨D, O, A, γ⟩ déclinée en article scientifique et Habilitation à Diriger des Recherches. |
+| `DICT-051` | **Norme ISO-GDS-2026 & Modules HDR** | `GOUVERNANCE_ET_NORMES` | `ISO-GDS-2026` | `DOCUMENTE_NORMATIF` | Déplacé en quarantaine : quarantine/claims/ISO-GDS-2026.md (statut : FAUX) |
 | `DICT-052` | **Architecture 3 Couches (Supela / K3 / Ω)** | `GOUVERNANCE_ET_NORMES` | `INV-SUP-01 / INV-K3 / INV-OMG` | `DOCUMENTE_NORMATIF` | Séparation hiérarchique stricte entre exécution (Supela), orchestration k3s/PowerShell (K3) et oracle de ratification indépendant (Ω). |
 | `DICT-053` | **Xero (𝕏 / Z₀) et le Vide Intact (𝕍)** | `PROJECTION_PI0` | `𝕏 = Z₀ ; 𝕍 ≠ Z₀ ; Z₀ → Sₙ → R → Z₀` | `DOCUMENTE_NORMATIF` | Axiomatique fondamentale du Corpus Unifié v3.0 : Xero (Z₀) est l'état d'initialisation et de retour cyclique (orthogonalité temporelle t=0), distinct du Vide ontologique intact (𝕍) dont toute excitation dérive. |
 | `DICT-054` | **Théorème du Zéro-Intégration (TZI · Extraits Primaires)** | `PROJECTION_PI0` | `I(C,Z₀) ; ΔS=Sₙ-Z₀ ; R(Sₙ)→Z₀ ; ¬∃R(C)→Z₀ ⇒ C∉Corpus ; D(Sₙ,Z₀)=\|\|Sₙ-Z₀\|\|` | `DOCUMENTE_NORMATIF` | Axiome fondateur exigeant que tout cycle intégrable C démarre en Z₀ et retourne à Z₀. Notations explicitement déclarées semi-formelles dans le PDF source en attente de formalisation 1er ordre ou catégories. |
@@ -233,25 +233,25 @@ Voir le registre détaillé [REGISTRE_FORMULES_SUPELA.md](REGISTRE_FORMULES_SUPE
 | ID | Nom | Famille | Objet | Statut | État 4D | Formulation brute |
 |---|---|---|---|---|---|---|
 | `MAT-00-ETAT-FOND` | **État fondamental Supela Sᵢ** | `MATH/00_FONDEMENTS/` | `Formule` | `SUPPORTÉ` | `ACTIF` | `S_i = ⟨P_i, E_i, C_i, K_i⟩` |
-| `MAT-00-MONOTONIE-K` | **Monotonie du registre Kₜ et Reset de C** | `MATH/00_FONDEMENTS/` | `Axiome` | `PROUVÉ` | `ACTIF` | `K_t ⊆ K_{t+1} ; C → ∅` |
-| `MAT-00-PI0` | **Opérateur de Projection Zéro Π₀ et Idempotence** | `MATH/00_FONDEMENTS/` | `Opérateur` | `PROUVÉ` | `ACTIF` | `Π₀(S_t) = {I, P, M, A, H} ; Π₀(Π₀(S_t)) = Π₀(S_t)` |
+| `MAT-00-MONOTONIE-K` | **Monotonie du registre Kₜ et Reset de C** | `MATH/00_FONDEMENTS/` | `Axiome` | `DEMONTRE` | `ACTIF` | `K_t ⊆ K_{t+1} ; C → ∅` |
+| `MAT-00-PI0` | **Opérateur de Projection Zéro Π₀ et Idempotence** | `MATH/00_FONDEMENTS/` | `Opérateur` | `DEMONTRE` | `ACTIF` | `Π₀(S_t) = {I, P, M, A, H} ; Π₀(Π₀(S_t)) = Π₀(S_t)` |
 | `MAT-00-ZERO-INT` | **Théorème du Zéro-Intégration (TZI · Extraits Section 2.1 PDF & Partie IV v3.0)** | `MATH/00_FONDEMENTS/` | `Théorème` | `SUPPORTÉ` | `RÉOUVERT` | `I(C, Z_0) ; ΔS = S_n - Z_0 ; R(S_n) → Z_0 ; ∀C intégrable, ∃R(C) tel que R(C) → Z_0 ; ¬∃R(C) → Z_0 ⇒ C ∉ Corpus ; D(S_n, Z_0) = \|\|ΔS\|\| = \|\|S_n - Z_0\|\|` |
-| `MAT-01-TREILLIS` | **Treillis probatoire G₀ ≺ G₁ ≺ G₂ ≺ G₃ ≺ G₄** | `MATH/01_PREUVES/` | `Opérateur` | `SUPPORTÉ` | `ACTIF` | `G_0 ≺ G_1 ≺ G_2 ≺ G_3 ≺ G_4` |
-| `MAT-01-AUTORITE-BORNEE` | **Loi d'Autorité Bornée par la Preuve** | `MATH/01_PREUVES/` | `Axiome` | `PROUVÉ` | `ACTIF` | `Authority(G) ≤ Proof(G)` |
+| `MAT-01-TREILLIS` | **Treillis probatoire G₀ ≺ G₁ ≺ G₂ ≺ G₃ ≺ G₄** | `MATH/01_PREUVES/` | `Opérateur` | `DEMONTRE` | `ACTIF` | `G_0 ≺ G_1 ≺ G_2 ≺ G_3 ≺ G_4` |
+| `MAT-01-AUTORITE-BORNEE` | **Loi d'Autorité Bornée par la Preuve** | `MATH/01_PREUVES/` | `Axiome` | `DEMONTRE` | `ACTIF` | `Authority(G) ≤ Proof(G)` |
 | `MAT-01-RECURSIVITE-G` | **Récursivité de la garantie G(G) ≤ P et G ⇒ P(G)** | `MATH/01_PREUVES/` | `Invariant` | `INFÉRÉ` | `ACTIF` | `G(G) ≤ P ; G ⇒ P(G)` |
 | `MAT-01-REFLPROB` | **Principe de Réflexivité Probatoire (Hypothétique)** | `MATH/01_PREUVES/` | `Formule` | `HYPOTHÉTIQUE` | `ACTIF` | `∀R : (∀x, R(x) ⇒ Proof(R(x))) ⇒ (R ⇒ SelfTest(R))` |
-| `MAT-02-ETATS-4D` | **Cycle temporel 4D : ACTIF → LATENT → RÉOUVERT → ACTIF** | `MATH/02_STATUTS_4D/` | `Règle` | `PROUVÉ` | `ACTIF` | `ACTIF → LATENT → RÉOUVERT → ACTIF ; explorable ≠ actif` |
-| `MAT-02-CONSERVATION-ECHEC` | **Conservation des échecs adversariaux (Cas T11)** | `MATH/02_STATUTS_4D/` | `Invariant` | `PROUVÉ` | `ACTIF` | `T11 : FAIL antérieur conservé même après PASS ultérieur` |
-| `MAT-02-MANQUE-M` | **Objet Manque M et Règles Déontologiques M1–M5** | `MATH/02_STATUTS_4D/` | `Opérateur` | `PROUVÉ` | `ACTIF` | `M(S_t, G) ⟺ Required(G) \ Available(S_t) ≠ ∅ ; M1..M5 (OPEN ∧ ¬FABRICATE)` |
+| `MAT-02-ETATS-4D` | **Cycle temporel 4D : ACTIF → LATENT → RÉOUVERT → ACTIF** | `MATH/02_STATUTS_4D/` | `Règle` | `FONCTIONNEL_NON_PROUVE` | `ACTIF` | `ACTIF → LATENT → RÉOUVERT → ACTIF ; explorable ≠ actif` |
+| `MAT-02-CONSERVATION-ECHEC` | **Conservation des échecs adversariaux (Cas T11)** | `MATH/02_STATUTS_4D/` | `Invariant` | `FONCTIONNEL_NON_PROUVE` | `ACTIF` | `T11 : FAIL antérieur conservé même après PASS ultérieur` |
+| `MAT-02-MANQUE-M` | **Objet Manque M et Règles Déontologiques M1–M5** | `MATH/02_STATUTS_4D/` | `Opérateur` | `FONCTIONNEL_NON_PROUVE` | `ACTIF` | `M(S_t, G) ⟺ Required(G) \ Available(S_t) ≠ ∅ ; M1..M5 (OPEN ∧ ¬FABRICATE)` |
 | `MAT-03-RESET-STAR` | **Moteur VR-22 (vr22.py), niveaux R0–R5, vitalité Ve et lignée RESET*** | `MATH/03_REVIDAGE_MIGRATION/` | `Opérateur` | `SUPPORTÉ` | `RÉOUVERT` | `vr22.py : P (invariants racines), E (lemmes), C (conjectures), K (mémoire cumulative) ; R0_NOMINAL..R5_ABSOLU ; Cible∈P⇒Refus, Cible∈E⇒R4, Cible∈C⇒R3, Cible∉(P∪E∪C)⇒Erreur, R5⇒Purge(E,C) ; \|K_{t+1}\| > \|K_t\| ; V_e = Valeur / Complexité ≥ 1.0` |
-| `MAT-03-REVIDAGE-LOAD` | **Saturation Load(C) et Revidage Transactionnel (E6 / C09)** | `MATH/03_REVIDAGE_MIGRATION/` | `Métrique` | `PROUVÉ` | `ACTIF` | `Load(C) = max(Bytes, Objects, Edges, Latency) ≥ 0.80 ; PREPARE → VERIFY → COMMIT → CLEAN` |
+| `MAT-03-REVIDAGE-LOAD` | **Saturation Load(C) et Revidage Transactionnel (E6 / C09)** | `MATH/03_REVIDAGE_MIGRATION/` | `Métrique` | `FONCTIONNEL_NON_PROUVE` | `ACTIF` | `Load(C) = max(bytes_ratio, objects_ratio, edges_ratio, latency_ratio) ; seuil 0.80 sur ces rapports. Déplacé en quarantaine : quarantine/claims/LOAD-MAX-BRUT.md (statut : FAUX)` |
 | `MAT-04-HLP` | **Distinction Tridimensionnelle H ≠ L ≠ P** | `MATH/04_DIMENSIONS_H_L_P/` | `Distinction` | `SUPPORTÉ` | `ACTIF` | `H ≠ L ≠ P` |
-| `MAT-05-MERGE-STAR` | **Opérateur Merge* et Invariance d'Ordre (24 Permutations E3)** | `MATH/05_CONFLITS_FUSION/` | `Opérateur` | `PROUVÉ` | `ACTIF` | `Merge*(Δ_π(1)..Δ_π(n)) ∈ {ACCEPTÉ, PARTIEL, CONTESTÉ, ISOLÉ, REFUSÉ}` |
+| `MAT-05-MERGE-STAR` | **Opérateur Merge* et Invariance d'Ordre (24 Permutations E3)** | `MATH/05_CONFLITS_FUSION/` | `Opérateur` | `FAUX` | `ACTIF` | `Merge*(Δ_π(1)..Δ_π(n)) ∈ {ACCEPTÉ, PARTIEL, CONTESTÉ, ISOLÉ, REFUSÉ}` |
 | `MAT-05-CONFLIT-C001` | **Conflit Interdisciplinaire Conservé C-001** | `MATH/05_CONFLITS_FUSION/` | `Contre-exemple` | `CONTRADICTOIRE` | `ACTIF` | `C-001 = {CONFLIT_INTERDISCIPLINAIRE, CONSERVÉ, NON_ACQUISE}` |
-| `MAT-06-AMELIORATION-AUTO` | **Séparation Amélioration ≠ Autorisation** | `MATH/06_RESPONSABILITE_TRANSFO/` | `Règle` | `PROUVÉ` | `ACTIF` | `amélioration ≠ autorisation ; ADMISSIBLE_A_REVUE_HUMAINE` |
+| `MAT-06-AMELIORATION-AUTO` | **Séparation Amélioration ≠ Autorisation** | `MATH/06_RESPONSABILITE_TRANSFO/` | `Règle` | `FONCTIONNEL_NON_PROUVE` | `ACTIF` | `amélioration ≠ autorisation ; ADMISSIBLE_A_REVUE_HUMAINE` |
 | `MAT-06-CHAINE-TRANSFO` | **Chaîne de Transformation H (Source brute undefined · PROMOTION_FORBIDDEN)** | `MATH/06_RESPONSABILITE_TRANSFO/` | `Formule` | `INCONNU` | `RÉOUVERT` | `undefined` |
-| `MAT-07-REWARD-NOT-TRUTH` | **Découplage Récompense IA vs Vérité (GRPO / L=0, ∇L≠0)** | `MATH/07_IA_GRPO/` | `Contre-exemple` | `PROUVÉ` | `ACTIF` | `Reward(x) → Candidate(x) → Preuves(x) → Status(x) ; Reward(x) ⇏ Vérité(x) ; L(θ_old)=0 ∧ ∇_θ L(θ_old)≠0` |
-| `MAT-08-TESTS-PARITE` | **Chaîne de Vérification, Règle A12, GDS/SCT & Parité HTML** | `MATH/08_TESTS/` | `Test` | `PROUVÉ` | `ACTIF` | `JSON canonique → HTML dérivé → contrôle de parité → validation syntaxique ; GDS = ⟨D, O, A, γ⟩ ; F_sign ≠ F_certif` |
+| `MAT-07-REWARD-NOT-TRUTH` | **Découplage Récompense IA vs Vérité (GRPO / L=0, ∇L≠0)** | `MATH/07_IA_GRPO/` | `Contre-exemple` | `DEMONTRE` | `ACTIF` | `Reward(x) → Candidate(x) → Preuves(x) → Status(x) ; Reward(x) ⇏ Vérité(x) ; L(θ_old)=0 ∧ ∇_θ L(θ_old)≠0` |
+| `MAT-08-TESTS-PARITE` | **Chaîne de Vérification, Règle A12, GDS/SCT & Parité HTML** | `MATH/08_TESTS/` | `Test` | `FONCTIONNEL_NON_PROUVE` | `ACTIF` | `JSON canonique → HTML dérivé → contrôle de parité → validation syntaxique ; GDS = ⟨D, O, A, γ⟩ ; F_sign ≠ F_certif` |
 | `MAT-00-XERO-VIDE` | **Axiomatique Xero (𝕏 / Z₀) & Vide Intact (𝕍)** | `MATH/00_FONDEMENTS/` | `Axiome` | `SUPPORTÉ` | `ACTIF` | `𝕏 = Z₀ (orthogonalité temporelle t=0) ; 𝕍 ≠ Z₀ (Vide intact ontologique) ; D1.1–D1.5 ; A0–A4 ; Z₀ → Sₙ → R → Z₀ ; D(Sₙ, Z₀) < θ_critique` |
 | `MAT-01-PRINCIPES-P1-P12` | **Principes Directeurs P1–P12, Échelle N0–N4, Verdicts V1–V4 & IS-01..04** | `MATH/01_PREUVES/` | `Règle` | `SUPPORTÉ` | `ACTIF` | `P1..P12 (P6 Règle d'Or) ; Échelle N0..N4 ; Verdicts V1_VALIDÉ..V4_REJETÉ ; Invariants Structuraux IS-01..IS-04` |
 | `MAT-03-PRZ-V3` | **Protocole Rapporter au Zéro (PRZ v3.0.0) & Reset Gradué N1–N3** | `MATH/03_REVIDAGE_MIGRATION/` | `Opérateur` | `SUPPORTÉ` | `ACTIF` | `PRZ v3.0.0 : Détecter_Dérive → Isoler → Préserver_Traces → Recharger_Z₀ → Vérifier_Retour → Clôturer ; I_{Z₀}(O) ; Reset Niveau 1..3 ; RFC K3` |

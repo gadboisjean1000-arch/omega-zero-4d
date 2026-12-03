@@ -14,9 +14,27 @@ Ce répertoire rassemble les artefacts normatifs, schémas JSON Draft 2020-12, m
 - [MATRICE_CONFORMITE_INSTITUTIONNELLE.md](MATRICE_CONFORMITE_INSTITUTIONNELLE.md) — Matrice d'alignement et de vérification Défense / Gouvernement / International (ISO/NIST/SLSA/NIS2/DORA) / Université (ORCID), sous discipline `mesuré, non proclamé`.
 - [PACK_AUDIT_EXTERNE_ZENODO.md](PACK_AUDIT_EXTERNE_ZENODO.md) — Pack d'audit externe en 10 étapes (`1. Identifier` → `10. Soumettre à décision humaine`) et verrou épistémique de provenance DOI Zenodo (`docs/zenodo-doi-canonical`).
 - [CADRE_DIRECTEUR_OSBL_VALORISATION.md](CADRE_DIRECTEUR_OSBL_VALORISATION.md) — Cadre directeur d'ingénierie, de gouvernance corporative OSBL (Loi sur les compagnies du Québec, Partie III), socle TCB minimal et contrat-cadre *Strictum Jus*.
-- [LOIS_PROUVEES_SUPELA.json](LOIS_PROUVEES_SUPELA.json) — Manifeste JSON canonique scellé SHA-256 du module complet *Supela Is The Laws* (12 lois prouvées, pyramide normative internationale `wiki.private.law` corrigée, topologie 4D ArcGIS Pro 0 $ PMU & ISO 19115).
+- [LOIS_PROUVEES_SUPELA.json](LOIS_PROUVEES_SUPELA.json) — Manifeste JSON du module *Supela Is The Laws* avec le statut réel de chaque loi.
 - [LOIS_PROUVEES_SUPELA.md](LOIS_PROUVEES_SUPELA.md) — Synthèse Markdown auditable du module *Supela Is The Laws*.
-- [LOIS_PROUVEES_SUPELA.html](LOIS_PROUVEES_SUPELA.html) — Page Web interactive autonome (0 CDN, 0 $ PMU) exposant les 12 lois prouvées, la pyramide internationale, la topologie géodésique 4D et 5 simulateurs de réfutation en direct.
+- [LOIS_PROUVEES_SUPELA.html](LOIS_PROUVEES_SUPELA.html) — Page Web interactive autonome (0 CDN, 0 $ PMU). Les affirmations retirées sont en quarantaine ; la page reste le source de `lois-prouvees.html`.
+- [VERIFICATION_REPORT.md](../VERIFICATION_REPORT.md) — Rapport français de vérification (affirmation, emplacement, statut, preuve).
+- [quarantine/README.md](../../quarantine/README.md) — Quarantaine : rien n'est effacé, les statuts y sont expliqués.
+- [quarantine/verbatim/LIGNES_RETIREES.md](../../quarantine/verbatim/LIGNES_RETIREES.md) — Copie intégrale des lignes retirées du vivant, hors snapshots des lois.
+- [quarantine/snapshots/LOIS_PROUVEES_SUPELA.md](../../quarantine/snapshots/LOIS_PROUVEES_SUPELA.md) — Copie intacte du manifeste Markdown avant reclassement.
+- [quarantine/snapshots/LOIS_PROUVEES_SUPELA.json](../../quarantine/snapshots/LOIS_PROUVEES_SUPELA.json) — Copie intacte du manifeste JSON avant reclassement.
+- [quarantine/claims/LAW-12.md](../../quarantine/claims/LAW-12.md) — Classe A / Classe B (`FAUX`).
+- [quarantine/claims/GALOIS.md](../../quarantine/claims/GALOIS.md) — Appellation « borne de Galois » (`FAUX`).
+- [quarantine/claims/SGG-ISOMORPHISME.md](../../quarantine/claims/SGG-ISOMORPHISME.md) — Isomorphisme d'ordre du cube (`FAUX`).
+- [quarantine/claims/SGG-NON-EXECUTE.md](../../quarantine/claims/SGG-NON-EXECUTE.md) — « SGG non exécuté » (`FAUX`).
+- [quarantine/claims/GENERIC-ENTROPIE-STRICTE.md](../../quarantine/claims/GENERIC-ENTROPIE-STRICTE.md) — Entropie strictement positive (`FAUX`).
+- [quarantine/claims/PYRAMIDE-CONFORME.md](../../quarantine/claims/PYRAMIDE-CONFORME.md) — Conformité juridique (`FAUX`).
+- [quarantine/claims/GEO-ISO-19115.md](../../quarantine/claims/GEO-ISO-19115.md) — Géodésie et ISO 19115 (`FAUX`).
+- [quarantine/claims/GDS-REGO-ABSENT.md](../../quarantine/claims/GDS-REGO-ABSENT.md) — Rego GDS absent (`FAUX`).
+- [quarantine/claims/MERGE-RESULTAT-IDENTIQUE.md](../../quarantine/claims/MERGE-RESULTAT-IDENTIQUE.md) — Invariance d'état Merge* (`FAUX`).
+- [quarantine/claims/LOAD-MAX-BRUT.md](../../quarantine/claims/LOAD-MAX-BRUT.md) — Max brut de Load (`FAUX`).
+- [quarantine/claims/ISO-GDS-2026.md](../../quarantine/claims/ISO-GDS-2026.md) — Intitulé ISO-GDS-2026 (`FAUX`).
+- [quarantine/claims/PAGES-WORKFLOW-MANUEL.md](../../quarantine/claims/PAGES-WORKFLOW-MANUEL.md) — Pages strictement manuel (`FAUX`).
+- [quarantine/claims/NORMES-PROUVE.md](../../quarantine/claims/NORMES-PROUVE.md) — Cellules « prouvé » de la matrice (`FONCTIONNEL_NON_PROUVE`).
 - [INTEGRATION_GIT_COLA_SUPELA.md](INTEGRATION_GIT_COLA_SUPELA.md) — Intégration souveraine de [`git-cola`](https://github.com/git-cola/git-cola) (DAG Git, staging par bloc, signature GPG/SSH, actions `guitool.*` 0 $ PMU sous séparation propre `Apache-2.0` / `GPL-2.0`).
 - [INTEGRATION_AZURE_FUNCTIONS_SUPELA.md](INTEGRATION_AZURE_FUNCTIONS_SUPELA.md) — Intégration serverless lecture seule compatible [`microsoft/vscode-azurefunctions`](https://github.com/microsoft/vscode-azurefunctions) (Python v2, OIDC sans secret, 0 dépendance propriétaire).
 - [PLAN_4D_OMEGA_ZERO_ESC_01.md](PLAN_4D_OMEGA_ZERO_ESC_01.md) — Spécification complète corrigée ($\Pi_0$, 7 statuts du Manque, 8 paliers `E0..E7`, 10 conditions `C01..C10`, `Load(C)`, revidage transactionnel).
@@ -63,7 +81,7 @@ Ce répertoire rassemble les artefacts normatifs, schémas JSON Draft 2020-12, m
 - `src/omega_zero/pcep.py` — Moteur PCEP (9 familles de codage évolutif à preuve conservée, registre `A_PROUVER`, enveloppe `EN_ATTENTE_SIGNATURE`).
 - `src/omega_zero/serverless_laws_handler.py` — Adaptateur HTTP serverless agnostique lecture seule (Azure Functions Python v2 / local HTTP) exposant `/api/supela/health`, `/api/supela/laws` et `/api/supela/laws/web`.
 - `src/omega_zero/sovereign_net.py` — Noyau inhérent souverain (`ZERO-STATE-01`, `ZERO-AGENT-01`, `SUP-NORM-NET-01/1.0`, `SovereignSearchQuery` Ed25519, Anti-EaaS et topologies).
-- `src/omega_zero/supela_laws.py` — Module exécutable *Supela Is The Laws* (12 lois prouvées, tri-état `IntegrityStatus`, frontières `C≠P≠V≠A`, dégel, `ReversibleAppendOnlyLedger` SQLite, pyramide normative multi-juridictions et topologie géodésique 4D / ISO 19115).
+- `src/omega_zero/supela_laws.py` — Module exécutable *Supela Is The Laws* (statuts `DEMONTRE` ou quarantaine, tri-état `IntegrityStatus`, frontières `C≠P≠V≠A`, dégel, `ReversibleAppendOnlyLedger` SQLite, rectangles EPSG:4326).
 - `src/omega_zero/supela_math_core.py` — Noyau mathématique unifié (`MAT-00..MAT-08`, thermodynamique GENERIC $\dot{E}=0, \dot{S}\ge 0$ et séparation honnête `A_PROUVER`).
 - `src/omega_zero/supela_runtime.py` — Système nerveux exécutable Supela v0.2 (`SupelaLocalBridge` v0.1 `L0` + `SupelaRuntime` v0.2 `L1`–`L7`, cycle contradiction-révision `generation + 1`, ratification `Jean-François Gadbois` et réouverture).
 - `src/omega_zero/vr_compliance.py` — Auditeur déterministe `VR-01..VR-20` (`verify_vr_compliance`).
@@ -84,7 +102,8 @@ Ce répertoire rassemble les artefacts normatifs, schémas JSON Draft 2020-12, m
 - `tests/test_multi_engine_bench.py` — Tests du Banc multi-moteurs Supela (non-vote, divergence, `SUPELA_EN_DÉFAUT`, schéma Draft 2020-12 et MCP).
 - `tests/test_pcep.py` — Tests PCEP (9 familles, auto-révocation, transport multi-référentiels, autorité calculée, schéma Draft 2020-12, MCP et CLI `pcep-prepare`).
 - `tests/test_sovereign_net.py` — Tests `SupelaInherentCore` (`EMPTY_SHA`, `audit_trail` réel), `SovereignSearchQuery` (regex + Ed25519), topologies, MCP et CLI `sovereign-verify`.
-- `tests/test_supela_laws.py` — Suite complète de tests positifs et négatifs *Supela Is The Laws* (12 lois, triggers SQLite append-only, pyramide internationale, topologie `EPSG:4326`, parité JSON/HTML/JS 0-CDN).
+- `tests/test_supela_laws.py` — Suite de tests *Supela Is The Laws* (statuts réels, triggers SQLite, rectangles `EPSG:4326`, parité JSON/HTML/JS 0-CDN).
+- `tests/test_claim_verification.py` — La commande `scripts/verify_claims.py --check` reproduit le rapport.
 - `tests/test_citation_and_audit_package.py` — Validation YAML/CFF v1.2.0 (`CITATION.cff`), blocage fail-closed des placeholders DOI Zenodo, vérification des 10 étapes d'audit externe et du workflow Fulcio/OIDC Release.
 - `tests/test_supela_math_core.py` — Tests du noyau mathématique unifié (`MAT-00..MAT-08`, GENERIC $\dot{E}=0, \dot{S}\ge 0$, validation humaine et CLI `math-eval`).
 - `tests/test_supela_runtime_v02.py` — Tests du Système Nerveux Supela Runtime v0.2 (`L0`–`L7`, `schemas/supela-state.schema.json`, blocage hors dépôt et commandes non autorisées, falsification registre SHA-256, refus auto-ratification IA, contradiction/révision `G1→G2`, réouverture et 11 outils MCP `supela_*`).
@@ -129,6 +148,7 @@ Ce répertoire rassemble les artefacts normatifs, schémas JSON Draft 2020-12, m
 - `scripts/build_proven_laws_web.py` — Générateur déterministe JSON / Markdown / Page Web HTML5 autonome (`LOIS_PROUVEES_SUPELA.html`, contrôle parité SHA-256 & syntaxe JS).
 - `scripts/setup_git_cola_supela.ps1` — Configurateur local non invasif des actions `guitool.*` Supela dans `git-cola` (écriture exclusive dans `.git/config`).
 - `scripts/verify_a12.py` — Vérificateur anti-orphelins et cohérence croisée JSON/Rego/Markdown (Règle A12).
+- `scripts/verify_claims.py` — Preuves SymPy, contre-exemples et contrôle du rapport `docs/VERIFICATION_REPORT.md`.
 - `scripts/vr_compliance_check.py` — Point d'entrée CLI du vérificateur déterministe `VR-01..VR-20`.
 - `scripts/verify_a12.ps1` — Enveloppe PowerShell pour la vérification A12.
 - `scripts/install_into_excited_meitner.ps1` — Script PowerShell de déploiement et vérification SHA-256 vers `C:\Users\Group\Documents\antigravity\excited-meitner`.

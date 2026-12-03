@@ -11,7 +11,7 @@ auteur_source: "Jean-François Gadbois"
 contribution_ia: "Cross-référencement Copilot M365 ↔ OPA Rego v1 ↔ protocol.py"
 origine: "Copilot M365 + policies/omega_zero_invariants.rego + src/omega_zero/projection.py"
 date_source: "2026-11-16"
-statut_epistemique: "PROUVÉ"
+statut_epistemique: "DEMONTRE"
 portee: "Totalité de l'écosystème Supela Ω-ZERO (C01..C10, Rego, HTML, Collecteur)"
 conditions:
   - "Comparaison ordinale authority_level ≤ evidence_level appliquée avant toute promotion"
