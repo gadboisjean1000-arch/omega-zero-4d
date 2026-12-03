@@ -1108,7 +1108,7 @@
       {
         "chemin": ".github/workflows/pages-encyclopedie.yml",
         "categorie": ".github",
-        "taille_octets": 3146
+        "taille_octets": 4285
       },
       {
         "chemin": ".github/workflows/release-provenance-zenodo.yml",
@@ -1208,7 +1208,7 @@
       {
         "chemin": "docs/constitution/INDEX_CONSTITUTION.md",
         "categorie": "docs",
-        "taille_octets": 31770
+        "taille_octets": 31873
       },
       {
         "chemin": "docs/constitution/INTEGRATION_AZURE_FUNCTIONS_SUPELA.md",
