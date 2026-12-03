@@ -1,10 +1,13 @@
 name: pages-encyclopedie
 
-# Workflow préparé pour GitHub Pages : publication manuelle uniquement
-# afin de garder strictement séparés :
-#   1) la trace versionnée (docs/constitution/ENCYCLOPEDIE_DICTIONNAIRE.html)
-#   2) la surface de consultation (GitHub Pages après activation explicite)
+# Publication GitHub Pages de la surface de consultation, distincte de la
+# trace versionnée sous docs/constitution/ :
+#   - push sur main : reconstruction sans clic « Run workflow »
+#   - workflow_dispatch : publication manuelle conservée
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -49,6 +52,8 @@ jobs:
           cp docs/constitution/supela-dictionnaire-encyclopedie-1.json _site/supela-dictionnaire-encyclopedie-1.json
           cp docs/constitution/REGISTRE_CONTRADICTIONS.json _site/REGISTRE_CONTRADICTIONS.json
           cp docs/constitution/REGISTRE_PROVENANCE_M365.json _site/REGISTRE_PROVENANCE_M365.json
+          test -s _site/index.html
+          test -s _site/lois-prouvees.html
       - name: Upload artifact GitHub Pages
         uses: actions/upload-pages-artifact@v3
         with:
@@ -62,6 +67,29 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # cancel-in-progress reste false : un déploiement Pages en cours n'est pas
+      # interrompu. Un workflow_dispatch sur un SHA plus ancien peut donc se
+      # terminer après le push de main. On ne publie que si ce SHA est encore
+      # la pointe de main au moment du déploiement.
+      - name: Ne publier que la pointe courante de main
+        id: tip
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tip="$(gh api "repos/${GITHUB_REPOSITORY}/commits/main" --jq .sha)"
+          if [ -z "$tip" ]; then
+            echo "Lecture de la pointe de main impossible ; déploiement refusé."
+            exit 1
+          fi
+          if [ "$GITHUB_SHA" = "$tip" ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+            echo "Pointe de main confirmée ($tip)."
+          else
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+            echo "Déploiement ignoré : $GITHUB_SHA n'est pas la pointe de main ($tip)."
+          fi
       - name: Deploy to GitHub Pages
         id: deployment
+        if: steps.tip.outputs.deploy == 'true'
         uses: actions/deploy-pages@v4
