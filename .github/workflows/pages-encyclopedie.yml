@@ -1,10 +1,13 @@
 name: pages-encyclopedie
 
-# Workflow préparé pour GitHub Pages : publication manuelle uniquement
-# afin de garder strictement séparés :
-#   1) la trace versionnée (docs/constitution/ENCYCLOPEDIE_DICTIONNAIRE.html)
-#   2) la surface de consultation (GitHub Pages après activation explicite)
+# Publication GitHub Pages de la surface de consultation, distincte de la
+# trace versionnée sous docs/constitution/ :
+#   - push sur main : reconstruction sans clic « Run workflow »
+#   - workflow_dispatch : publication manuelle conservée
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -49,6 +52,8 @@ jobs:
           cp docs/constitution/supela-dictionnaire-encyclopedie-1.json _site/supela-dictionnaire-encyclopedie-1.json
           cp docs/constitution/REGISTRE_CONTRADICTIONS.json _site/REGISTRE_CONTRADICTIONS.json
           cp docs/constitution/REGISTRE_PROVENANCE_M365.json _site/REGISTRE_PROVENANCE_M365.json
+          test -s _site/index.html
+          test -s _site/lois-prouvees.html
       - name: Upload artifact GitHub Pages
         uses: actions/upload-pages-artifact@v3
         with:
