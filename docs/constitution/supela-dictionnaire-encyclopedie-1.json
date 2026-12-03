@@ -60,7 +60,7 @@
     "depots_github_forks": 11,
     "discussions_ia_google_docs": 54,
     "plateformes_ia_navigateurs": 9,
-    "fichiers_omega_zero_4d": 200,
+    "fichiers_omega_zero_4d": 207,
     "notebooks_colab": 4,
     "documents_drive_indexes": 494,
     "disques_locaux_suivis": 2,
@@ -1086,6 +1086,11 @@
         "taille_octets": 800
       },
       {
+        "chemin": ".dockerignore",
+        "categorie": "root",
+        "taille_octets": 201
+      },
+      {
         "chemin": ".editorconfig",
         "categorie": "root",
         "taille_octets": 304
@@ -1124,6 +1129,11 @@
         "chemin": "CITATION.cff",
         "categorie": "root",
         "taille_octets": 1750
+      },
+      {
+        "chemin": "Dockerfile",
+        "categorie": "root",
+        "taille_octets": 499
       },
       {
         "chemin": "GEMINI.md",
@@ -1178,7 +1188,7 @@
       {
         "chemin": "docs/constitution/ENCYCLOPEDIE_DICTIONNAIRE.html",
         "categorie": "docs",
-        "taille_octets": 320268
+        "taille_octets": 320845
       },
       {
         "chemin": "docs/constitution/ENCYCLOPEDIE_DICTIONNAIRE.md",
@@ -1198,7 +1208,7 @@
       {
         "chemin": "docs/constitution/INDEX_CONSTITUTION.md",
         "categorie": "docs",
-        "taille_octets": 30801
+        "taille_octets": 31770
       },
       {
         "chemin": "docs/constitution/INTEGRATION_AZURE_FUNCTIONS_SUPELA.md",
@@ -1458,7 +1468,7 @@
       {
         "chemin": "docs/constitution/supela-dictionnaire-encyclopedie-1.json",
         "categorie": "docs",
-        "taille_octets": 174538
+        "taille_octets": 175381
       },
       {
         "chemin": "omega.ps1",
@@ -1473,7 +1483,7 @@
       {
         "chemin": "pyproject.toml",
         "categorie": "root",
-        "taille_octets": 1462
+        "taille_octets": 1504
       },
       {
         "chemin": "reports/PCEP-NETWORK-SIGN-READY.json",
@@ -1569,6 +1579,11 @@
         "chemin": "reports/theses_orcid_0009/theses_orcid_0009.bib",
         "categorie": "reports",
         "taille_octets": 2138
+      },
+      {
+        "chemin": "requirements.txt",
+        "categorie": "root",
+        "taille_octets": 79
       },
       {
         "chemin": "runtime/init_omega_vault.ps1",
@@ -1763,7 +1778,7 @@
       {
         "chemin": "src/omega_zero/__init__.py",
         "categorie": "src",
-        "taille_octets": 6669
+        "taille_octets": 7004
       },
       {
         "chemin": "src/omega_zero/attestation.py",
@@ -1826,6 +1841,11 @@
         "taille_octets": 9935
       },
       {
+        "chemin": "src/omega_zero/server.py",
+        "categorie": "src",
+        "taille_octets": 13498
+      },
+      {
         "chemin": "src/omega_zero/serverless_laws_handler.py",
         "categorie": "src",
         "taille_octets": 5549
@@ -1834,6 +1854,11 @@
         "chemin": "src/omega_zero/sovereign_net.py",
         "categorie": "src",
         "taille_octets": 12437
+      },
+      {
+        "chemin": "src/omega_zero/supela_agent_ready_engine.py",
+        "categorie": "src",
+        "taille_octets": 15197
       },
       {
         "chemin": "src/omega_zero/supela_laws.py",
@@ -1911,6 +1936,11 @@
         "taille_octets": 15460
       },
       {
+        "chemin": "tests/test_agent_ready_engine.py",
+        "categorie": "tests",
+        "taille_octets": 6985
+      },
+      {
         "chemin": "tests/test_citation_and_audit_package.py",
         "categorie": "tests",
         "taille_octets": 5601
@@ -1969,6 +1999,11 @@
         "chemin": "tests/test_second_domain_example.py",
         "categorie": "tests",
         "taille_octets": 3020
+      },
+      {
+        "chemin": "tests/test_server.py",
+        "categorie": "tests",
+        "taille_octets": 14157
       },
       {
         "chemin": "tests/test_sovereign_net.py",

@@ -84,6 +84,14 @@ from .sovereign_net import (
     TransportVector,
     run_sovereign_net_self_check,
 )
+from .supela_agent_ready_engine import (
+    AgentCallReceipt,
+    AgentPolicyViolation,
+    SupelaAgentRuntime,
+    ToolSpec,
+    ToolVerificationProof,
+    build_default_runtime,
+)
 from .supela_laws import (
     DiscreteClassBBounds,
     FourBoundaryGate,
@@ -142,6 +150,8 @@ __all__ = [
     "REPORTED_M365_ARTIFACTS",
     "TRANSPORT_PROFILES",
     "AccessibilityMode",
+    "AgentCallReceipt",
+    "AgentPolicyViolation",
     "AttestationSigner",
     "AuthorityLevel",
     "AutoRevocationTransition",
@@ -227,6 +237,7 @@ __all__ = [
     "SovereignNetReport",
     "SovereignSearchQuery",
     "SpaceTimeJurisdictionBin",
+    "SupelaAgentRuntime",
     "SupelaAuthorityError",
     "SupelaGRPOBridge",
     "SupelaGuardKernel",
@@ -238,6 +249,8 @@ __all__ = [
     "SupelaStateTuple",
     "ThawConditionGate",
     "ThreeDimensionalSeparation",
+    "ToolSpec",
+    "ToolVerificationProof",
     "TransitionError",
     "TransportProfile",
     "TransportVector",
@@ -249,6 +262,7 @@ __all__ = [
     "WormTamperError",
     "WormVault",
     "ZeroState",
+    "build_default_runtime",
     "build_pcep_network_envelope",
     "evaluate_sensor_integrity",
     "handle_supela_http_request",
