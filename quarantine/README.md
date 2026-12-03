@@ -20,6 +20,7 @@ Le contenu démontré reste à sa place, avec le statut `DEMONTRE`.
 
 - `quarantine/snapshots/LOIS_PROUVEES_SUPELA.md` et `.json` : copie du manifeste *avant* reclassement (verdict `CONFORME_AU_PERIMETRE_FORMALISE`, 12/12 « prouvées »).
 - `quarantine/claims/` : chaque affirmation déplacée, avec le texte d'origine, le statut et la raison.
+- `quarantine/verbatim/LIGNES_RETIREES.md` : chaque ligne retirée du vivant, hors les deux snapshots des lois déjà complets.
 
 La page `docs/constitution/LOIS_PROUVEES_SUPELA.html` continue d'exister et d'être copiée vers `lois-prouvees.html` par le workflow Pages. Elle affiche les statuts réels, pas le verdict de conformité retiré.
 

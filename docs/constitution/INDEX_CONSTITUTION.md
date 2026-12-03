@@ -19,6 +19,7 @@ Ce répertoire rassemble les artefacts normatifs, schémas JSON Draft 2020-12, m
 - [LOIS_PROUVEES_SUPELA.html](LOIS_PROUVEES_SUPELA.html) — Page Web interactive autonome (0 CDN, 0 $ PMU). Les affirmations retirées sont en quarantaine ; la page reste le source de `lois-prouvees.html`.
 - [VERIFICATION_REPORT.md](../VERIFICATION_REPORT.md) — Rapport français de vérification (affirmation, emplacement, statut, preuve).
 - [quarantine/README.md](../../quarantine/README.md) — Quarantaine : rien n'est effacé, les statuts y sont expliqués.
+- [quarantine/verbatim/LIGNES_RETIREES.md](../../quarantine/verbatim/LIGNES_RETIREES.md) — Copie intégrale des lignes retirées du vivant, hors snapshots des lois.
 - [quarantine/snapshots/LOIS_PROUVEES_SUPELA.md](../../quarantine/snapshots/LOIS_PROUVEES_SUPELA.md) — Copie intacte du manifeste Markdown avant reclassement.
 - [quarantine/snapshots/LOIS_PROUVEES_SUPELA.json](../../quarantine/snapshots/LOIS_PROUVEES_SUPELA.json) — Copie intacte du manifeste JSON avant reclassement.
 - [quarantine/claims/LAW-12.md](../../quarantine/claims/LAW-12.md) — Classe A / Classe B (`FAUX`).

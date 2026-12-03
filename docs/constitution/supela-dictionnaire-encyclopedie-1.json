@@ -60,7 +60,7 @@
     "depots_github_forks": 11,
     "discussions_ia_google_docs": 54,
     "plateformes_ia_navigateurs": 9,
-    "fichiers_omega_zero_4d": 226,
+    "fichiers_omega_zero_4d": 227,
     "notebooks_colab": 4,
     "documents_drive_indexes": 494,
     "disques_locaux_suivis": 2,
@@ -1168,7 +1168,7 @@
       {
         "chemin": "docs/VERIFICATION_REPORT.md",
         "categorie": "docs",
-        "taille_octets": 11530
+        "taille_octets": 38470
       },
       {
         "chemin": "docs/constitution/BANC_MULTI_MOTEURS_SUPELA.md",
@@ -1193,7 +1193,7 @@
       {
         "chemin": "docs/constitution/ENCYCLOPEDIE_DICTIONNAIRE.html",
         "categorie": "docs",
-        "taille_octets": 322947
+        "taille_octets": 323053
       },
       {
         "chemin": "docs/constitution/ENCYCLOPEDIE_DICTIONNAIRE.md",
@@ -1213,7 +1213,7 @@
       {
         "chemin": "docs/constitution/INDEX_CONSTITUTION.md",
         "categorie": "docs",
-        "taille_octets": 34051
+        "taille_octets": 34218
       },
       {
         "chemin": "docs/constitution/INTEGRATION_AZURE_FUNCTIONS_SUPELA.md",
@@ -1473,7 +1473,7 @@
       {
         "chemin": "docs/constitution/supela-dictionnaire-encyclopedie-1.json",
         "categorie": "docs",
-        "taille_octets": 178068
+        "taille_octets": 178212
       },
       {
         "chemin": "omega.ps1",
@@ -1493,7 +1493,7 @@
       {
         "chemin": "quarantine/README.md",
         "categorie": "quarantine",
-        "taille_octets": 1601
+        "taille_octets": 1729
       },
       {
         "chemin": "quarantine/claims/GALOIS.md",
@@ -1569,6 +1569,11 @@
         "chemin": "quarantine/snapshots/LOIS_PROUVEES_SUPELA.md",
         "categorie": "quarantine",
         "taille_octets": 6644
+      },
+      {
+        "chemin": "quarantine/verbatim/LIGNES_RETIREES.md",
+        "categorie": "quarantine",
+        "taille_octets": 256932
       },
       {
         "chemin": "reports/PCEP-NETWORK-SIGN-READY.json",
@@ -1858,7 +1863,7 @@
       {
         "chemin": "scripts/verify_claims.py",
         "categorie": "scripts",
-        "taille_octets": 29567
+        "taille_octets": 50494
       },
       {
         "chemin": "scripts/vr_compliance_check.py",
