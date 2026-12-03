@@ -11,7 +11,7 @@ auteur_source: "Jean-François Gadbois (Supela Ω-ZERO)"
 contribution_ia: "Spécification Draft 2020-12 & tests Hypothesis"
 origine: "DEFINITION_P0_PROJECTION.json & src/omega_zero/projection.py"
 date_source: "2026-11-16"
-statut_epistemique: "PROUVÉ"
+statut_epistemique: "DEMONTRE"
 portee: "Noyau central de projection locale/cloud sans perte ni fabrication"
 conditions:
   - "Conservation obligatoire des 5 composantes I, P, M, A, H"

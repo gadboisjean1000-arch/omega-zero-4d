@@ -25,7 +25,9 @@ $$\Pi_0 \circ \Pi_0 = \Pi_0, \qquad \forall S_t \in \mathcal{S},\ \Pi_0(\Pi_0(S_
 
 ---
 
-## 2. Treillis Probatoire Complet $(G, \preceq)$ et Borne de Galois (`MAT-01` & `MAT-06`)
+## 2. Treillis Probatoire Complet $(G, \preceq)$ et borne d'autorité (`MAT-01` & `MAT-06`)
+
+> Déplacé en quarantaine : `quarantine/claims/GALOIS.md` (statut : `FAUX`). Il n'y a pas de connexion de Galois.
 
 ### Théorème 2.1 (Structure de treillis borné)
 L'échelle probatoire ordonnée $G = \{G_0, G_1, G_2, G_3, G_4\}$ munie de l'ordre total strict
@@ -40,7 +42,7 @@ vérifie simultanément :
 2. **Monotonie :** $\pi(x) \le \pi(y) \implies \alpha(\pi(x), r) \le \alpha(\pi(y), r)$ ;
 3. **Indépendance vis-à-vis du score d'amélioration (`C10`) :** pour tout score $\sigma \in \mathbb{R}$, $\partial \alpha / \partial \sigma = 0$ (`amélioration ≠ autorisation`).
 
-*Vérification exécutable :* `verify_proof_lattice_axioms()` contrôle exhaustivement les $5^3 = 125$ triplets de $G^3$ (ordre partiel, commutativité, associativité, idempotence, absorption, bornage et monotonie de Galois).
+*Vérification exécutable :* `verify_proof_lattice_axioms()` contrôle exhaustivement les $5^3 = 125$ triplets de $G^3$ (ordre partiel, commutativité, associativité, idempotence, absorption, bornage et monotonie de l'autorité). Statut : `DEMONTRE`.
 
 ---
 
@@ -84,7 +86,7 @@ soumise aux **7 conditions structurelles simultanées** :
 ### Système canonique couplé non-trivial 3D (Oscillateur amorti + bain thermique)
 Pour $z = (q, p, s)$, $E(z) = \frac{1}{2}(q^2 + p^2) + T_0 s$ ($T_0 > 0$), $S(z) = s$ et friction $\gamma > 0$ :
 $$L = \begin{pmatrix} 0 & 1 & 0 \\ -1 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix} \neq 0, \qquad M = \frac{\gamma}{T_0} v v^\top = \gamma \begin{pmatrix} 0 & 0 & 0 \\ 0 & T_0 & -p \\ 0 & -p & p^2/T_0 \end{pmatrix} \succeq 0 \quad \text{avec } v = \begin{pmatrix} 0 \\ T_0 \\ -p \end{pmatrix}.$$
-Ce système vérifie l'identité de Jacobi ($L$ constante), $L \neq 0$, $M \neq 0$, $M \succeq 0$, $L\nabla S = 0$, $M\nabla E = 0$, $\dot{E} = 0$ identiquement et $\dot{S} = \gamma p^2 / T_0 > 0$ strictement.
+Ce système vérifie l'identité de Jacobi ($L$ constante), $L \neq 0$, $M \neq 0$, $M \succeq 0$, $L\nabla S = 0$, $M\nabla E = 0$, $\dot{E} = 0$ identiquement et $\dot{S} = \gamma p^2 / T_0 \ge 0$. Déplacé en quarantaine : `quarantine/claims/GENERIC-ENTROPIE-STRICTE.md` (statut : `FAUX`) pour l'inégalité stricte universelle, fausse en $p = 0$. L'implication en dimension finie est `DEMONTRE`.
 
 *Vérification exécutable :* `GenericThermodynamicStep.canonical_3d_damped_oscillator()` + réfutations de matrices indéfinies dans `tests/test_supela_math_core.py`.
 
@@ -96,7 +98,7 @@ Dans le *Corpus Unifié v3.0*, la formule brute est :
 $$\mathrm{SGG}_{\mathrm{raw}}(A, V, \text{É}, T, M) = \frac{1}{4}A + \frac{3}{10}V + \frac{3}{10}\text{É} + \frac{3}{20}T + \frac{1}{5}M, \qquad \sum_{k=1}^5 w_k = \frac{6}{5} = 1{,}20.$$
 Conformément à `CONTR-Z0-TENSION` et `H ≠ L ≠ P`, cette pondération brute est **conservée intacte**. Sa projection canonique sur le simplexe $\Delta^4 = \{w' \in \mathbb{R}_{\ge 0}^5 : \sum w'_k = 1\}$ est définie en arithmétique rationnelle exacte (`fractions.Fraction`) par :
 $$\mathrm{SGG}_{\mathrm{norm}} = \frac{5}{6}\mathrm{SGG}_{\mathrm{raw}} = \frac{5}{24}A + \frac{1}{4}V + \frac{1}{4}\text{É} + \frac{1}{8}T + \frac{1}{6}M, \qquad \sum_{k=1}^5 w'_k = 1.$$
-**Propriété :** comme $\frac{5}{6} > 0$, l'application $\mathrm{SGG}_{\mathrm{raw}} \mapsto \mathrm{SGG}_{\mathrm{norm}}$ est un **isomorphisme d'ordre strict** sur $[0,1]^5$ et garantit $\mathrm{SGG}_{\mathrm{norm}} \in [0, 1]$.
+**Propriété démontrée :** $\mathrm{SGG}_{\mathrm{norm}} = \frac{5}{6}\mathrm{SGG}_{\mathrm{raw}}$ et, pour des composantes dans $[0,1]$, $\mathrm{SGG}_{\mathrm{norm}} \in [0, 1]$. Déplacé en quarantaine : `quarantine/claims/SGG-ISOMORPHISME.md` (statut : `FAUX`) pour l'isomorphisme d'ordre du cube $[0,1]^5$.
 
 *Vérification exécutable :* `SGGv2Metric` dans [`src/omega_zero/supela_math_core.py`](../../src/omega_zero/supela_math_core.py).
 
@@ -116,7 +118,7 @@ $$\mathrm{SGG}_{\mathrm{norm}} = \frac{5}{6}\mathrm{SGG}_{\mathrm{raw}} = \frac{
 ## 7. Contre-Exemple Analytique GRPO (`MAT-07`) & Invariance d'Ordre `Merge*` (`MAT-05`)
 
 1. **Découplage perte / gradient GRPO :** sur la politique softmax à $\mu = 1, \beta = 0$, au point $\theta = \theta_{\mathrm{old}}$ le ratio de vraisemblance vaut $\rho_i(\theta_{\mathrm{old}}) = 1$ et $\sum_{i=1}^G \hat{A}_i = 0$, d'où $L_{\mathrm{GRPO}}(\theta_{\mathrm{old}}) = 0$, alors que le gradient analytique $\frac{\partial L}{\partial \theta_j} = -\frac{1}{G}\sum_{i=1}^G \hat{A}_i(\delta_{ij} - p_j) \neq 0$ (vérifié à $< 10^{-7}$ par différences finies centrées dans `SupelaGRPOBridge.analyze_zero_loss_nonzero_grad` et désormais appelé directement par `run_supela_math_unification()`).
-2. **Invariance d'ordre `Merge*` (généralisation à $S_n$ pour tout $n \ge 1$) :** lorsque la fusion de deltas compatibles opère comme un demi-treillis commutatif associatif idempotent augmenté d'un état absorbant conservé $\bot_{\mathrm{conflit}}$ (cas `C-001`), le résultat est invariant sous l'ensemble du groupe symétrique $S_n$ ($n!$ permutations), généralisant la vérification exhaustive des $4! = 24$ permutations (`E3`, `tests/test_properties_hypothesis.py`).
+2. **Lemme (opération commutative) :** une opération binaire commutative et associative est invariante par permutation de ses arguments. Ce lemme est `DEMONTRE`. Il ne s'applique pas à l'historique de `merge_delta`. Déplacé en quarantaine : `quarantine/claims/MERGE-RESULTAT-IDENTIQUE.md` (statut : `FAUX`).
 
 ---
 
@@ -124,10 +126,10 @@ $$\mathrm{SGG}_{\mathrm{norm}} = \frac{5}{6}\mathrm{SGG}_{\mathrm{raw}} = \frac{
 
 | Domaine mathématique | Statut exécutable local | Borne ouverte conservée (`A_PROUVER`) |
 |---|---|---|
-| `MAT-00` ($\Pi_0$, $K_t \subseteq K_{t+1}$, $C \to \emptyset$) | ✅ Prouvé (`pytest` + `Hypothesis`) | `OPEN-02:Theoreme_du_Vide_General_A_PROUVER` |
-| `MAT-01` (Treillis $G_0..G_4$, 125 triplets, Galois) | ✅ Prouvé (`verify_proof_lattice_axioms`) | `OPEN-01:Validite_Universelle_A_PROUVER` |
-| `VR-Fractal-Ω` (Moyenne harmonique pondérée & gendarmes) | ✅ Prouvé (`FractalScaleAggregation`) | Convergence sur graphes dynamiques ouverts |
-| `GENERIC n-D` ($L^\top=-L, M^\top=M\succeq 0, \dot{E}=0, \dot{S}\ge 0$) | ✅ Prouvé (`GenericThermodynamicStep`, 2D & 3D) | Extension EDP/Kružkov/GKSL en dimension infinie |
-| `MAT-08` (`SGG_v2` brut $6/5$ + simplexe exact $5/6$) | ✅ Prouvé (`SGGv2Metric`, `Fraction`) | Calibration empirique terrain |
-| `MAT-07` (`L=0 \land \nabla L \neq 0` analytique + DF) | ✅ Prouvé (`SupelaGRPOBridge`) | Garantie hors distribution sur politiques profondes |
-| `MAT-00-ZERO-INT` (`MetricResetContraction` Banach) | 🟡 Modèle formel candidat vérifié | `CONTR-Z0-TENSION` conservée ouverte |
+| `MAT-00` ($\Pi_0$, $K_t \subseteq K_{t+1}$, $C \to \emptyset$) | `DEMONTRE` (`pytest` + égalité du dataclass) | `OPEN-02:Theoreme_du_Vide_General_A_PROUVER` |
+| `MAT-01` (Treillis $G_0..G_4$, 125 triplets, borne d'autorité) | `DEMONTRE` (`verify_proof_lattice_axioms`) | `OPEN-01:Validite_Universelle_A_PROUVER` |
+| `VR-Fractal-Ω` (Moyenne harmonique pondérée et gendarmes) | `DEMONTRE` (`FractalScaleAggregation`, SymPy) | Convergence sur graphes dynamiques ouverts |
+| `GENERIC n-D` ($L^\top=-L, M^\top=M\succeq 0, \dot{E}=0, \dot{S}\ge 0$) | `DEMONTRE` en dimension finie | Extension EDP/Kružkov/GKSL en dimension infinie (`NON_VERIFIABLE` ici) |
+| `MAT-08` (`SGG_v2` brut $6/5$ + simplexe exact $5/6$) | `DEMONTRE` (`SGGv2Metric`, `Fraction`) | Calibration empirique terrain (`NON_VERIFIABLE`) |
+| `MAT-07` (`L=0 \land \nabla L \neq 0` analytique + DF) | `DEMONTRE` pour la politique jouet | Politiques profondes : `NON_VERIFIABLE` |
+| `MAT-00-ZERO-INT` (borne scalaire $k^*$) | `DEMONTRE` pour la suite géométrique ; identification à Supela : `CONJECTURE` | `CONTR-Z0-TENSION` conservée ouverte |

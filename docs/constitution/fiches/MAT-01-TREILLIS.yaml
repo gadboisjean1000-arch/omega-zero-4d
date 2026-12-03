@@ -11,7 +11,7 @@ auteur_source: "Jean-François Gadbois"
 contribution_ia: "Extraction Copilot M365 + création fiche encyclopédique dédiée"
 origine: "Corpus conversationnel Copilot M365 (exigence de fiche dédiée)"
 date_source: "2026-11-16"
-statut_epistemique: "SUPPORTÉ"
+statut_epistemique: "DEMONTRE"
 portee: "Évaluation des garanties et raccordements candidats dans Supela Ω-ZERO"
 conditions:
   - "Chaque niveau G_k requiert ses critères vérifiés sans saut arbitraire"

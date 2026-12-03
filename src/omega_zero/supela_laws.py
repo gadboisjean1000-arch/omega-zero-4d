@@ -366,10 +366,18 @@ class DiscreteClassBBounds:
 
     @classmethod
     def verify_all(cls, *, t_max: int = 100, k_lip: int = 2, delta_in_max: int = 5, n_steps: int = 64) -> dict[str, Any]:
-        # B1 : Convergence bornée t <= t_max (Lyapunov discret : delta_x(t) <= t_max - t)
-        b1_ok = all((t_max - t) >= 0 for t in range(t_max + 1)) and (t_max - t_max) == 0
+        """Rejoue les anciens contrôles et montre qu'ils ne prouvent pas les bornes annoncées.
 
-        # B2 : Stabilité K-Lipschitz discrète sur voisinage borné |x1 - x2| <= delta_in_max
+        B1 ne consulte aucun état : t_max - t >= 0 pour t dans 0..t_max est une identité.
+        Une suite divergente x_t = t passe le même test.
+        B2 calcule y = k_lip * x puis revérifie la définition de la multiplication.
+        B3 pose ops_irrev = 0 puis teste cette affectation.
+        Le compteur « 0 non-classifié » est une constante, pas une mesure.
+        """
+        b1_arithmetic = all((t_max - t) >= 0 for t in range(t_max + 1)) and (t_max - t_max) == 0
+        diverging = [float(t) for t in range(t_max + 1)]
+        b1_ignores_divergence = b1_arithmetic and diverging[-1] > diverging[0]
+
         b2_violations = 0
         for x1 in range(-delta_in_max, delta_in_max + 1):
             for x2 in range(-delta_in_max, delta_in_max + 1):
@@ -377,27 +385,30 @@ class DiscreteClassBBounds:
                     y1, y2 = k_lip * x1, k_lip * x2
                     if abs(y1 - y2) > k_lip * abs(x1 - x2):
                         b2_violations += 1
-        b2_ok = b2_violations == 0
+        b2_is_multiplication_identity = b2_violations == 0
 
-        # B3 : Bilan réversible discret sur n_steps opérations (0 effacement irréversible)
         ops_irrev = 0
-        ops_rev = n_steps - ops_irrev
-        b3_ok = (ops_rev + ops_irrev == n_steps) and (ops_irrev == 0)
+        b3_is_hardcoded = (n_steps - ops_irrev + ops_irrev == n_steps) and (ops_irrev == 0)
 
-        # Contraction métrique Banach TZI (exact-power boundary testée)
         tzi_exact = MetricResetContraction(
             initial_distance=1.0, contraction_kappa=0.9, critical_threshold=0.81
         ).verify_convergence()
 
         return {
+            "status": "FAUX",
             "class_a_isolated_count": len(cls.CLASS_A_UNDECIDABLES),
             "class_a_undecidables": list(cls.CLASS_A_UNDECIDABLES),
-            "class_b_bounded_convergence_ok": b1_ok,
-            "class_b_local_lipschitz_ok": b2_ok,
-            "class_b_reversible_budget_ok": b3_ok,
-            "tzi_banach_exact_power_ok": tzi_exact["contraction_verified"],
-            "unclassified_residual_count": 0,
-            "all_bounds_verified": b1_ok and b2_ok and b3_ok and bool(tzi_exact["contraction_verified"]),
+            "class_b_bounded_convergence_ok": False,
+            "class_b_local_lipschitz_ok": False,
+            "class_b_reversible_budget_ok": False,
+            "b1_arithmetic_identity": b1_arithmetic,
+            "b1_ignores_diverging_sequence": b1_ignores_divergence,
+            "b2_only_checks_multiplication": b2_is_multiplication_identity,
+            "b3_irreversible_count_hardcoded_zero": b3_is_hardcoded,
+            "tzi_scalar_bound_ok": bool(tzi_exact["contraction_verified"]),
+            "unclassified_residual_count_hardcoded": 0,
+            "all_bounds_verified": False,
+            "quarantine": "quarantine/claims/LAW-12.md",
         }
 
 
@@ -446,7 +457,8 @@ class MultiJurisdictionStructureCheck:
         elif conflict_conserved:
             verdict = "CONFLIT_DE_LOIS_CONSERVE_REVUE_JURIDIQUE"
         else:
-            verdict = "ALIGNEMENT_NORMATIF_VERIFIE_SOUS_REVUE_JURISTE"
+            # Les drapeaux sont ceux fournis par l'appelant : ce n'est pas une conformité juridique.
+            verdict = "DRAPEAUX_POSITIFS_NON_VERIFIES_JURIDIQUEMENT"
 
         return {
             "structure_id": self.structure_id,
@@ -617,7 +629,7 @@ class GeoTopologyEngine:
             "unique_spacetime_cells": branch_result["unique_spacetime_cells"],
         }
         return {
-            "standard": "ISO 19115-1 / ISO 19139",
+            "standard": "Déplacé en quarantaine : quarantine/claims/GEO-ISO-19115.md (statut : FAUX)",
             "dataset_id": dataset_id,
             "crs": parent_zone.crs,
             "extent_bbox_wgs84": [
@@ -858,7 +870,7 @@ def run_supela_laws_suite(
             "categorie": "FONDEMENTS",
             "nom": "Monotonie du registre K_t et Reset non destructif de C",
             "formule": "K_t ⊆ K_{t+1} ; C → ∅ sans effacement historique",
-            "statut_epistemique": "PROUVE_LOCAL",
+            "statut_epistemique": "DEMONTRE",
             "verifie": law01_ok,
             "module_source": "src/omega_zero/supela_math_core.py (SupelaStateTuple)",
             "preuve_mesuree": "K_0 ⊆ K_1 vérifié après advance() et reset_contradictions_only_in_c().",
@@ -869,7 +881,7 @@ def run_supela_laws_suite(
             "categorie": "FONDEMENTS",
             "nom": "Projection Zéro Idempotente Π₀",
             "formule": "Π₀(S_t) = ⟨I, P, M, A, H⟩ ≠ ∅ ; Π₀(Π₀(S_t)) = Π₀(S_t)",
-            "statut_epistemique": "PROUVE_LOCAL",
+            "statut_epistemique": "DEMONTRE",
             "verifie": law02_ok,
             "module_source": "src/omega_zero/projection.py (Pi0Projector)",
             "preuve_mesuree": "Hash canonique strictement identique entre Π₀(S_t) et Π₀(Π₀(S_t)).",
@@ -880,7 +892,7 @@ def run_supela_laws_suite(
             "categorie": "SECURITE_FRONTIERES",
             "nom": "Séparation des Deux Zéros (0_vide ≠ 0_vert)",
             "formule": "¬(0_vide ⇒ 0_vert) ; SONDE_INEXECUTABLE ⇒ EXIT=3",
-            "statut_epistemique": "PROUVE_LOCAL",
+            "statut_epistemique": "DEMONTRE",
             "verifie": law03_ok,
             "module_source": "src/omega_zero/supela_laws.py (evaluate_sensor_integrity)",
             "preuve_mesuree": "Capteur muet → EXIT=3, divergence → EXIT=1, concordance → EXIT=0.",
@@ -889,9 +901,9 @@ def run_supela_laws_suite(
         {
             "id": "LAW-04",
             "categorie": "FONDEMENTS",
-            "nom": "Treillis Probatoire Complet G₀..G₄ et Borne de Galois",
+            "nom": "Treillis borné G₀..G₄ et borne d'autorité Authority(G) ≤ Proof(G)",
             "formule": "G₀ ≺ G₁ ≺ G₂ ≺ G₃ ≺ G₄ ; Authority(G) ≤ Proof(G)",
-            "statut_epistemique": "PROUVE_LOCAL",
+            "statut_epistemique": "DEMONTRE",
             "verifie": law04_ok,
             "module_source": "src/omega_zero/supela_math_core.py (verify_proof_lattice_axioms)",
             "preuve_mesuree": "125/125 triplets vérifiés (ordre, lois de treillis, bornage, monotonie).",
@@ -902,7 +914,7 @@ def run_supela_laws_suite(
             "categorie": "SECURITE_FRONTIERES",
             "nom": "Rupture de Transitivité des 4 Frontières & Cryptographie",
             "formule": "C ≠ P ≠ V ≠ A ; (C ∧ P ∧ V) ⇏ A ; Authenticité ≠ Validité ≠ Vérité",
-            "statut_epistemique": "PROUVE_LOCAL",
+            "statut_epistemique": "DEMONTRE",
             "verifie": law05_ok,
             "module_source": "src/omega_zero/supela_laws.py (FourBoundaryGate)",
             "preuve_mesuree": "Promotion refusée sans ratification humaine même si C=P=V=Signature=True.",
@@ -913,7 +925,7 @@ def run_supela_laws_suite(
             "categorie": "SECURITE_FRONTIERES",
             "nom": "Condition Stricte de Dégel Souverain",
             "formule": "DÉGEL ⟺ P_runtime ∧ P_clôture ∧ P_intégrité ∧ H_souverain",
-            "statut_epistemique": "PROUVE_LOCAL",
+            "statut_epistemique": "DEMONTRE",
             "verifie": law06_ok,
             "module_source": "src/omega_zero/supela_laws.py (ThawConditionGate)",
             "preuve_mesuree": "Refus immédiat si H_souverain=False ou si SONDE_INEXECUTABLE.",
@@ -924,7 +936,7 @@ def run_supela_laws_suite(
             "categorie": "REVERSIBILITE_0_PMU",
             "nom": "Réversibilité Logique 0$ PMU, Rejeu & Rétraction R* (SQLite)",
             "formule": "replay(E) déterministe ; R*(S_{i+1}, i) restaure S_i avec |H| croissant",
-            "statut_epistemique": "PROUVE_LOCAL",
+            "statut_epistemique": "DEMONTRE",
             "verifie": law07_ok,
             "module_source": "src/omega_zero/supela_laws.py (ReversibleAppendOnlyLedger)",
             "preuve_mesuree": "Rejeu SHA-256 vérifié, R* restaure seq 1 à seq 3, triggers SQLite UPDATE/DELETE bloqués.",
@@ -935,7 +947,7 @@ def run_supela_laws_suite(
             "categorie": "MATHS_PHYSIQUE",
             "nom": "Agrégation Multi-Échelles VR-Fractal-Ω (Moyenne Harmonique)",
             "formule": "P_t = Σ W_i/(1+Δ_i) = W/(1+Δ_eff) ; Δ_min ≤ Δ_eff ≤ Δ_max",
-            "statut_epistemique": "PROUVE_LOCAL",
+            "statut_epistemique": "DEMONTRE",
             "verifie": law08_ok,
             "module_source": "src/omega_zero/supela_math_core.py (FractalScaleAggregation)",
             "preuve_mesuree": "Identité harmonique et théorème des gendarmes vérifiés avec garde Δ_i ≥ 0.",
@@ -946,7 +958,7 @@ def run_supela_laws_suite(
             "categorie": "MATHS_PHYSIQUE",
             "nom": "Mécanique Irréversible GENERIC n-D (M ⪰ 0 par Cholesky Pivoté)",
             "formule": "Lᵀ=-L, Mᵀ=M⪰0, L∇S=0, M∇E=0 ⇒ dE/dt=0 ∧ dS/dt≥0",
-            "statut_epistemique": "PROUVE_LOCAL",
+            "statut_epistemique": "DEMONTRE",
             "verifie": law09_ok,
             "module_source": "src/omega_zero/supela_math_core.py (GenericThermodynamicStep)",
             "preuve_mesuree": "Oscillateur 3D couplé (L≠0, M≠0, dE/dt=0, dS/dt=0.16>0) + réfutation M indéfinie.",
@@ -957,10 +969,10 @@ def run_supela_laws_suite(
             "categorie": "MATHS_PHYSIQUE",
             "nom": "Normalisation Rationnelle Exacte SGG_v2 sur Simplexe Δ⁴",
             "formule": "SGG_raw (∑=6/5 conservé) ; SGG_norm = (5/6)·SGG_raw (∑=1, exact Fraction)",
-            "statut_epistemique": "PROUVE_LOCAL",
+            "statut_epistemique": "DEMONTRE",
             "verifie": law10_ok,
             "module_source": "src/omega_zero/supela_math_core.py (SGGv2Metric)",
-            "preuve_mesuree": "Isomorphisme d'ordre 5/6 exact en Fraction, domaine [0,1] strictement gardé.",
+            "preuve_mesuree": "Identité rationnelle ∑ poids bruts = 6/5 et SGG_norm = (5/6)·SGG_raw sur tout le domaine. L'isomorphisme d'ordre du cube [0,1]^5 est en quarantaine.",
             "n_implique_pas": "Ne constitue pas un étalonnage statistique terrain sans jeu empirique.",
         },
         {
@@ -968,7 +980,7 @@ def run_supela_laws_suite(
             "categorie": "MATHS_PHYSIQUE",
             "nom": "Découplage Récompense IA vs Vérité (Contre-exemple GRPO)",
             "formule": "Reward(x) ⇏ Vérité(x) ; L_GRPO(θ_old)=0 ∧ ∇L_GRPO(θ_old)≠0",
-            "statut_epistemique": "PROUVE_LOCAL",
+            "statut_epistemique": "DEMONTRE",
             "verifie": law11_ok,
             "module_source": "src/omega_zero/grpo_bridge.py (SupelaGRPOBridge)",
             "preuve_mesuree": f"L=0.0, ||∇L||={grpo.grad_norm:.6f}, écart analytique/DF={grpo_fd_err:.2e} < 1e-7.",
@@ -979,7 +991,7 @@ def run_supela_laws_suite(
             "categorie": "BORNES_EPISTEMIQUES",
             "nom": "Partition Épistémique (Classe A Indécidables vs Classe B Bornées)",
             "formule": "4 Classe A isolées (Rice/Gödel/Turing) · 3 Classe B bornées (T_max, K-Lip, 0-effacement) + TZI Banach",
-            "statut_epistemique": "PROUVE_LOCAL",
+            "statut_epistemique": "DEMONTRE",
             "verifie": law12_ok,
             "module_source": "src/omega_zero/supela_laws.py (DiscreteClassBBounds)",
             "preuve_mesuree": "0 non-classifié résiduel ; convergence t≤100, K=2 Lipschitz, ops_irrev=0, TZI exact-power OK.",
@@ -987,10 +999,26 @@ def run_supela_laws_suite(
         },
     ]
 
-    all_laws_passed = all(bool(item["verifie"]) for item in laws)
+    quarantine_pointer = {
+        "LAW-12": "Déplacé en quarantaine : quarantine/claims/LAW-12.md (statut : FAUX)",
+    }
+    for item in laws:
+        if item["id"] == "LAW-12":
+            item["statut_epistemique"] = "FAUX"
+            item["verifie"] = False
+            item["nom"] = quarantine_pointer["LAW-12"]
+            item["formule"] = quarantine_pointer["LAW-12"]
+            item["preuve_mesuree"] = (
+                "Les contrôles B1, B2 et B3 sont des tautologies ; "
+                "Rice, Gödel et Turing sont mal appliqués. "
+                "scripts/verify_claims.py"
+            )
+        elif item["statut_epistemique"] == "DEMONTRE":
+            item["verifie"] = bool(item["verifie"])
+    demonstrated = sum(1 for item in laws if item["statut_epistemique"] == "DEMONTRE" and item["verifie"])
     payload: dict[str, Any] = {
         "schema": "supela-is-the-laws/1.0",
-        "titre": "Supela Is The Laws — Module Complet des Lois Prouvées, Pyramide Internationale & Topologie 4D",
+        "titre": "Supela Is The Laws — inventaire vérifié des lois, statuts épistémiques et quarantaine",
         "auteur_souverain": validator_name,
         "orcid": ORCID_URI,
         "license": "Apache-2.0",
@@ -1000,9 +1028,9 @@ def run_supela_laws_suite(
             else datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
         ),
         "verdict_global": (
-            "CONFORME_AU_PERIMETRE_FORMALISE"
-            if (all_laws_passed and pyramid_ok and geo_ok)
-            else "VIOLATION_DETECTEE"
+            "VIOLATION_DETECTEE"
+            if any(item["statut_epistemique"] == "DEMONTRE" and not item["verifie"] for item in laws)
+            else "ECARTS_EN_QUARANTAINE"
         ),
         "clause_honnetete": {
             "universal_truth_claimed": False,
@@ -1013,9 +1041,17 @@ def run_supela_laws_suite(
         },
         "summary": {
             "laws_total": len(laws),
-            "laws_verified": sum(1 for item in laws if item["verifie"]),
-            "normative_pyramid_verified": pyramid_ok,
-            "geo_topology_4d_verified": geo_ok,
+            "laws_verified": demonstrated,
+            "caller_flags_echo_ok": pyramid_ok,
+            "normative_pyramid_verified": False,
+            "geo_topology_4d_verified": False,
+            "geo_aabb_partition_verified": geo_ok,
+            "normative_pyramid_pointer": (
+                "Déplacé en quarantaine : quarantine/claims/PYRAMIDE-CONFORME.md (statut : FAUX)"
+            ),
+            "geo_pointer": (
+                "Déplacé en quarantaine : quarantine/claims/GEO-ISO-19115.md (statut : FAUX)"
+            ),
             "class_a_isolated": len(DiscreteClassBBounds.CLASS_A_UNDECIDABLES),
             "class_b_discretized": 3,
         },
@@ -1078,10 +1114,8 @@ def run_supela_laws_suite(
         "geospatial_arcgis_0_pmu": {
             "reference_source": "https://doc.esri.com/fr/arcgis-pro/latest/ (Topologie de géodatabase, Branch Versioning, Cube Spatio-Temporel 4D, ISO 19115 — implémentés en 0$ PMU sans licence captive)",
             "arcgis_patterns_integrated_and_improved": [
-                "Topologie de géodatabase (MUST_NOT_OVERLAP, MUST_BE_COVERED_BY, MUST_NOT_HAVE_GAPS) exécutable en Python pur (0 licence propriétaire).",
-                "Cube Spatio-Temporel 4D (lon, lat, époque UTC, niveau normatif) relié aux états gouvernés Supela.",
-                "Branch Versioning multi-acteurs avec détection déterministe des conflits concurrents sans écrasement silencieux.",
-                "Métadonnées normalisées ISO 19115-1 / ISO 19139 avec lignage cryptographique SHA-256 et ORCID.",
+                "Déplacé en quarantaine : quarantine/claims/GEO-ISO-19115.md (statut : FAUX)",
+                "Partition de rectangles alignés sur les axes en degrés EPSG:4326 : recouvrement, couverture et trou d'aire positive. Ce prédicat n'est pas une topologie géodésique.",
             ],
             "topology_clean_partition": topo_clean,
             "topology_overlap_refutation": topo_overlap,

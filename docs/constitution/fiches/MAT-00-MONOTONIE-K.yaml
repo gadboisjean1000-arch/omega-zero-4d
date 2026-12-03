@@ -11,7 +11,7 @@ auteur_source: "Jean-François Gadbois"
 contribution_ia: "Consolidation Copilot M365 + implémentation ledger WORM"
 origine: "Corpus Copilot M365 + DEFINITION_P0_PROJECTION.json (Invariant I5)"
 date_source: "2026-11-16"
-statut_epistemique: "PROUVÉ"
+statut_epistemique: "DEMONTRE"
 portee: "Journal WORM, revidage E6/C09 et historique 4D"
 conditions:
   - "Journal append-only SHA-256 actif (WormVault) ou registre de transitions 4D"

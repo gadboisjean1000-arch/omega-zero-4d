@@ -11,14 +11,14 @@ auteur_source: "Jean-François Gadbois (Supela Ω-ZERO)"
 contribution_ia: "Vérification exhaustive 4! = 24 permutations & Hypothesis"
 origine: "PLAN_4D_OMEGA_ZERO_ESC_01.md & src/omega_zero/protocol.py"
 date_source: "2026-11-16"
-statut_epistemique: "PROUVÉ"
+statut_epistemique: "FAUX"
 portee: "Escalier E3 et agrégation cloud Multi-Nœuds"
 conditions:
   - "Clé canonique indépendante de l'ordre d'arrivée horaire"
 dependances:
   - "MAT-01-AUTORITE-BORNEE"
   - "MAT-05-CONFLIT-C001"
-implique: "Résultat de fusion identique quelles que soient les permutations d'arrivée réseau."
+implique: "Déplacé en quarantaine : quarantine/claims/MERGE-RESULTAT-IDENTIQUE.md (statut : FAUX)"
 n_implique_pas: "L'invariance d'ordre ne résout pas un conflit disciplinaire réel C-001."
 preuves:
   - "Tests exhaustifs sur 24 permutations + génération stochastique Hypothesis"

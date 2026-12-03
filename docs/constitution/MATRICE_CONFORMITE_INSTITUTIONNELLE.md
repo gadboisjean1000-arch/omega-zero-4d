@@ -2,10 +2,7 @@
 
 > **Public cible :** Auditeurs Défense / Souveraineté nationale, Administrations publiques, Universités & Jurys HDR, Organismes normatifs internationaux (ISO / NIST / IEEE).  
 > **Auteur souverain :** Jean-François Gadbois ([ORCID 0009-0001-5361-6795](https://orcid.org/0009-0001-5361-6795)) · Organisation *Supela K Omega*  
-> **Clause constitutionnelle d'honnêteté (`Score ≠ Preuve ≠ Vérité`) :** Aucune certification tierce non délivrée n'est revendiquée. Cette matrice sépare rigoureusement :
-> - **✅ PROUVÉ MÉCANIQUEMENT** : exécuté et réfutable automatiquement dans le dépôt / pipeline CI ;
-> - **🔷 ALIGNÉ PAR INGÉNIERIE** : architecture, documentation et contrôles structurés selon le référentiel cité ;
-> - **⏳ DÉCLARATIF / HORS PÉRIMÈTRE CI** : exige un matériel dédié (TPM/TEE, HSM) ou une accréditation externe indépendante.
+> **Clause constitutionnelle d'honnêteté (`Score ≠ Preuve ≠ Vérité`) :** Aucune certification tierce non délivrée n'est revendiquée. Les anciens qualificatifs « prouvé » et « conforme » qui dépassaient la preuve sont dans `quarantine/claims/NORMES-PROUVE.md`. Les statuts utilisés sont `DEMONTRE`, `FONCTIONNEL_NON_PROUVE`, `CONJECTURE`, `FAUX`, `NON_VERIFIABLE` (`docs/VERIFICATION_REPORT.md`).
 
 ---
 
@@ -28,23 +25,23 @@
 
 | Exigence / Standard | Implémentation Supela | Preuve exécutable | Statut |
 |---|---|---|---|
-| **NIST SP 800-218 (SSDF) — PO / PS / PW / RV** | Politique `SECURITY.md`, revue PR obligatoire (`VR-03`), `ruff`, `mypy --disallow-untyped-defs`, `cargo clippy -D warnings`, suite de réfutation | `.github/workflows/omega-zero-ci.yml` | ✅ Prouvé (CI) |
-| **Mémoire sûre & surface d'attaque minimale** | Noyau Rust `#![forbid(unsafe_code)]`, `Cargo.lock` avec **0 crate externe**, lecture IPC bornée $O(1)$ | `cargo test --locked --all-targets` (26/26) | ✅ Prouvé (CI) |
-| **Intégrité supply-chain CI (SLSA aligné)** | Binaires CI `opa` (`v1.22.4`) et `cosign` (`v3.1.4`) vérifiés par empreinte **SHA-256** avant exécution ; signatures `--bundle` | `omega-zero-ci.yml` & `Supela-K3-Omega` CI | ✅ Mécanisme prouvé |
-| **Cloisonnement Zero-Trust & Quorum recalculé** | Règles Rego v1 anti-cross-tenant, révocations d'agents exclues, déduplication de votes, anti-rejeu temporel (15 min) | `policies/gds_invariants.rego` (13/13) & `omega_zero_invariants.rego` (31/31) | ✅ Prouvé (OPA) |
-| **Journalisation immuable (WORM)** | `WormVault` Python + PowerShell (`0o444`/`IsReadOnly` + chaînage SHA-256) + `DurableJournal` Rust (`File::lock`, `sync_all`) | `test_worm_and_crypto.py` + `concurrency_recovery_tests.rs` | ✅ WORM logique prouvé |
+| **NIST SP 800-218 Version 1.1 (SSDF, février 2022) — PO / PS / PW / RV** | Politique `SECURITY.md`, revue PR obligatoire (`VR-03`), `ruff`, `mypy --disallow-untyped-defs`, `cargo clippy -D warnings`, suite de réfutation. Le profil compagnon SP 800-218A (juillet 2024) ne remplace pas la 1.1. | `.github/workflows/omega-zero-ci.yml` | Déplacé en quarantaine : `quarantine/claims/NORMES-PROUVE.md` (statut : `FONCTIONNEL_NON_PROUVE`) |
+| **Mémoire sûre & surface d'attaque minimale** | Noyau Rust `#![forbid(unsafe_code)]`, `Cargo.lock` avec **0 crate externe**, lecture IPC bornée $O(1)$ | `cargo test --locked --all-targets` (26 fonctions de test recensées) | Déplacé en quarantaine : `quarantine/claims/NORMES-PROUVE.md` (statut : `FONCTIONNEL_NON_PROUVE`) |
+| **Intégrité supply-chain CI (empreintes SHA-256)** | Binaires CI `opa` (`v1.22.4`) et `cosign` (`v3.1.4`) vérifiés par empreinte **SHA-256** avant exécution ; signatures `--bundle`. Ceci n'est pas un niveau SLSA. | `omega-zero-ci.yml` | Déplacé en quarantaine : `quarantine/claims/NORMES-PROUVE.md` (statut : `FONCTIONNEL_NON_PROUVE`) |
+| **Cloisonnement et quorum** | Règles Rego v1 du fichier présent dans ce dépôt, anti-rejeu temporel (15 min). Le fichier `policies/gds_invariants.rego` n'y est pas. | `policies/omega_zero_invariants.rego` (31 règles de test dans `tests/rego/`) | Déplacé en quarantaine : `quarantine/claims/GDS-REGO-ABSENT.md` (statut : `FAUX`) pour le 13/13 local ; le reste est `FONCTIONNEL_NON_PROUVE` |
+| **Journalisation immuable (WORM)** | `WormVault` Python + PowerShell (`0o444`/`IsReadOnly` + chaînage SHA-256) + `DurableJournal` Rust (`File::lock`, `sync_all`) | `test_worm_and_crypto.py` + `concurrency_recovery_tests.rs` | Déplacé en quarantaine : `quarantine/claims/NORMES-PROUVE.md` (statut : `FONCTIONNEL_NON_PROUVE`) |
 | **Ancrage matériel silicium (TPM 2.0 / TEE)** | Commande `make attest` / `.\omega.ps1 -Task Attest` échoue honnêtement sans `tpm2_quote` | Aucune simulation TPM | ⏳ Déclaratif (matériel requis) |
-| **Identité cryptographique keyless (Sigstore Fulcio/OIDC + Rekor)** | Certificat X.509 court terme Fulcio émis sur jeton OIDC GitHub (`id-token: write`), vérifié par SAN + `issuer` + inclusion Rekor (`SHA256SUMS.txt.sigstore.json`) ; HSM souverain hors cloud reste optionnel | `omega-zero-ci.yml` (`sigstore-fulcio-oidc-keyless`) & `release-provenance-zenodo.yml` | ✅ Prouvé en CI (Fulcio/OIDC + Rekor) · ⏳ HSM hors CI |
+| **Identité cryptographique keyless (Sigstore Fulcio/OIDC + Rekor)** | Certificat X.509 court terme Fulcio émis sur jeton OIDC GitHub (`id-token: write`), vérifié par SAN + `issuer` + inclusion Rekor (`SHA256SUMS.txt.sigstore.json`) ; HSM souverain hors cloud reste optionnel | `omega-zero-ci.yml` (`sigstore-fulcio-oidc-keyless`) & `release-provenance-zenodo.yml` | Déplacé en quarantaine : `quarantine/claims/NORMES-PROUVE.md` (statut : `FONCTIONNEL_NON_PROUVE`) · HSM hors CI `NON_VERIFIABLE` |
 
 ### 2.2 Gouvernements, Souveraineté & Réglementation Internationale
 
 | Référentiel | Principes couverts dans Supela | Ancrage vérifiable | Statut |
 |---|---|---|---|
-| **ISO/IEC 27001:2022** *(Sécurité de l'information)* | Traçabilité append-only SHA-256, contrôle de changement par PR, non-répudiation Ed25519/Cosign, divulgation `SECURITY.md` | `NOTICE-HDR-ISO-Monolithe-Probant.md`, `SECURITY.md` | 🔷 Aligné (non certifié) |
-| **ISO/IEC 42001:2023 & NIST AI RMF 1.0** *(Gouvernance IA)* | Barrière `Reward(x) ⇏ Vérité(x)`, `GF1–GF5`, supervision humaine obligatoire (`allow_human_review`, `C10`), registre de contradictions sans effacement | `grpo_bridge.py`, `omega_zero_invariants.rego`, `REGISTRE_CONTRADICTIONS.json` | 🔷 Aligné + ✅ Garde-fous prouvés |
+| **ISO/IEC 27001:2022 et Amd 1:2024** *(Sécurité de l'information)* | Traçabilité append-only SHA-256, contrôle de changement par PR, non-répudiation Ed25519/Cosign, divulgation `SECURITY.md`. L'amendement climatique de 2024 n'est pas mis en œuvre ici. | `SECURITY.md` | `NON_VERIFIABLE` (édition courante identifiée, aucune clause ni certificat) |
+| **ISO/IEC 42001:2023 et NIST AI RMF 1.0** *(Gouvernance IA)* | Barrière du pont GRPO, `GF1–GF5` comme code, supervision humaine (`allow_human_review`, `C10`), registre de contradictions sans effacement. L'édition 42001:2023 est courante. Le profil NIST AI 600-1 (2024) n'est pas couvert. | `grpo_bridge.py`, `omega_zero_invariants.rego`, `REGISTRE_CONTRADICTIONS.json` | Déplacé en quarantaine : `quarantine/claims/NORMES-PROUVE.md` (statut : `NON_VERIFIABLE`) |
 | **UE NIS2 (2022/2555) & DORA (2022/2554)** | Résilience transactionnelle (`PREPARE→VERIFY→COMMIT→CLEAN`), reprise après coupure du journal Rust, escalade CTO/CTA/TI | `protocol.py`, `journal.rs`, `.agents/rules/git-workflow.md` | 🔷 Aligné par ingénierie |
-| **UE AI Act & Québec Loi 25** | Transparence des limites (`M1–M5`), anonymisation locale par défaut (`LOCAL_UNIQUEMENT_PAR_DEFAUT`, `anonymize_local_inventory`), traçabilité humaine | `build_encyclopedie.py`, `supela_provenance_m365_1.schema.json` | 🔷 Aligné + ✅ Tests anonymisation |
-| **Standards ouverts IETF / NIST / JSON** | JSON Schema Draft 2020-12 (13 schémas), FIPS 180-4 SHA-256, RFC 3339, RFC 4648 Base64 strict, RFC 9116 (`SECURITY.md`) | `test_schemas.py`, `sha256.rs`, `clock.rs`, `base64.rs` | ✅ Vecteurs vérifiés |
+| **Règlement (UE) 2024/1689 et Québec Loi 25** | Transparence des limites (`M1–M5`), anonymisation locale par défaut (`LOCAL_UNIQUEMENT_PAR_DEFAUT`, `anonymize_local_inventory`), traçabilité humaine. Aucun article n'est cité. | `build_encyclopedie.py`, `supela_provenance_m365_1.schema.json` | `NON_VERIFIABLE` |
+| **Standards ouverts IETF / NIST / JSON** | JSON Schema Draft 2020-12, FIPS 180-4 SHA-256, RFC 3339, RFC 4648, RFC 9116 (`SECURITY.md`). Ces éditions sont courantes. | `test_schemas.py`, `sha256.rs`, `clock.rs`, `base64.rs` | `FONCTIONNEL_NON_PROUVE` (vecteurs de test, pas le texte intégral des normes) |
 | **Pyramide normative internationale (PI & Contrats)** | Convention de Berne (OMPI), Convention de Vienne (CVIM/CISG 1980), Convention de New York (1958, arbitrage), Droit matériel suisse (CO) & *Loi sur les compagnies du Québec* (Partie III) | `CADRE_DIRECTEUR_OSBL_VALORISATION.md` (§I–V), `LICENSE` (`Apache-2.0`), `NOTICE` | 🔷 Architecture contractuelle (revue juridique requise par engagement) |
 
 ### 2.3 Universités, Recherche & Reproductibilité Scientifique
@@ -53,8 +50,8 @@
 |---|---|---|---|
 | **Identité chercheur persistante (ORCID)** | Liée aux 6 thèses, `CITATION.cff`, `NOTICE` et manifeste signé Ed25519 | [ORCID 0009-0001-5361-6795](https://orcid.org/0009-0001-5361-6795) | ✅ Intégré |
 | **Citation logicielle normalisée (CFF 1.2.0 / BibTeX / Zenodo DOI)** | Fichiers `CITATION.cff` à la racine des 2 dépôts + export `theses_orcid_0009.bib` + `orcid_works_v3.json` + workflow Release (`SHA256SUMS.txt` signé Fulcio/OIDC + Rekor) | `CITATION.cff`, `release-provenance-zenodo.yml`, `reports/theses_orcid_0009/` | ✅ Prêt (Zenodo DOI + bundle Fulcio/Rekor automatiques sur Release) |
-| **Reproductibilité mathématique** | Vérificateurs exécutables (`MAT-00..MAT-08`, Cholesky pivoté $M \succeq 0$, `VR-Fractal-Ω`, `SGG_v2` rationnel, `GRPO` analytique + DF, 24 permutations `E3`) | `supela_math_core.py`, `test_supela_math_core.py`, `test_properties_hypothesis.py` | ✅ Prouvé localement & CI |
-| **Intégrité documentaire anti-orphelins (`Règle A12`)** | Bijection vérifiée entre arborescence du dépôt, `INDEX_CONSTITUTION.md`, schémas JSON, OPA Rego et encyclopédie HTML/MD | `scripts/verify_a12.py`, `scripts/vr_compliance_check.py` (20/20) | ✅ Prouvé (0 orphelin) |
+| **Reproductibilité mathématique** | Vérificateurs exécutables. Le détail des statuts est dans `docs/VERIFICATION_REPORT.md`. | `scripts/verify_claims.py`, `supela_math_core.py` | Voir le rapport : une partie est `DEMONTRE`, une partie est en quarantaine |
+| **Intégrité documentaire anti-orphelins (`Règle A12`)** | Bijection vérifiée entre arborescence du dépôt, `INDEX_CONSTITUTION.md`, schémas JSON, OPA Rego et encyclopédie HTML/MD | `scripts/verify_a12.py`, `scripts/vr_compliance_check.py` (20/20) | Déplacé en quarantaine : `quarantine/claims/NORMES-PROUVE.md` (statut : `FONCTIONNEL_NON_PROUVE`) |
 
 ---
 

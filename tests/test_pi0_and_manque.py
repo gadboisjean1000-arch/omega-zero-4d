@@ -207,6 +207,8 @@ def test_pi0_projection_idempotence_non_empty_and_authority_bounding() -> None:
 
     assert z1.is_non_empty()
     assert z1.canonical_hash() == z2.canonical_hash()
+    assert z1.dropped_provisional == z2.dropped_provisional
+    assert z1 == z2
     assert proj.verify_idempotence(omega)
     assert "M1" in z1.manques
     assert "M_DONE" not in z1.manques

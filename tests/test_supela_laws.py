@@ -244,12 +244,17 @@ def test_geospatial_arcgis_topology_rules_and_branch_conflicts() -> None:
 def test_supela_laws_suite_and_web_artifacts_parity() -> None:
     report = run_supela_laws_suite()
     assert report["schema"] == "supela-is-the-laws/1.0"
-    assert report["verdict_global"] == "CONFORME_AU_PERIMETRE_FORMALISE"
-    assert report["summary"]["laws_verified"] == 12
+    assert report["verdict_global"] == "ECARTS_EN_QUARANTAINE"
+    assert report["summary"]["laws_verified"] == 11
     assert report["summary"]["laws_total"] == 12
+    assert report["summary"]["normative_pyramid_verified"] is False
+    assert report["summary"]["geo_topology_4d_verified"] is False
     assert report["clause_honnetete"]["universal_truth_claimed"] is False
     assert report["clause_honnetete"]["legal_counsel_required_for_binding_contracts"] is True
-    assert DiscreteClassBBounds.verify_all()["all_bounds_verified"] is True
+    bounds = DiscreteClassBBounds.verify_all()
+    assert bounds["all_bounds_verified"] is False
+    assert bounds["status"] == "FAUX"
+    assert bounds["b1_ignores_diverging_sequence"] is True
 
     # Vérification des artefacts générés sur disque (JSON + MD + HTML 0-CDN + JS valide)
     assert DEFAULT_JSON_OUT.exists()
@@ -257,7 +262,7 @@ def test_supela_laws_suite_and_web_artifacts_parity() -> None:
     assert DEFAULT_HTML_OUT.exists()
 
     disk_doc = json.loads(DEFAULT_JSON_OUT.read_text(encoding="utf-8"))
-    assert disk_doc["verdict_global"] == "CONFORME_AU_PERIMETRE_FORMALISE"
+    assert disk_doc["verdict_global"] == "ECARTS_EN_QUARANTAINE"
     assert render_laws_markdown(disk_doc) == DEFAULT_MD_OUT.read_text(encoding="utf-8")
 
     # Déterminisme du digest indépendamment de l'horloge murale generated_at_utc
@@ -315,13 +320,13 @@ def test_serverless_azure_functions_adapter_read_only_routes() -> None:
     health = handle_supela_http_request("GET", "/api/supela/health")
     assert health.status_code == 200
     health_data = json.loads(health.body)
-    assert health_data["verdict_global"] == "CONFORME_AU_PERIMETRE_FORMALISE"
+    assert health_data["verdict_global"] == "ECARTS_EN_QUARANTAINE"
     assert health_data["read_only_edge"] is True
     assert health_data["canonical_ledger_hosted_here"] is False
 
     laws_res = handle_supela_http_request("GET", "/api/supela/laws")
     assert laws_res.status_code == 200
-    assert json.loads(laws_res.body)["summary"]["laws_verified"] == 12
+    assert json.loads(laws_res.body)["summary"]["laws_verified"] == 11
 
     web_res = handle_supela_http_request("GET", "/api/supela/laws/web")
     assert web_res.status_code == 200
@@ -330,7 +335,7 @@ def test_serverless_azure_functions_adapter_read_only_routes() -> None:
     # Routes compagnes résolues par les liens relatifs de /api/supela/laws/web
     companion_json = handle_supela_http_request("GET", "/api/supela/laws/LOIS_PROUVEES_SUPELA.json")
     assert companion_json.status_code == 200
-    assert json.loads(companion_json.body)["summary"]["laws_verified"] == 12
+    assert json.loads(companion_json.body)["summary"]["laws_verified"] == 11
 
     companion_enc = handle_supela_http_request("GET", "/api/supela/laws/ENCYCLOPEDIE_DICTIONNAIRE.html")
     assert companion_enc.status_code == 200

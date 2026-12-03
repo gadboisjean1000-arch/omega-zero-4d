@@ -60,7 +60,7 @@
     "depots_github_forks": 11,
     "discussions_ia_google_docs": 54,
     "plateformes_ia_navigateurs": 9,
-    "fichiers_omega_zero_4d": 207,
+    "fichiers_omega_zero_4d": 226,
     "notebooks_colab": 4,
     "documents_drive_indexes": 494,
     "disques_locaux_suivis": 2,
@@ -653,7 +653,7 @@
       "terme": "Norme ISO-GDS-2026 & Modules HDR",
       "categorie": "GOUVERNANCE_ET_NORMES",
       "notation": "ISO-GDS-2026",
-      "definition": "Spécification normative dérivée du corpus doctoral GDS = ⟨D, O, A, γ⟩ déclinée en article scientifique et Habilitation à Diriger des Recherches.",
+      "definition": "Déplacé en quarantaine : quarantine/claims/ISO-GDS-2026.md (statut : FAUX)",
       "sources": [
         "GoogleDrive:1nAtBQlAkVXyB_R5T4CjZlfSWSCLTUEY6"
       ],
@@ -1103,7 +1103,7 @@
       {
         "chemin": ".github/workflows/omega-zero-ci.yml",
         "categorie": ".github",
-        "taille_octets": 6921
+        "taille_octets": 6996
       },
       {
         "chemin": ".github/workflows/pages-encyclopedie.yml",
@@ -1158,12 +1158,17 @@
       {
         "chemin": "README.md",
         "categorie": "root",
-        "taille_octets": 8013
+        "taille_octets": 8034
       },
       {
         "chemin": "SECURITY.md",
         "categorie": "root",
-        "taille_octets": 6354
+        "taille_octets": 6518
+      },
+      {
+        "chemin": "docs/VERIFICATION_REPORT.md",
+        "categorie": "docs",
+        "taille_octets": 11530
       },
       {
         "chemin": "docs/constitution/BANC_MULTI_MOTEURS_SUPELA.md",
@@ -1188,17 +1193,17 @@
       {
         "chemin": "docs/constitution/ENCYCLOPEDIE_DICTIONNAIRE.html",
         "categorie": "docs",
-        "taille_octets": 320845
+        "taille_octets": 322947
       },
       {
         "chemin": "docs/constitution/ENCYCLOPEDIE_DICTIONNAIRE.md",
         "categorie": "docs",
-        "taille_octets": 58467
+        "taille_octets": 58560
       },
       {
         "chemin": "docs/constitution/FORMALISATION_MATHEMATIQUE_UNIFIEE.md",
         "categorie": "docs",
-        "taille_octets": 13721
+        "taille_octets": 14042
       },
       {
         "chemin": "docs/constitution/HARNAIS_TEST_ESCALADE_4D.py",
@@ -1208,7 +1213,7 @@
       {
         "chemin": "docs/constitution/INDEX_CONSTITUTION.md",
         "categorie": "docs",
-        "taille_octets": 31873
+        "taille_octets": 34051
       },
       {
         "chemin": "docs/constitution/INTEGRATION_AZURE_FUNCTIONS_SUPELA.md",
@@ -1223,22 +1228,22 @@
       {
         "chemin": "docs/constitution/LOIS_PROUVEES_SUPELA.html",
         "categorie": "docs",
-        "taille_octets": 44019
+        "taille_octets": 43679
       },
       {
         "chemin": "docs/constitution/LOIS_PROUVEES_SUPELA.json",
         "categorie": "docs",
-        "taille_octets": 18345
+        "taille_octets": 18481
       },
       {
         "chemin": "docs/constitution/LOIS_PROUVEES_SUPELA.md",
         "categorie": "docs",
-        "taille_octets": 6644
+        "taille_octets": 6591
       },
       {
         "chemin": "docs/constitution/MATRICE_CONFORMITE_INSTITUTIONNELLE.md",
         "categorie": "docs",
-        "taille_octets": 10178
+        "taille_octets": 11006
       },
       {
         "chemin": "docs/constitution/MECANIQUE_IRREVERSIBLE_GENERIC_SUPELA.md",
@@ -1278,7 +1283,7 @@
       {
         "chemin": "docs/constitution/REGISTRE_FORMULES_SUPELA.md",
         "categorie": "docs",
-        "taille_octets": 28183
+        "taille_octets": 28331
       },
       {
         "chemin": "docs/constitution/REGISTRE_PROVENANCE_M365.json",
@@ -1333,7 +1338,7 @@
       {
         "chemin": "docs/constitution/fiches/INDEX_FICHES.md",
         "categorie": "docs",
-        "taille_octets": 5469
+        "taille_octets": 5559
       },
       {
         "chemin": "docs/constitution/fiches/MAT-00-ETAT-FOND.yaml",
@@ -1343,12 +1348,12 @@
       {
         "chemin": "docs/constitution/fiches/MAT-00-MONOTONIE-K.yaml",
         "categorie": "docs",
-        "taille_octets": 2367
+        "taille_octets": 2368
       },
       {
         "chemin": "docs/constitution/fiches/MAT-00-PI0.yaml",
         "categorie": "docs",
-        "taille_octets": 2020
+        "taille_octets": 2021
       },
       {
         "chemin": "docs/constitution/fiches/MAT-00-XERO-VIDE.yaml",
@@ -1363,7 +1368,7 @@
       {
         "chemin": "docs/constitution/fiches/MAT-01-AUTORITE-BORNEE.yaml",
         "categorie": "docs",
-        "taille_octets": 2494
+        "taille_octets": 2495
       },
       {
         "chemin": "docs/constitution/fiches/MAT-01-PRINCIPES-P1-P12.yaml",
@@ -1383,22 +1388,22 @@
       {
         "chemin": "docs/constitution/fiches/MAT-01-TREILLIS.yaml",
         "categorie": "docs",
-        "taille_octets": 2272
+        "taille_octets": 2271
       },
       {
         "chemin": "docs/constitution/fiches/MAT-02-CONSERVATION-ECHEC.yaml",
         "categorie": "docs",
-        "taille_octets": 2619
+        "taille_octets": 2634
       },
       {
         "chemin": "docs/constitution/fiches/MAT-02-ETATS-4D.yaml",
         "categorie": "docs",
-        "taille_octets": 2621
+        "taille_octets": 2636
       },
       {
         "chemin": "docs/constitution/fiches/MAT-02-MANQUE-M.yaml",
         "categorie": "docs",
-        "taille_octets": 2462
+        "taille_octets": 2477
       },
       {
         "chemin": "docs/constitution/fiches/MAT-03-PRZ-V3.yaml",
@@ -1413,7 +1418,7 @@
       {
         "chemin": "docs/constitution/fiches/MAT-03-REVIDAGE-LOAD.yaml",
         "categorie": "docs",
-        "taille_octets": 2283
+        "taille_octets": 2380
       },
       {
         "chemin": "docs/constitution/fiches/MAT-04-HLP.yaml",
@@ -1438,7 +1443,7 @@
       {
         "chemin": "docs/constitution/fiches/MAT-06-AMELIORATION-AUTO.yaml",
         "categorie": "docs",
-        "taille_octets": 2534
+        "taille_octets": 2538
       },
       {
         "chemin": "docs/constitution/fiches/MAT-06-CHAINE-TRANSFO.yaml",
@@ -1448,17 +1453,17 @@
       {
         "chemin": "docs/constitution/fiches/MAT-07-REWARD-NOT-TRUTH.yaml",
         "categorie": "docs",
-        "taille_octets": 3010
+        "taille_octets": 3011
       },
       {
         "chemin": "docs/constitution/fiches/MAT-08-PATTERNS-LAS.yaml",
         "categorie": "docs",
-        "taille_octets": 3352
+        "taille_octets": 3325
       },
       {
         "chemin": "docs/constitution/fiches/MAT-08-TESTS-PARITE.yaml",
         "categorie": "docs",
-        "taille_octets": 2907
+        "taille_octets": 2922
       },
       {
         "chemin": "docs/constitution/supela-article-registry-1.json",
@@ -1468,7 +1473,7 @@
       {
         "chemin": "docs/constitution/supela-dictionnaire-encyclopedie-1.json",
         "categorie": "docs",
-        "taille_octets": 175381
+        "taille_octets": 178068
       },
       {
         "chemin": "omega.ps1",
@@ -1483,7 +1488,87 @@
       {
         "chemin": "pyproject.toml",
         "categorie": "root",
-        "taille_octets": 1504
+        "taille_octets": 1534
+      },
+      {
+        "chemin": "quarantine/README.md",
+        "categorie": "quarantine",
+        "taille_octets": 1601
+      },
+      {
+        "chemin": "quarantine/claims/GALOIS.md",
+        "categorie": "quarantine",
+        "taille_octets": 909
+      },
+      {
+        "chemin": "quarantine/claims/GDS-REGO-ABSENT.md",
+        "categorie": "quarantine",
+        "taille_octets": 1121
+      },
+      {
+        "chemin": "quarantine/claims/GENERIC-ENTROPIE-STRICTE.md",
+        "categorie": "quarantine",
+        "taille_octets": 934
+      },
+      {
+        "chemin": "quarantine/claims/GEO-ISO-19115.md",
+        "categorie": "quarantine",
+        "taille_octets": 1630
+      },
+      {
+        "chemin": "quarantine/claims/ISO-GDS-2026.md",
+        "categorie": "quarantine",
+        "taille_octets": 874
+      },
+      {
+        "chemin": "quarantine/claims/LAW-12.md",
+        "categorie": "quarantine",
+        "taille_octets": 1902
+      },
+      {
+        "chemin": "quarantine/claims/LOAD-MAX-BRUT.md",
+        "categorie": "quarantine",
+        "taille_octets": 929
+      },
+      {
+        "chemin": "quarantine/claims/MERGE-RESULTAT-IDENTIQUE.md",
+        "categorie": "quarantine",
+        "taille_octets": 1361
+      },
+      {
+        "chemin": "quarantine/claims/NORMES-PROUVE.md",
+        "categorie": "quarantine",
+        "taille_octets": 1940
+      },
+      {
+        "chemin": "quarantine/claims/PAGES-WORKFLOW-MANUEL.md",
+        "categorie": "quarantine",
+        "taille_octets": 659
+      },
+      {
+        "chemin": "quarantine/claims/PYRAMIDE-CONFORME.md",
+        "categorie": "quarantine",
+        "taille_octets": 1183
+      },
+      {
+        "chemin": "quarantine/claims/SGG-ISOMORPHISME.md",
+        "categorie": "quarantine",
+        "taille_octets": 941
+      },
+      {
+        "chemin": "quarantine/claims/SGG-NON-EXECUTE.md",
+        "categorie": "quarantine",
+        "taille_octets": 685
+      },
+      {
+        "chemin": "quarantine/snapshots/LOIS_PROUVEES_SUPELA.json",
+        "categorie": "quarantine",
+        "taille_octets": 18345
+      },
+      {
+        "chemin": "quarantine/snapshots/LOIS_PROUVEES_SUPELA.md",
+        "categorie": "quarantine",
+        "taille_octets": 6644
       },
       {
         "chemin": "reports/PCEP-NETWORK-SIGN-READY.json",
@@ -1703,7 +1788,7 @@
       {
         "chemin": "schemas/supela_encyclopedie_1.schema.json",
         "categorie": "schemas",
-        "taille_octets": 23292
+        "taille_octets": 23440
       },
       {
         "chemin": "schemas/supela_guard_kernel_1.schema.json",
@@ -1733,12 +1818,12 @@
       {
         "chemin": "scripts/build_encyclopedie.py",
         "categorie": "scripts",
-        "taille_octets": 310601
+        "taille_octets": 310659
       },
       {
         "chemin": "scripts/build_proven_laws_web.py",
         "categorie": "scripts",
-        "taille_octets": 41235
+        "taille_octets": 40693
       },
       {
         "chemin": "scripts/collect_local_encyclopedie.ps1",
@@ -1769,6 +1854,11 @@
         "chemin": "scripts/verify_a12.py",
         "categorie": "scripts",
         "taille_octets": 3695
+      },
+      {
+        "chemin": "scripts/verify_claims.py",
+        "categorie": "scripts",
+        "taille_octets": 29567
       },
       {
         "chemin": "scripts/vr_compliance_check.py",
@@ -1828,7 +1918,7 @@
       {
         "chemin": "src/omega_zero/projection.py",
         "categorie": "src",
-        "taille_octets": 7706
+        "taille_octets": 7955
       },
       {
         "chemin": "src/omega_zero/protocol.py",
@@ -1863,12 +1953,12 @@
       {
         "chemin": "src/omega_zero/supela_laws.py",
         "categorie": "src",
-        "taille_octets": 49447
+        "taille_octets": 51127
       },
       {
         "chemin": "src/omega_zero/supela_math_core.py",
         "categorie": "src",
-        "taille_octets": 27856
+        "taille_octets": 28181
       },
       {
         "chemin": "src/omega_zero/supela_runtime.py",
@@ -1946,6 +2036,11 @@
         "taille_octets": 5601
       },
       {
+        "chemin": "tests/test_claim_verification.py",
+        "categorie": "tests",
+        "taille_octets": 486
+      },
+      {
         "chemin": "tests/test_encyclopedie_dictionnaire.py",
         "categorie": "tests",
         "taille_octets": 41951
@@ -1983,7 +2078,7 @@
       {
         "chemin": "tests/test_pi0_and_manque.py",
         "categorie": "tests",
-        "taille_octets": 6716
+        "taille_octets": 6796
       },
       {
         "chemin": "tests/test_properties_hypothesis.py",
@@ -2018,7 +2113,7 @@
       {
         "chemin": "tests/test_supela_laws.py",
         "categorie": "tests",
-        "taille_octets": 14444
+        "taille_octets": 14666
       },
       {
         "chemin": "tests/test_supela_math_core.py",
@@ -3352,7 +3447,7 @@
       "formulation_brute": "K_t ⊆ K_{t+1} ; C → ∅",
       "formulation_normalisee": "Le registre probatoire K_t croît sans effacement dans le temps même lorsque l'espace d'exécution C est réinitialisé à ∅.",
       "notation_mathematique": "K_t \\subseteq K_{t+1} \\quad \\land \\quad (C \\to \\emptyset \\not\\Rightarrow K_{t+1} \\subset K_t)",
-      "statut_probatoire": "PROUVÉ",
+      "statut_probatoire": "DEMONTRE",
       "etat_4d": "ACTIF",
       "source_type": "Conversation",
       "origine": "Corpus Copilot M365 + DEFINITION_P0_PROJECTION.json (Invariant I5)",
@@ -3374,7 +3469,7 @@
       "formulation_brute": "Π₀(S_t) = {I, P, M, A, H} ; Π₀(Π₀(S_t)) = Π₀(S_t)",
       "formulation_normalisee": "Projette S_t sur le quintuplet minimal honnête {Invariants, Preuves, Manques, Autorités, Histoire} de manière strictement idempotente.",
       "notation_mathematique": "\\Pi_0(S_t) = \\{I, P, M, A, H\\}, \\quad \\Pi_0(\\Pi_0(S_t)) = \\Pi_0(S_t)",
-      "statut_probatoire": "PROUVÉ",
+      "statut_probatoire": "DEMONTRE",
       "etat_4d": "ACTIF",
       "source_type": "Code",
       "origine": "DEFINITION_P0_PROJECTION.json & src/omega_zero/projection.py",
@@ -3418,7 +3513,7 @@
       "formulation_brute": "G_0 ≺ G_1 ≺ G_2 ≺ G_3 ≺ G_4",
       "formulation_normalisee": "Ordre strict partiel classant cinq degrés croissants de garantie probatoire avant toute élévation d'autorité.",
       "notation_mathematique": "G_0 \\prec G_1 \\prec G_2 \\prec G_3 \\prec G_4",
-      "statut_probatoire": "SUPPORTÉ",
+      "statut_probatoire": "DEMONTRE",
       "etat_4d": "ACTIF",
       "source_type": "Conversation",
       "origine": "Corpus conversationnel Copilot M365 (exigence de fiche dédiée)",
@@ -3440,7 +3535,7 @@
       "formulation_brute": "Authority(G) ≤ Proof(G)",
       "formulation_normalisee": "L'autorité revendiquée ou accordée à une garantie G est strictement bornée supérieurement par son niveau de preuve vérifié.",
       "notation_mathematique": "\\operatorname{Authority}(G) \\le \\operatorname{Proof}(G)",
-      "statut_probatoire": "PROUVÉ",
+      "statut_probatoire": "DEMONTRE",
       "etat_4d": "ACTIF",
       "source_type": "Conversation",
       "origine": "Copilot M365 + policies/omega_zero_invariants.rego + src/omega_zero/projection.py",
@@ -3506,7 +3601,7 @@
       "formulation_brute": "ACTIF → LATENT → RÉOUVERT → ACTIF ; explorable ≠ actif",
       "formulation_normalisee": "Un objet mis en veille passe à l'état LATENT sans perte et reste réouvrable vers RÉOUVERT puis ACTIF ; être explorable ne donne jamais le statut actif.",
       "notation_mathematique": "\\text{ACTIF} \\to \\text{LATENT} \\to \\text{RÉOUVERT} \\to \\text{ACTIF} \\quad \\land \\quad (\\text{explorable} \\neq \\text{actif})",
-      "statut_probatoire": "PROUVÉ",
+      "statut_probatoire": "FONCTIONNEL_NON_PROUVE",
       "etat_4d": "ACTIF",
       "source_type": "Conversation",
       "origine": "Copilot M365 (https://m365.cloud.microsoft/chat/conversation/19:b__mSUKbgyV6KrsLScOwey2Ti8-Fa0EFmEGYVZlbgrM1@thread.v2) & docs/constitution/STATUT_MANQUE.json",
@@ -3528,7 +3623,7 @@
       "formulation_brute": "T11 : FAIL antérieur conservé même après PASS ultérieur",
       "formulation_normalisee": "Un succès PASS ultérieur clôt ou met en latence l'incident courant sans jamais effacer la trace FAIL initiale dans l'historique.",
       "notation_mathematique": "\\text{FAIL}_{t_0} \\land \\text{PASS}_{t_1} \\not\\Rightarrow \\operatorname{Erase}(\\text{FAIL}_{t_0})",
-      "statut_probatoire": "PROUVÉ",
+      "statut_probatoire": "FONCTIONNEL_NON_PROUVE",
       "etat_4d": "ACTIF",
       "source_type": "Conversation",
       "origine": "Copilot M365 (https://m365.cloud.microsoft/chat/conversation/19:b__mSUKbgyV6KrsLScOwey2Ti8-Fa0EFmEGYVZlbgrM1@thread.v2) & Invariant I5",
@@ -3550,7 +3645,7 @@
       "formulation_brute": "M(S_t, G) ⟺ Required(G) \\ Available(S_t) ≠ ∅ ; M1..M5 (OPEN ∧ ¬FABRICATE)",
       "formulation_normalisee": "Formalise tout déficit de preuve requis pour établir G et interdit de convertir une absence en faux, en vrai caché ou en invention.",
       "notation_mathematique": "M(S_t, G) \\iff \\operatorname{Required}(G) \\setminus \\operatorname{Available}(S_t) \\neq \\emptyset",
-      "statut_probatoire": "PROUVÉ",
+      "statut_probatoire": "FONCTIONNEL_NON_PROUVE",
       "etat_4d": "ACTIF",
       "source_type": "Code",
       "origine": "docs/constitution/STATUT_MANQUE.json & schemas/supela_encyclopedie_1.schema.json",
@@ -3591,10 +3686,10 @@
       "famille_math": "MATH/03_REVIDAGE_MIGRATION/",
       "objet": "Métrique",
       "discipline": "Migration contrôlée & Protocole 4D",
-      "formulation_brute": "Load(C) = max(Bytes, Objects, Edges, Latency) ≥ 0.80 ; PREPARE → VERIFY → COMMIT → CLEAN",
+      "formulation_brute": "Load(C) = max(bytes_ratio, objects_ratio, edges_ratio, latency_ratio) ; seuil 0.80 sur ces rapports. Déplacé en quarantaine : quarantine/claims/LOAD-MAX-BRUT.md (statut : FAUX)",
       "formulation_normalisee": "Déclenche une migration vers C2 à 0.80 et impose 5 prédicats ACK avant toute purge locale CLEAN.",
       "notation_mathematique": "\\operatorname{Load}(C) = \\max(\\text{Bytes}, \\text{Objects}, \\text{Edges}, \\text{Latency}) \\ge 0.80",
-      "statut_probatoire": "PROUVÉ",
+      "statut_probatoire": "FONCTIONNEL_NON_PROUVE",
       "etat_4d": "ACTIF",
       "source_type": "Code",
       "origine": "PLAN_4D_OMEGA_ZERO_ESC_01.md & src/omega_zero/protocol.py",
@@ -3637,11 +3732,11 @@
       "formulation_brute": "Merge*(Δ_π(1)..Δ_π(n)) ∈ {ACCEPTÉ, PARTIEL, CONTESTÉ, ISOLÉ, REFUSÉ}",
       "formulation_normalisee": "Fusionne des deltas locaux asynchrones en garantissant que l'ordre d'arrivée n'accorde jamais d'autorité supplémentaire.",
       "notation_mathematique": "\\operatorname{Merge}^*(\\Delta_{\\pi(1)}, \\dots, \\Delta_{\\pi(k)}) \\in \\{\\text{ACCEPTÉ}, \\text{PARTIEL}, \\text{CONTESTÉ}, \\text{ISOLÉ}, \\text{REFUSÉ}\\}",
-      "statut_probatoire": "PROUVÉ",
+      "statut_probatoire": "FAUX",
       "etat_4d": "ACTIF",
       "source_type": "Code",
       "origine": "PLAN_4D_OMEGA_ZERO_ESC_01.md & src/omega_zero/protocol.py",
-      "implique": "Résultat de fusion identique quelles que soient les permutations d'arrivée réseau.",
+      "implique": "Déplacé en quarantaine : quarantine/claims/MERGE-RESULTAT-IDENTIQUE.md (statut : FAUX)",
       "n_implique_pas": "L'invariance d'ordre ne résout pas un conflit disciplinaire réel C-001.",
       "tests": [
         "tests/test_properties_hypothesis.py",
@@ -3681,7 +3776,7 @@
       "formulation_brute": "amélioration ≠ autorisation ; ADMISSIBLE_A_REVUE_HUMAINE",
       "formulation_normalisee": "Une amélioration technique, de score ou de couverture n'emporte jamais l'autorisation de déploiement ou de fusion autonome sans validation humaine.",
       "notation_mathematique": "\\text{Amélioration} \\not\\Rightarrow \\text{Autorisation}",
-      "statut_probatoire": "PROUVÉ",
+      "statut_probatoire": "FONCTIONNEL_NON_PROUVE",
       "etat_4d": "ACTIF",
       "source_type": "Conversation",
       "origine": "Copilot M365 (https://m365.cloud.microsoft/chat/conversation/19:b__mSUKbgyV6KrsLScOwey2Ti8-Fa0EFmEGYVZlbgrM1@thread.v2), policies/omega_zero_invariants.rego (C10)",
@@ -3725,7 +3820,7 @@
       "formulation_brute": "Reward(x) → Candidate(x) → Preuves(x) → Status(x) ; Reward(x) ⇏ Vérité(x) ; L(θ_old)=0 ∧ ∇_θ L(θ_old)≠0",
       "formulation_normalisee": "Un signal de récompense produit au mieux un candidat explorable à soumettre à preuve indépendante ; de même L_GRPO(θ_old)=0 n'annule pas le gradient.",
       "notation_mathematique": "\\operatorname{Reward}(x) \\to \\operatorname{Candidate}(x) \\to \\operatorname{Preuves}(x) \\to \\operatorname{Status}(x), \\quad \\operatorname{Reward}(x) \\not\\Rightarrow \\text{Vérité}(x)",
-      "statut_probatoire": "PROUVÉ",
+      "statut_probatoire": "DEMONTRE",
       "etat_4d": "ACTIF",
       "source_type": "Code",
       "origine": "Copilot M365 (https://m365.cloud.microsoft/chat/conversation/19:aaBvPORfeBzfC2j9RnsFuEP3hSvhHqVwd9jyhWyGn241@thread.v2), SCHEMA_GRPO_SUPELA.md & src/omega_zero/grpo_bridge.py",
@@ -3747,7 +3842,7 @@
       "formulation_brute": "JSON canonique → HTML dérivé → contrôle de parité → validation syntaxique ; GDS = ⟨D, O, A, γ⟩ ; F_sign ≠ F_certif",
       "formulation_normalisee": "Toute vue statique ou publication doit être dérivée de manière reproductible du JSON canonique, vérifiée par hachage/syntaxe et couverte par A12 (0 orphelin, 0 lien cassé).",
       "notation_mathematique": "\\operatorname{SHA256}(\\text{HTML}_{\\text{json}}) = \\operatorname{SHA256}(\\text{Canon}) \\;\\land\\; \\text{A12}(\\text{repo}) = \\emptyset",
-      "statut_probatoire": "PROUVÉ",
+      "statut_probatoire": "FONCTIONNEL_NON_PROUVE",
       "etat_4d": "ACTIF",
       "source_type": "Test",
       "origine": "Architecture Ω-ZERO + Supela-K3-Omega + directive HTML/PR #1/Pages",
@@ -3858,7 +3953,7 @@
       "source_type": "Fichier",
       "origine": "Livre Supela — Corpus Unifié v3.0.docx (Parties VII, VIII §8.3, X §10.2 & Annexes C/E/F)",
       "implique": "Catalogue unifié des patterns, métriques MOG-E, pipeline Cuba et grammaire LAS sous statut SUPPORTÉ.",
-      "n_implique_pas": "Un score SGG_v2 non normalisé (somme 1.20) ne constitue pas une métrique calibrée exécutée en Python.",
+      "n_implique_pas": "Déplacé en quarantaine : quarantine/claims/SGG-NON-EXECUTE.md (statut : FAUX)",
       "tests": [
         "tests/test_encyclopedie_dictionnaire.py::test_formulas_and_yaml_cards_honesty"
       ],

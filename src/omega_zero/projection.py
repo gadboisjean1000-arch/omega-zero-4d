@@ -116,7 +116,9 @@ class Pi0Projector:
 
     def project(self, state: CloudOmega | ZeroState) -> ZeroState:
         if isinstance(state, ZeroState):
-            # Idempotence stricte : Π₀(Π₀(S_t)) = Π₀(S_t)
+            # Idempotence stricte : Π₀(Π₀(S_t)) = Π₀(S_t), y compris dropped_provisional.
+            # L'ancienne seconde projection vidait cette liste : le hash du 5-uplet restait
+            # égal, mais l'égalité du dataclass échouait. Voir docs/VERIFICATION_REPORT.md.
             return ZeroState(
                 invariants=tuple(state.invariants),
                 proofs=deepcopy(state.proofs),
@@ -124,7 +126,7 @@ class Pi0Projector:
                 manques=deepcopy(state.manques),
                 authorities=dict(state.authorities),
                 history=deepcopy(state.history),
-                dropped_provisional=[],
+                dropped_provisional=list(state.dropped_provisional),
             )
 
         proofs: dict[str, dict[str, Any]] = {}
