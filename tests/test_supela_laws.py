@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import copy
 import json
+from pathlib import Path
 
 import pytest
 
@@ -273,6 +274,41 @@ def test_supela_laws_suite_and_web_artifacts_parity() -> None:
 
     js_res = verify_laws_js_syntax(html_text)
     assert js_res["ok"] is True, js_res.get("stderr", "")
+
+
+def test_laws_js_syntax_check_does_not_execute_script_or_shell(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """``node --check`` ne doit ni exécuter le script, ni passer par un shell."""
+    executed = tmp_path / "executed"
+    hooked = tmp_path / "hooked"
+    hook = tmp_path / "hook.js"
+    hook.write_text(
+        "require('fs').writeFileSync(" + json.dumps(str(hooked)) + ", 'x');\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setenv("NODE_OPTIONS", "--require " + str(hook))
+
+    side_effect = (
+        "<script>\nrequire('fs').writeFileSync(" + json.dumps(str(executed)) + ", 'ran');\n</script>"
+    )
+    checked = verify_laws_js_syntax(side_effect)
+    assert executed.exists() is False
+    assert hooked.exists() is False
+    if not checked.get("skipped"):
+        assert checked["ok"] is True, checked.get("stderr", "")
+
+    marker = tmp_path / "pwned"
+    # Syntaxe JS invalide, mais la substitution serait exécutée si le corps
+    # était concaténé dans une commande shell.
+    injected = "<script>\n; touch " + str(marker) + "\nfunction (\n</script>"
+    rejected = verify_laws_js_syntax(injected)
+    assert marker.exists() is False
+    if not rejected.get("skipped"):
+        assert rejected["ok"] is False
+
+    broken = verify_laws_js_syntax("<script>\nfunction (\n</script>")
+    if not broken.get("skipped"):
+        assert broken["ok"] is False
+        assert broken.get("stderr")
 
 
 def test_serverless_azure_functions_adapter_read_only_routes() -> None:

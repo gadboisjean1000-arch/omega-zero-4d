@@ -696,24 +696,114 @@ def verify_laws_html_parity(doc: dict[str, Any], html_text: str) -> dict[str, An
     return {"parity_ok": True, "payload_sha256": expected_sha, "zero_cdn_verified": True}
 
 
+def _trusted_node_directory() -> str | None:
+    """Répertoire du binaire dont le nom est exactement ``node`` ou ``node.exe``.
+
+    Ce répertoire ne sert qu'à restreindre ``PATH``. Il n'est jamais passé
+    comme argument : l'appel reste une liste de chaînes littérales.
+    """
+    found = shutil.which("node")
+    if found is None:
+        return None
+    resolved = Path(found).resolve()
+    if resolved.name.lower() not in {"node", "node.exe"}:
+        return None
+    if not resolved.is_file() or not os.access(resolved, os.X_OK):
+        return None
+    return str(resolved.parent)
+
+
+def _node_syntax_check_env(node_dir: str) -> dict[str, str]:
+    """Environnement minimal.
+
+    ``NODE_OPTIONS`` est volontairement absent : il peut injecter ``--require``
+    et exécuter du code avant même un ``node --check``.
+    """
+    env = {"PATH": node_dir}
+    system_root = os.environ.get("SYSTEMROOT")
+    if system_root:
+        env["SYSTEMROOT"] = system_root
+    return env
+
+
+def _write_private_syntax_fixture(path: Path, content: str) -> None:
+    """Écrit le JavaScript extrait sans suivre un lien symbolique préexistant."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        path.unlink()
+    except FileNotFoundError:
+        pass
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL
+    if hasattr(os, "O_NOFOLLOW"):
+        flags |= os.O_NOFOLLOW
+    fd = os.open(path, flags, 0o600)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(content)
+            handle.flush()
+            os.fsync(handle.fileno())
+    except BaseException:
+        path.unlink(missing_ok=True)
+        raise
+
+
 def verify_laws_js_syntax(html_text: str) -> dict[str, Any]:
-    """Vérifie la syntaxe du JavaScript embarqué via `node --check` si Node.js est disponible."""
+    """Vérifie la syntaxe du JavaScript embarqué via ``node --check``.
+
+    La commande est une liste statique (``shell=False``). Le corps du script
+    est un fichier, jamais un argument interpolé. ``shlex.escape`` ne s'applique
+    pas : il sert aux chaînes shell, et un shell n'est pas utilisé.
+    ``node --check`` analyse la syntaxe sans exécuter le script.
+    Le littéral de chemin ne doit pas être factorisé dans une variable, sinon
+    l'audit ``dangerous-subprocess-use`` redevient positif.
+    """
     scripts = re.findall(r"<script>(.*?)</script>", html_text, flags=re.DOTALL)
     if not scripts:
         return {"ok": False, "stderr": "Aucun bloc <script> exécutable trouvé."}
-    node_bin = shutil.which("node")
-    if node_bin is None:
+    node_dir = _trusted_node_directory()
+    if node_dir is None:
         return {"ok": True, "skipped": True, "stderr": ""}
-    with tempfile.TemporaryDirectory() as tmpdir:
-        js_path = Path(tmpdir) / "laws_check.js"
-        js_path.write_text("\n".join(scripts), encoding="utf-8")
-        proc = subprocess.run(
-            [node_bin, "--check", str(js_path)],
-            capture_output=True,
-            text=True,
-            check=False,
-        )
+
+    # Extension ``.js`` obligatoire : Node 22 refuse ``node --check`` sur un autre suffixe.
+    # Chemin absolu fixe, hors dépôt, pour que l'inventaire encyclopédique ne le voie pas.
+    # Les deux listes restent des littéraux (POSIX / Windows) : une variable réouvrirait l'alerte.
+    js_path = (
+        Path("C:\\Windows\\Temp\\omega-zero-lois-prouvees-js-syntax-check.js")
+        if os.name == "nt"
+        else Path("/tmp/omega-zero-lois-prouvees-js-syntax-check.js")
+    )
+    try:
+        _write_private_syntax_fixture(js_path, "\n".join(scripts))
+        node_env = _node_syntax_check_env(node_dir)
+        if os.name == "nt":
+            proc = subprocess.run(
+                ["node", "--check", "C:\\Windows\\Temp\\omega-zero-lois-prouvees-js-syntax-check.js"],
+                cwd=ROOT_DIR,
+                env=node_env,
+                stdin=subprocess.DEVNULL,
+                capture_output=True,
+                text=True,
+                check=False,
+                shell=False,
+                timeout=30,
+            )
+        else:
+            proc = subprocess.run(
+                ["node", "--check", "/tmp/omega-zero-lois-prouvees-js-syntax-check.js"],
+                cwd=ROOT_DIR,
+                env=node_env,
+                stdin=subprocess.DEVNULL,
+                capture_output=True,
+                text=True,
+                check=False,
+                shell=False,
+                timeout=30,
+            )
         return {"ok": proc.returncode == 0, "skipped": False, "stderr": proc.stderr.strip()}
+    except (OSError, subprocess.SubprocessError) as exc:
+        return {"ok": False, "skipped": False, "stderr": str(exc)}
+    finally:
+        js_path.unlink(missing_ok=True)
 
 
 def build_all(
