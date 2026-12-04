@@ -7,7 +7,7 @@
 [![Rust Guard Kernel](https://img.shields.io/badge/Rust-forbid(unsafe__code)%20%7C%200%20deps-orange.svg)](rust/supela-guard-kernel/README.md)
 [![OPA Rego v1](https://img.shields.io/badge/OPA%20Rego%20v1-31%2F31%20PASS-brightgreen.svg)](policies/omega_zero_invariants.rego)
 
-> **Executive Summary (EN) :** *Supela Ω-ZERO · Local–Cloud–4D* is an executable, fail-closed formal governance and verification engine combining Python 3.11+, a zero-dependency `#![forbid(unsafe_code)]` Rust Guard-Kernel (`SUP-ICI-01` / `SUPELA-WORM-V1`), OPA Rego v1 refutation policies, JSON Schema Draft 2020-12 contracts, Ed25519 / Cosign v3 attestations, unified formal mathematics (`MAT-00..MAT-08`, `VR-Fractal-Ω`, `GENERIC n-D`), and a 6-thesis scholarly deposit framework linked to [ORCID 0009-0001-5361-6795](https://orcid.org/0009-0001-5361-6795). Companion monolith: [Supela-K3-Omega](https://github.com/gadboisjean1000-arch/Supela-K3-Omega).
+> **Executive Summary (EN) :** *Supela Ω-ZERO · Local–Cloud–4D* is an executable, fail-closed formal governance and verification engine combining Python 3.11+, a zero-dependency `#![forbid(unsafe_code)]` Rust Guard-Kernel (`SUP-ICI-01` / `SUPELA-WORM-V1`), OPA Rego v1 refutation policies, JSON Schema Draft 2020-12 contracts, Ed25519 / Cosign v3 attestations, unified formal mathematics (`MAT-00..MAT-08`, `VR-Fractal-Ω`, `GENERIC n-D`), an ACP v1 `stdio` admission gate, and a 6-thesis scholarly deposit framework linked to [ORCID 0009-0001-5361-6795](https://orcid.org/0009-0001-5361-6795). Companion monolith: [Supela-K3-Omega](https://github.com/gadboisjean1000-arch/Supela-K3-Omega) · ISO/IEC 42001:2023 AIMS pack: [supela-aims-audit](https://github.com/gadboisjean1000-arch/supela-aims-audit).
 >
 > **Principe Graal :** *On sait qu'on ne sait pas.* Ce dépôt **ne proclame pas** sa validité ; il la **mesure**, la **réfute** et distingue explicitement le **prouvé mécaniquement** du **déclaratif**.
 
@@ -18,7 +18,8 @@
 ```mermaid
 flowchart LR
     K3["Supela-K3-Omega<br/>GDS = ⟨D, O, A, γ⟩ · VR-Fractal-Ω<br/>OPA 13/13 · Cosign v3 · Notice HDR/ISO"]
-    OZ["omega-zero-4d (Python ≥ 3.11)<br/>Π₀ · 7 Statuts Manque · Escalade 4D<br/>Math Core · GRPO GF1–GF5 · Runtime L0–L7"]
+    OZ["omega-zero-4d (Python ≥ 3.11)<br/>Π₀ · 7 Statuts Manque · Escalade 4D<br/>Math Core · GRPO GF1–GF5 · ACP v1 Gate"]
+    AIMS["supela-aims-audit (ISO/IEC 42001:2023)<br/>38 contrôles SoA · 27 clauses · PKI P-256<br/>RFC 3161 · Validateur ISO · 0 COMPLIANT"]
     RK["Rust supela-guard-kernel<br/>#![forbid(unsafe_code)] · 0 deps<br/>SUP-ICI-01 · SUP-IPC-01 · WORM OS Lock"]
     OPA["OPA Rego v1 Fail-Closed<br/>31 tests de réfutation · allow_human_review"]
     TH["Corpus Académique & Institutionnel<br/>6 Thèses ORCID · CFF 1.2.0 · A12 · VR-01..20"]
@@ -27,6 +28,7 @@ flowchart LR
     OZ <-->|"SUP-IPC-01 stdio"| RK
     OZ -->|"JSON Draft 2020-12"| OPA
     OZ -->|"Ed25519 / Cosign v3"| TH
+    OZ <-->|"Traçabilité ISO 42001 & Portes Humaines"| AIMS
 ```
 
 ## Repères Institutionnels, Scientifiques & Sécurité
@@ -42,6 +44,8 @@ flowchart LR
 | [`docs/constitution/INTEGRATION_AZURE_FUNCTIONS_SUPELA.md`](docs/constitution/INTEGRATION_AZURE_FUNCTIONS_SUPELA.md) & [`serverless_laws_handler.py`](src/omega_zero/serverless_laws_handler.py) | Adaptateur serverless lecture seule compatible [`microsoft/vscode-azurefunctions`](https://github.com/microsoft/vscode-azurefunctions) (Python v2, OIDC sans secret, 0 verrouillage cloud) |
 | [`CITATION.cff`](CITATION.cff) & [`reports/theses_orcid_0009/`](reports/theses_orcid_0009/deposit_manifest.json) | Citation normalisée CFF 1.2.0, BibTeX, ORCID Work v3.0 et 6 thèses autonomes signées Ed25519 |
 | [`SECURITY.md`](SECURITY.md) & [`LICENSE`](LICENSE) | Politique de divulgation coordonnée (RFC 9116 / SSDF), modèle de menaces & licence `Apache-2.0` |
+| [`src/omega_zero/acp_gate.py`](src/omega_zero/acp_gate.py) | Adaptateur ACP v1 (`stdio` JSON-RPC 2.0) fail-closed avec opérateur $Q$, sas d'admission binaire et épreuve `T-E01` |
+| [`gadboisjean1000-arch/supela-aims-audit`](https://github.com/gadboisjean1000-arch/supela-aims-audit) | 3e pilier AIMS ISO/IEC 42001:2023 (`DRAFT_CANDIDATE_UNRATIFIED`, `0 COMPLIANT`, `SoA.json`, RFC 3161, PKI P-256) |
 | [`docs/constitution/INDEX_CONSTITUTION.md`](docs/constitution/INDEX_CONSTITUTION.md) | Bijection intégrale anti-orphelins (Règle A12) |
 
 ---

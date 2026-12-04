@@ -60,7 +60,7 @@
     "depots_github_forks": 11,
     "discussions_ia_google_docs": 54,
     "plateformes_ia_navigateurs": 9,
-    "fichiers_omega_zero_4d": 227,
+    "fichiers_omega_zero_4d": 229,
     "notebooks_colab": 4,
     "documents_drive_indexes": 494,
     "disques_locaux_suivis": 2,
@@ -1103,22 +1103,22 @@
       {
         "chemin": ".github/workflows/omega-zero-ci.yml",
         "categorie": ".github",
-        "taille_octets": 6996
+        "taille_octets": 7457
       },
       {
         "chemin": ".github/workflows/pages-encyclopedie.yml",
         "categorie": ".github",
-        "taille_octets": 4285
+        "taille_octets": 4500
       },
       {
         "chemin": ".github/workflows/release-provenance-zenodo.yml",
         "categorie": ".github",
-        "taille_octets": 2019
+        "taille_octets": 2062
       },
       {
         "chemin": ".github/workflows/vr-governance-triage.yml",
         "categorie": ".github",
-        "taille_octets": 2376
+        "taille_octets": 2505
       },
       {
         "chemin": ".gitignore",
@@ -1158,7 +1158,7 @@
       {
         "chemin": "README.md",
         "categorie": "root",
-        "taille_octets": 8034
+        "taille_octets": 8788
       },
       {
         "chemin": "SECURITY.md",
@@ -1213,7 +1213,7 @@
       {
         "chemin": "docs/constitution/INDEX_CONSTITUTION.md",
         "categorie": "docs",
-        "taille_octets": 34218
+        "taille_octets": 34621
       },
       {
         "chemin": "docs/constitution/INTEGRATION_AZURE_FUNCTIONS_SUPELA.md",
@@ -1243,7 +1243,7 @@
       {
         "chemin": "docs/constitution/MATRICE_CONFORMITE_INSTITUTIONNELLE.md",
         "categorie": "docs",
-        "taille_octets": 11006
+        "taille_octets": 11614
       },
       {
         "chemin": "docs/constitution/MECANIQUE_IRREVERSIBLE_GENERIC_SUPELA.md",
@@ -1873,7 +1873,12 @@
       {
         "chemin": "src/omega_zero/__init__.py",
         "categorie": "src",
-        "taille_octets": 7004
+        "taille_octets": 7424
+      },
+      {
+        "chemin": "src/omega_zero/acp_gate.py",
+        "categorie": "src",
+        "taille_octets": 20429
       },
       {
         "chemin": "src/omega_zero/attestation.py",
@@ -2029,6 +2034,11 @@
         "chemin": "tests/rego/omega_zero_invariants_test.rego",
         "categorie": "tests",
         "taille_octets": 15460
+      },
+      {
+        "chemin": "tests/test_acp_gate.py",
+        "categorie": "tests",
+        "taille_octets": 4852
       },
       {
         "chemin": "tests/test_agent_ready_engine.py",

@@ -1,5 +1,16 @@
 """Supela Ω-ZERO · Local–Cloud–4D executable engine and test harness."""
 
+from .acp_gate import (
+    ACPGateServer,
+    AdmissionDecision,
+    BinaryAdmissionGate,
+    ProofEvidence,
+    QVerdict,
+    SovereignEnvelope,
+    TE01ScenarioResult,
+    export_te01_csv,
+    run_te01_suite,
+)
 from .attestation import AttestationSigner, SignedAttestation
 from .grpo_bridge import (
     CandidateExploration,
@@ -149,7 +160,9 @@ __all__ = [
     "HUMAN_NORMATIVE_AUTHORITY",
     "REPORTED_M365_ARTIFACTS",
     "TRANSPORT_PROFILES",
+    "ACPGateServer",
     "AccessibilityMode",
+    "AdmissionDecision",
     "AgentCallReceipt",
     "AgentPolicyViolation",
     "AttestationSigner",
@@ -157,6 +170,7 @@ __all__ = [
     "AutoRevocationTransition",
     "BenchOutcome",
     "BenchVerdict",
+    "BinaryAdmissionGate",
     "BoundedAuthorityEvaluation",
     "CalculatedAuthorityAgent",
     "CandidateExploration",
@@ -214,9 +228,11 @@ __all__ = [
     "PCEPEngine",
     "PathBoundaryError",
     "Pi0Projector",
+    "ProofEvidence",
     "ProofLatticeLevel",
     "ProofStatus",
     "ProvenanceRecord",
+    "QVerdict",
     "Raccord",
     "RaccordStatus",
     "RatificationDecision",
@@ -234,6 +250,7 @@ __all__ = [
     "ServerlessHttpResponse",
     "SignatureStatus",
     "SignedAttestation",
+    "SovereignEnvelope",
     "SovereignNetReport",
     "SovereignSearchQuery",
     "SpaceTimeJurisdictionBin",
@@ -247,6 +264,7 @@ __all__ = [
     "SupelaRuntime",
     "SupelaRuntimeError",
     "SupelaStateTuple",
+    "TE01ScenarioResult",
     "ThawConditionGate",
     "ThreeDimensionalSeparation",
     "ToolSpec",
@@ -265,6 +283,7 @@ __all__ = [
     "build_default_runtime",
     "build_pcep_network_envelope",
     "evaluate_sensor_integrity",
+    "export_te01_csv",
     "handle_supela_http_request",
     "run_integrated_network_pipeline",
     "run_network_doctor",
@@ -273,6 +292,7 @@ __all__ = [
     "run_supela_laws_suite",
     "run_supela_math_unification",
     "run_supela_runtime_complete_cycle_demo",
+    "run_te01_suite",
     "verify_proof_lattice_axioms",
     "verify_vr_compliance",
 ]

@@ -87,6 +87,7 @@ Ce répertoire rassemble les artefacts normatifs, schémas JSON Draft 2020-12, m
 - `src/omega_zero/vr_compliance.py` — Auditeur déterministe `VR-01..VR-20` (`verify_vr_compliance`).
 - `src/omega_zero/network_bus.py` — Bus réseau CLI `omega-network` (`doctor`, `pipeline`, `pcep-prepare`, `sovereign-verify`, `math-eval`, `runtime-cycle` + pont `Supela-K3-Omega`).
 - `src/omega_zero/mcp_server.py` — Serveur MCP JSON-RPC 2.0 `stdin`/`stdout` exposant les 24 outils (`omega_*` + 11 `supela_*`) et 3 ressources constitutionnelles (`omega-zero-mcp`).
+- `src/omega_zero/acp_gate.py` — Adaptateur ACP v1 (JSON-RPC 2.0 sur `stdio`) fail-closed avec opérateur $Q$, sas d'admission binaire (`exit_code == 0`), découplage souverain et batterie `T-E01` / CSV.
 - `src/omega_zero/worm_ledger.py` — Coffre-fort WORM logique (manifeste lecture seule + ledger append-only chaîné SHA-256).
 - `src/omega_zero/attestation.py` — Signatures et vérifications cryptographiques Ed25519 non-répudiables.
 - `src/omega_zero/scenarios.py` — Scénario `TEST-4D-ESC-01` et second exemple inter-domaines hydrologie/droit/secours/éthique.
@@ -108,6 +109,7 @@ Ce répertoire rassemble les artefacts normatifs, schémas JSON Draft 2020-12, m
 - `tests/test_supela_math_core.py` — Tests du noyau mathématique unifié (`MAT-00..MAT-08`, GENERIC $\dot{E}=0, \dot{S}\ge 0$, validation humaine et CLI `math-eval`).
 - `tests/test_supela_runtime_v02.py` — Tests du Système Nerveux Supela Runtime v0.2 (`L0`–`L7`, `schemas/supela-state.schema.json`, blocage hors dépôt et commandes non autorisées, falsification registre SHA-256, refus auto-ratification IA, contradiction/révision `G1→G2`, réouverture et 11 outils MCP `supela_*`).
 - `tests/test_network_bus_and_mcp.py` — Tests bout-en-bout `GF1`–`GF5`, `VR-01..VR-20` (20/20), `omega-network doctor/pipeline` et sous-processus JSON-RPC 2.0 `mcp_server`.
+- `tests/test_acp_gate.py` — Tests ACP v1 (`initialize`, `session/new`, `session/prompt`, `session/cancel`), sas d'admission binaire, scénarios `T-E01` nominal et contournements, et export CSV.
 - `tests/test_opa_rego.py` — Pont `pytest` vérifiant `opa fmt`, `opa check --strict`, les 31 tests Rego et l'évaluation directe du rapport `TEST-4D-ESC-01` avec traces Guard-Kernel & GRPO.
 - `tests/test_worm_and_crypto.py` — Coffre-fort WORM, Ed25519, Cosign v3 `--bundle` et vérification A12.
 - `tests/test_properties_hypothesis.py` — Invariance exhaustive des 24 permutations (`E3`) et tests par propriétés `Hypothesis`.
