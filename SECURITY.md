@@ -27,10 +27,10 @@ Il n'y a pas d'astreinte.
 ## Serveur HTTP (`src/omega_zero/server.py`)
 
 - Écoute **`127.0.0.1`** par défaut. `HOST` surcharge cette valeur. `0.0.0.0` n'est utilisé que si l'opérateur le fixe. Le `Dockerfile` le fait pour Cloud Run.
-- Le processus parle HTTP en clair. **La terminaison TLS est attendue au proxy** (Cloud Run ou reverse proxy). Ce module ne fournit pas de certificat.
-- Si `SUPELA_BEARER_TOKEN` est non vide, toutes les routes sauf `GET /healthz` exigent `Authorization: Bearer`. La comparaison est à temps constant (empreinte SHA-256, puis `hmac.compare_digest`). Jeton absent ou vide : authentification désactivée.
-- `GET /healthz` reste anonyme pour les sondes de vivacité. Il ne renvoie aucun secret.
-- Limite simple en mémoire : `SUPELA_RATE_LIMIT` requêtes par `SUPELA_RATE_LIMIT_WINDOW_SECONDS` et par adresse TCP (défaut 60 / 60 s). `SUPELA_RATE_LIMIT=0` désactive la limite. Derrière un proxy, l'adresse vue est celle du proxy. Le compteur n'est pas partagé entre processus.
+- Le processus parle HTTP en clair. Il n'observe pas si un proxy termine le TLS. Le journal de démarrage dit `tls: absent-at-process`. L'attente d'un proxy est une consigne d'exploitation, pas une mesure.
+- Si `SUPELA_BEARER_TOKEN` est non vide, toutes les routes sauf `GET /healthz` exigent `Authorization: Bearer`. `hmac.compare_digest` compare des empreintes SHA-256 de taille fixe. Le temps de hachage du jeton présenté suit la longueur choisie par l'appelant. Le jeton configuré est toujours haché en entier. Aucune mesure ne couvre d'autres canaux temporels. Jeton absent ou vide : authentification désactivée. L'image conteneur ne pose pas de jeton, pour ne pas casser un déploiement existant.
+- `GET /healthz` reste anonyme et n'entre pas dans le quota. Il ne renvoie aucun secret.
+- Limite en mémoire, deux compartiments par adresse TCP (authentifié / non authentifié), défaut 60 requêtes / 60 s. `SUPELA_RATE_LIMIT=0` désactive la limite. `Retry-After` est le délai jusqu'à l'expiration de la requête la plus ancienne, arrondi à la seconde supérieure. Une table pleine évince l'entrée la moins récente. Derrière un proxy, l'adresse vue est celle du pair TCP. `X-Forwarded-For` n'est pas lu : il est falsifiable sans proxy de confiance. Le compteur n'est pas partagé entre processus. Un refus `401` ou `429` écrit une ligne JSON sur stderr (`event`, `peer`) sans jeton.
 
 ## Ce que le dépôt vérifie
 

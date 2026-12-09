@@ -27,23 +27,17 @@ jobs:
         include:
           - language: python
             build-mode: none
+          # CodeQL 2.27 n'accepte pas build-mode manual pour Rust : seulement none.
           - language: rust
-            build-mode: manual
+            build-mode: none
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - name: Installer Rust
-        if: matrix.language == 'rust'
-        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
       - name: Initialiser CodeQL
         uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
         with:
           languages: ${{ matrix.language }}
           build-mode: ${{ matrix.build-mode }}
-      - name: Compiler le guard kernel pour la trace CodeQL
-        if: matrix.language == 'rust'
-        working-directory: rust/supela-guard-kernel
-        run: cargo build --locked --all-targets
       - name: Analyser
         uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
         with:

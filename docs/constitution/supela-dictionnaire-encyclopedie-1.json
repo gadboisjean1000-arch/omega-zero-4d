@@ -1108,7 +1108,7 @@
       {
         "chemin": ".github/workflows/codeql.yml",
         "categorie": ".github",
-        "taille_octets": 2649
+        "taille_octets": 2379
       },
       {
         "chemin": ".github/workflows/omega-zero-ci.yml",
@@ -1173,7 +1173,7 @@
       {
         "chemin": "SECURITY.md",
         "categorie": "root",
-        "taille_octets": 2365
+        "taille_octets": 2992
       },
       {
         "chemin": "docs/VERIFICATION_REPORT.md",
@@ -1948,7 +1948,7 @@
       {
         "chemin": "src/omega_zero/server.py",
         "categorie": "src",
-        "taille_octets": 21565
+        "taille_octets": 24220
       },
       {
         "chemin": "src/omega_zero/serverless_laws_handler.py",
@@ -2113,7 +2113,7 @@
       {
         "chemin": "tests/test_server.py",
         "categorie": "tests",
-        "taille_octets": 25117
+        "taille_octets": 27843
       },
       {
         "chemin": "tests/test_sovereign_net.py",

@@ -19,7 +19,13 @@ from urllib.request import Request, urlopen
 
 import pytest
 
-from omega_zero.server import SupelaHttpServer, _bearer_matches, _bind_host, create_server
+from omega_zero.server import (
+    SupelaHttpServer,
+    _bearer_matches,
+    _bind_host,
+    _SlidingWindowRateLimiter,
+    create_server,
+)
 
 
 def _http_request(
@@ -363,7 +369,7 @@ def test_standalone_subprocess_zero_dependency() -> None:
         assert startup_info["host"] == "127.0.0.1"
         assert startup_info["port"] == free_port
         assert startup_info["auth_required"] is False
-        assert startup_info["tls"] == "terminated-at-proxy"
+        assert startup_info["tls"] == "absent-at-process"
         assert startup_info["instance_id"]
 
         base_url = f"http://127.0.0.1:{free_port}"
@@ -632,7 +638,7 @@ def test_explicit_token_overrides_env(monkeypatch: pytest.MonkeyPatch) -> None:
         thread.join(timeout=2.0)
 
 
-def test_rate_limit_returns_429() -> None:
+def test_rate_limit_returns_429_without_blocking_healthz() -> None:
     server = create_server(
         host="127.0.0.1",
         port=0,
@@ -644,24 +650,74 @@ def test_rate_limit_returns_429() -> None:
     thread.start()
     base_url = f"http://127.0.0.1:{server.server_address[1]}"
     try:
-        first, _, _ = _http_request(f"{base_url}/healthz")
-        second, _, _ = _http_request(f"{base_url}/healthz")
-        third, headers, data = _http_request(f"{base_url}/healthz")
-        assert first == 200
-        assert second == 200
+        first, _, _ = _http_request(f"{base_url}/limited")
+        second, _, _ = _http_request(f"{base_url}/limited")
+        third, headers, data = _http_request(f"{base_url}/limited")
+        assert first == 404
+        assert second == 404
         assert third == 429
         assert data["error"] == "RATE_LIMITED"
         assert data["admitted"] is False
-        assert headers.get("retry-after") == "60"
+        retry_after = headers.get("retry-after", "")
+        assert retry_after.isdigit()
+        assert 1 <= int(retry_after) <= 61
         assert headers.get("connection") == "close"
-        # Le serveur reste joignable : la réponse est un refus, pas un crash.
-        again, _, again_data = _http_request(f"{base_url}/healthz")
-        assert again == 429
-        assert again_data["error"] == "RATE_LIMITED"
+        assert server.security_counters.rate_limited >= 1
+        health, _, health_data = _http_request(f"{base_url}/healthz")
+        assert health == 200
+        assert health_data["status"] == "ALIVE"
     finally:
         server.shutdown()
         server.server_close()
         thread.join(timeout=2.0)
+
+
+def test_unauthenticated_quota_does_not_block_valid_bearer() -> None:
+    server = create_server(
+        host="127.0.0.1",
+        port=0,
+        auth_token="from-arg",
+        rate_limit=1,
+        rate_limit_window_seconds=60,
+    )
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    base_url = f"http://127.0.0.1:{server.server_address[1]}"
+    body = json.dumps(
+        {
+            "tool_name": "local_sha256",
+            "arguments": {"data": "bucket"},
+            "active_scope": "verify",
+        }
+    ).encode("utf-8")
+    try:
+        first, _, _ = _http_request(f"{base_url}/verify", method="POST", body=body)
+        second, _, denied = _http_request(f"{base_url}/verify", method="POST", body=body)
+        assert first == 401
+        assert second == 429
+        assert denied["error"] == "RATE_LIMITED"
+        assert server.security_counters.auth_failures >= 1
+        allowed, _, payload = _http_request(
+            f"{base_url}/verify",
+            method="POST",
+            body=body,
+            headers={"Authorization": "Bearer from-arg"},
+        )
+        assert allowed == 200
+        assert payload["admitted"] is True
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2.0)
+
+
+def test_full_rate_table_evicts_instead_of_rejecting_new_peer() -> None:
+    limiter = _SlidingWindowRateLimiter(5, 60.0, max_tracked=2)
+    assert limiter.allow("alpha", now=1.0).allowed is True
+    assert limiter.allow("beta", now=2.0).allowed is True
+    decision = limiter.allow("gamma", now=3.0)
+    assert decision.allowed is True
+    assert decision.retry_after_seconds == 0
 
 
 def test_invalid_rate_limit_env_is_rejected(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -684,6 +740,26 @@ def test_explicit_wildcard_bind_accepts_loopback_clients() -> None:
         server.shutdown()
         server.server_close()
         thread.join(timeout=2.0)
+
+
+def _tcp_listen_addresses(port: int) -> set[str] | None:
+    """Adresses IPv4 en écoute pour ``port``, lues dans ``/proc/net/tcp``.
+
+    ``None`` si ce fichier n'existe pas. ``0A`` est l'état TCP LISTEN.
+    """
+    proc = Path("/proc/net/tcp")
+    if not proc.is_file():
+        return None
+    found: set[str] = set()
+    for line in proc.read_text(encoding="utf-8").splitlines()[1:]:
+        fields = line.split()
+        if len(fields) < 4 or fields[3] != "0A":
+            continue
+        ip_hex, port_hex = fields[1].split(":")
+        if int(port_hex, 16) != port:
+            continue
+        found.add(socket.inet_ntoa(bytes.fromhex(ip_hex)[::-1]))
+    return found
 
 
 @pytest.mark.parametrize(
@@ -710,7 +786,12 @@ def test_main_bind_follows_host_env(host_env: str | None, expected_host: str) ->
         assert startup["status"] == "LISTENING"
         assert startup["host"] == expected_host
         assert startup["port"] == free_port
-        assert startup["tls"] == "terminated-at-proxy"
+        assert startup["tls"] == "absent-at-process"
+        listeners = _tcp_listen_addresses(free_port)
+        if listeners is not None:
+            assert expected_host in listeners
+            if expected_host == "127.0.0.1":
+                assert "0.0.0.0" not in listeners
         assert startup["auth_required"] is False
         status, _, data = _http_request(f"http://127.0.0.1:{free_port}/healthz")
         assert status == 200

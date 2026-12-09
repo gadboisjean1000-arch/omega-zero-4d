@@ -5,8 +5,8 @@ Le processus écoute ``127.0.0.1`` par défaut. ``HOST`` (lu par ``main``) perme
 clair : la terminaison TLS est attendue au proxy (Cloud Run ou reverse proxy).
 
 Si ``SUPELA_BEARER_TOKEN`` est non vide, toutes les routes sauf ``GET /healthz``
-exigent ``Authorization: Bearer``. La comparaison est à temps constant.
-``GET /healthz`` reste anonyme pour les sondes de vivacité.
+exigent ``Authorization: Bearer``. ``hmac.compare_digest`` compare des
+empreintes de taille fixe. ``GET /healthz`` reste anonyme et hors quota.
 """
 
 from __future__ import annotations
@@ -74,10 +74,12 @@ def _bind_host(raw: str | None = None) -> str:
 
 
 def _bearer_matches(presented: str, expected: str) -> bool:
-    """Compare deux jetons sans fuite de longueur ni de contenu.
+    """Compare deux jetons par empreintes de taille fixe.
 
-    Les empreintes SHA-256 ont une taille fixe. ``hmac.compare_digest`` les
-    compare alors en temps constant.
+    ``hmac.compare_digest`` est à temps constant sur ces empreintes. Le temps
+    de hachage du jeton présenté suit la longueur choisie par l'appelant. Le
+    jeton attendu est toujours haché en entier. Aucune mesure ne prétend
+    couvrir d'autres canaux temporels.
     """
     presented_digest = hashlib.sha256(presented.encode("utf-8")).digest()
     expected_digest = hashlib.sha256(expected.encode("utf-8")).digest()
@@ -146,16 +148,55 @@ def _resolve_rate_window(explicit: float | None) -> float:
     return _parse_positive_float(raw.strip(), "SUPELA_RATE_LIMIT_WINDOW_SECONDS")
 
 
-class _SlidingWindowRateLimiter:
-    """Compteur en mémoire par adresse TCP, non partagé entre processus."""
+class _RateDecision:
+    """Résultat d'un passage dans le limiteur. Aucun jeton n'y figure."""
 
-    def __init__(self, max_requests: int, window_seconds: float) -> None:
+    __slots__ = ("allowed", "retry_after_seconds")
+
+    def __init__(self, allowed: bool, retry_after_seconds: int) -> None:
+        self.allowed = allowed
+        self.retry_after_seconds = retry_after_seconds
+
+
+class _SecurityCounters:
+    """Compteurs de refus. Ils ne stockent ni jeton ni en-tête Authorization."""
+
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self.rate_limited = 0
+        self.auth_failures = 0
+
+    def record(self, event: str) -> None:
+        with self._lock:
+            if event == "RATE_LIMITED":
+                self.rate_limited += 1
+            elif event == "UNAUTHORIZED":
+                self.auth_failures += 1
+
+
+class _SlidingWindowRateLimiter:
+    """Compteur en mémoire par clé, non partagé entre processus.
+
+    Une table pleine évince l'entrée la moins récente au lieu de refuser
+    tout nouvel interlocuteur.
+    """
+
+    def __init__(
+        self,
+        max_requests: int,
+        window_seconds: float,
+        *,
+        max_tracked: int = _MAX_TRACKED_CLIENTS,
+    ) -> None:
         if max_requests < 0:
             raise ValueError("rate_limit doit être un entier >= 0.")
         if not math.isfinite(window_seconds) or window_seconds <= 0:
             raise ValueError("rate_limit_window_seconds doit être > 0.")
+        if max_tracked < 1:
+            raise ValueError("max_tracked doit être >= 1.")
         self._max_requests = max_requests
         self._window_seconds = window_seconds
+        self._max_tracked = max_tracked
         self._hits: dict[str, list[float]] = {}
         self._lock = threading.Lock()
 
@@ -167,26 +208,26 @@ class _SlidingWindowRateLimiter:
     def window_seconds(self) -> float:
         return self._window_seconds
 
-    def allow(self, key: str, now: float | None = None) -> bool:
+    def allow(self, key: str, now: float | None = None) -> _RateDecision:
         if self._max_requests == 0:
-            return True
+            return _RateDecision(True, 0)
         moment = time.monotonic() if now is None else now
         cutoff = moment - self._window_seconds
         with self._lock:
-            hits = self._hits.get(key)
-            if hits is None:
+            kept = [stamp for stamp in self._hits.get(key, []) if stamp > cutoff]
+            if key not in self._hits:
                 self._drop_stale_unlocked(cutoff)
-                if key not in self._hits and len(self._hits) >= _MAX_TRACKED_CLIENTS:
-                    return False
-                hits = []
-                self._hits[key] = hits
-            kept = [stamp for stamp in hits if stamp > cutoff]
+                if len(self._hits) >= self._max_tracked:
+                    self._evict_least_recent_unlocked()
             if len(kept) >= self._max_requests:
                 self._hits[key] = kept
-                return False
+                oldest = min(kept)
+                remaining = (oldest + self._window_seconds) - moment
+                retry_after = max(1, math.ceil(remaining))
+                return _RateDecision(False, retry_after)
             kept.append(moment)
             self._hits[key] = kept
-            return True
+            return _RateDecision(True, 0)
 
     def _drop_stale_unlocked(self, cutoff: float) -> None:
         stale = [
@@ -197,6 +238,15 @@ class _SlidingWindowRateLimiter:
         for client in stale:
             del self._hits[client]
 
+    def _evict_least_recent_unlocked(self) -> None:
+        if not self._hits:
+            return
+        oldest = min(
+            self._hits,
+            key=lambda client: self._hits[client][-1] if self._hits[client] else float("-inf"),
+        )
+        del self._hits[oldest]
+
 
 class SupelaHttpServer(ThreadingHTTPServer):
     allow_reuse_address = True
@@ -204,6 +254,7 @@ class SupelaHttpServer(ThreadingHTTPServer):
     runtime: Any
     auth_required: bool
     rate_limiter: _SlidingWindowRateLimiter
+    security_counters: _SecurityCounters
 
     def __init__(
         self,
@@ -238,6 +289,7 @@ def _make_handler(
     *,
     auth_token: str | None,
     rate_limiter: _SlidingWindowRateLimiter,
+    security_counters: _SecurityCounters,
 ) -> type[BaseHTTPRequestHandler]:
     class SupelaAgentRequestHandler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
@@ -258,9 +310,25 @@ def _make_handler(
             presented = _extract_bearer(self.headers.get("Authorization"))
             return _bearer_matches(presented, auth_token)
 
+        def _record_denial(self, event: str) -> None:
+            security_counters.record(event)
+            # stderr seulement : stdout est le journal de démarrage JSON.
+            # Ni le jeton ni l'en-tête Authorization ne sont écrits.
+            line = json.dumps(
+                {"event": event, "peer": self._peer_key()},
+                ensure_ascii=False,
+                separators=(",", ":"),
+            )
+            print(line, file=sys.stderr, flush=True)
+
         def _guard(self, *, allow_anonymous: bool) -> bool:
-            if not rate_limiter.allow(self._peer_key()):
-                retry_after = str(max(1, int(rate_limiter.window_seconds)))
+            # /healthz ne consomme pas le quota et ne demande pas de jeton.
+            if allow_anonymous:
+                return True
+            bucket = "auth" if self._authorized() else "anon"
+            decision = rate_limiter.allow(f"{self._peer_key()}|{bucket}")
+            if not decision.allowed:
+                self._record_denial("RATE_LIMITED")
                 self._send_json(
                     HTTPStatus.TOO_MANY_REQUESTS,
                     {
@@ -269,11 +337,12 @@ def _make_handler(
                         "error": "RATE_LIMITED",
                         "doctrine": "0$ PMU",
                     },
-                    extra_headers={"Retry-After": retry_after},
+                    extra_headers={"Retry-After": str(decision.retry_after_seconds)},
                 )
                 return False
-            if allow_anonymous or self._authorized():
+            if bucket == "auth":
                 return True
+            self._record_denial("UNAUTHORIZED")
             self._send_json(
                 HTTPStatus.UNAUTHORIZED,
                 {
@@ -534,6 +603,7 @@ def create_server(
         _resolve_rate_limit(rate_limit),
         _resolve_rate_window(rate_limit_window_seconds),
     )
+    counters = _SecurityCounters()
 
     if runtime is None:
         engine = _load_engine()
@@ -554,12 +624,14 @@ def create_server(
             resolved_scopes,
             auth_token=resolved_token,
             rate_limiter=limiter,
+            security_counters=counters,
         ),
         max_workers=max_workers,
     )
     server.runtime = active_runtime
     server.auth_required = resolved_token is not None
     server.rate_limiter = limiter
+    server.security_counters = counters
     return server
 
 
@@ -585,7 +657,7 @@ def main() -> int:
                 "host": host,
                 "port": bound_port,
                 "auth_required": server.auth_required,
-                "tls": "terminated-at-proxy",
+                "tls": "absent-at-process",
                 "instance_id": server.runtime.instance_id,
                 "doctrine": "0$ PMU",
             },
