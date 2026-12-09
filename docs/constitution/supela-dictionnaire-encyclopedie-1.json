@@ -60,7 +60,7 @@
     "depots_github_forks": 11,
     "discussions_ia_google_docs": 54,
     "plateformes_ia_navigateurs": 9,
-    "fichiers_omega_zero_4d": 227,
+    "fichiers_omega_zero_4d": 229,
     "notebooks_colab": 4,
     "documents_drive_indexes": 494,
     "disques_locaux_suivis": 2,
@@ -1023,7 +1023,7 @@
       {
         "chemin": ".agents/rules/git-workflow.md",
         "categorie": ".agents",
-        "taille_octets": 2248
+        "taille_octets": 2361
       },
       {
         "chemin": ".agents/rules/project-context.md",
@@ -1101,24 +1101,34 @@
         "taille_octets": 120
       },
       {
+        "chemin": ".github/dependabot.yml",
+        "categorie": ".github",
+        "taille_octets": 300
+      },
+      {
+        "chemin": ".github/workflows/codeql.yml",
+        "categorie": ".github",
+        "taille_octets": 2649
+      },
+      {
         "chemin": ".github/workflows/omega-zero-ci.yml",
         "categorie": ".github",
-        "taille_octets": 6996
+        "taille_octets": 7653
       },
       {
         "chemin": ".github/workflows/pages-encyclopedie.yml",
         "categorie": ".github",
-        "taille_octets": 4285
+        "taille_octets": 4566
       },
       {
         "chemin": ".github/workflows/release-provenance-zenodo.yml",
         "categorie": ".github",
-        "taille_octets": 2019
+        "taille_octets": 2108
       },
       {
         "chemin": ".github/workflows/vr-governance-triage.yml",
         "categorie": ".github",
-        "taille_octets": 2376
+        "taille_octets": 2538
       },
       {
         "chemin": ".gitignore",
@@ -1133,7 +1143,7 @@
       {
         "chemin": "Dockerfile",
         "categorie": "root",
-        "taille_octets": 499
+        "taille_octets": 682
       },
       {
         "chemin": "GEMINI.md",
@@ -1158,12 +1168,12 @@
       {
         "chemin": "README.md",
         "categorie": "root",
-        "taille_octets": 8034
+        "taille_octets": 8029
       },
       {
         "chemin": "SECURITY.md",
         "categorie": "root",
-        "taille_octets": 6518
+        "taille_octets": 2365
       },
       {
         "chemin": "docs/VERIFICATION_REPORT.md",
@@ -1193,7 +1203,7 @@
       {
         "chemin": "docs/constitution/ENCYCLOPEDIE_DICTIONNAIRE.html",
         "categorie": "docs",
-        "taille_octets": 323053
+        "taille_octets": 323228
       },
       {
         "chemin": "docs/constitution/ENCYCLOPEDIE_DICTIONNAIRE.md",
@@ -1213,7 +1223,7 @@
       {
         "chemin": "docs/constitution/INDEX_CONSTITUTION.md",
         "categorie": "docs",
-        "taille_octets": 34218
+        "taille_octets": 34878
       },
       {
         "chemin": "docs/constitution/INTEGRATION_AZURE_FUNCTIONS_SUPELA.md",
@@ -1473,7 +1483,7 @@
       {
         "chemin": "docs/constitution/supela-dictionnaire-encyclopedie-1.json",
         "categorie": "docs",
-        "taille_octets": 178212
+        "taille_octets": 178463
       },
       {
         "chemin": "omega.ps1",
@@ -1488,7 +1498,7 @@
       {
         "chemin": "pyproject.toml",
         "categorie": "root",
-        "taille_octets": 1534
+        "taille_octets": 1557
       },
       {
         "chemin": "quarantine/README.md",
@@ -1938,7 +1948,7 @@
       {
         "chemin": "src/omega_zero/server.py",
         "categorie": "src",
-        "taille_octets": 13498
+        "taille_octets": 21565
       },
       {
         "chemin": "src/omega_zero/serverless_laws_handler.py",
@@ -2103,7 +2113,7 @@
       {
         "chemin": "tests/test_server.py",
         "categorie": "tests",
-        "taille_octets": 14157
+        "taille_octets": 25117
       },
       {
         "chemin": "tests/test_sovereign_net.py",

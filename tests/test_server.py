@@ -19,7 +19,7 @@ from urllib.request import Request, urlopen
 
 import pytest
 
-from omega_zero.server import SupelaHttpServer, create_server
+from omega_zero.server import SupelaHttpServer, _bearer_matches, _bind_host, create_server
 
 
 def _http_request(
@@ -48,7 +48,7 @@ def _find_free_port() -> int:
 
 @pytest.fixture()
 def live_server() -> Iterator[tuple[str, SupelaHttpServer]]:
-    server = create_server(host="127.0.0.1", port=0)
+    server = create_server(host="127.0.0.1", port=0, auth_token="", rate_limit=0)
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     host, port = server.server_address[0], server.server_address[1]
@@ -269,7 +269,13 @@ def test_concurrent_verify_returns_exact_matching_proof(
 
 
 def test_server_allowed_scopes_policy() -> None:
-    server = create_server(host="127.0.0.1", port=0, allowed_scopes=frozenset({"verify"}))
+    server = create_server(
+        host="127.0.0.1",
+        port=0,
+        allowed_scopes=frozenset({"verify"}),
+        auth_token="",
+        rate_limit=0,
+    )
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     base_url = f"http://{server.server_address[0]}:{server.server_address[1]}"
@@ -322,6 +328,9 @@ def test_standalone_subprocess_zero_dependency() -> None:
     env["PORT"] = str(free_port)
     env["PYTHONPATH"] = ""
     env["PYTHONUTF8"] = "1"
+    env.pop("SUPELA_BEARER_TOKEN", None)
+    env.pop("SUPELA_RATE_LIMIT", None)
+    env.pop("SUPELA_RATE_LIMIT_WINDOW_SECONDS", None)
 
     # -S désactive site-packages : prouve mécaniquement le 0-dépendance tiers
     proc = subprocess.Popen(
@@ -351,7 +360,10 @@ def test_standalone_subprocess_zero_dependency() -> None:
         assert startup_line, f"Serveur non démarré (returncode={proc.poll()})"
         startup_info = json.loads(startup_line)
         assert startup_info["status"] == "LISTENING"
+        assert startup_info["host"] == "127.0.0.1"
         assert startup_info["port"] == free_port
+        assert startup_info["auth_required"] is False
+        assert startup_info["tls"] == "terminated-at-proxy"
         assert startup_info["instance_id"]
 
         base_url = f"http://127.0.0.1:{free_port}"
@@ -414,3 +426,302 @@ def test_standalone_subprocess_zero_dependency() -> None:
         except subprocess.TimeoutExpired:
             proc.kill()
             proc.wait(timeout=5.0)
+
+
+def _stop_process(proc: subprocess.Popen[str]) -> None:
+    proc.terminate()
+    try:
+        proc.wait(timeout=5.0)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+        proc.wait(timeout=5.0)
+
+
+def _read_standalone_startup(proc: subprocess.Popen[str]) -> dict[str, Any]:
+    assert proc.stdout is not None
+    line_queue: queue.Queue[str] = queue.Queue()
+
+    def _read_first_line() -> None:
+        assert proc.stdout is not None
+        line_queue.put(proc.stdout.readline().strip())
+
+    reader = threading.Thread(target=_read_first_line, daemon=True)
+    reader.start()
+    try:
+        startup_line = line_queue.get(timeout=5.0)
+    except queue.Empty as exc:
+        raise AssertionError(f"Timeout au démarrage de server.py (rc={proc.poll()})") from exc
+    assert startup_line, f"Serveur non démarré (returncode={proc.poll()})"
+    loaded: dict[str, Any] = json.loads(startup_line)
+    return loaded
+
+
+def _spawn_standalone(env: dict[str, str]) -> subprocess.Popen[str]:
+    repo_root = Path(__file__).resolve().parents[1]
+    server_script = repo_root / "src" / "omega_zero" / "server.py"
+    return subprocess.Popen(
+        [sys.executable, "-S", str(server_script)],
+        cwd=str(repo_root),
+        env=env,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        encoding="utf-8",
+    )
+
+
+def test_bind_host_blank_is_loopback(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("HOST", "   ")
+    assert _bind_host() == "127.0.0.1"
+    assert _bind_host("") == "127.0.0.1"
+    assert _bind_host("0.0.0.0") == "0.0.0.0"
+    monkeypatch.delenv("HOST", raising=False)
+    assert _bind_host() == "127.0.0.1"
+
+
+def test_create_server_defaults_loopback_without_auth(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("SUPELA_BEARER_TOKEN", raising=False)
+    monkeypatch.delenv("SUPELA_RATE_LIMIT", raising=False)
+    monkeypatch.delenv("SUPELA_RATE_LIMIT_WINDOW_SECONDS", raising=False)
+    server = create_server(port=0)
+    try:
+        assert server.server_address[0] == "127.0.0.1"
+        assert server.auth_required is False
+        assert server.rate_limiter.max_requests == 60
+        assert server.rate_limiter.window_seconds == 60.0
+    finally:
+        server.server_close()
+
+
+def test_explicit_empty_token_overrides_env(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("SUPELA_BEARER_TOKEN", "from-env")
+    server = create_server(host="127.0.0.1", port=0, auth_token="", rate_limit=0)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    base_url = f"http://127.0.0.1:{server.server_address[1]}"
+    try:
+        assert server.auth_required is False
+        status, _, data = _http_request(f"{base_url}/healthz")
+        assert status == 200
+        assert data["status"] == "ALIVE"
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2.0)
+
+
+def test_bearer_matches_unequal_lengths() -> None:
+    assert _bearer_matches("exact-token", "exact-token") is True
+    assert _bearer_matches("short", "exact-token") is False
+    assert _bearer_matches("", "exact-token") is False
+    assert _bearer_matches("exact-token-and-more", "exact-token") is False
+
+
+def test_bearer_required_except_healthz_when_token_set(monkeypatch: pytest.MonkeyPatch) -> None:
+    token = "super-secret-token-value"
+    monkeypatch.setenv("SUPELA_BEARER_TOKEN", token)
+    server = create_server(host="127.0.0.1", port=0, rate_limit=0)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    base_url = f"http://127.0.0.1:{server.server_address[1]}"
+    body = json.dumps(
+        {
+            "tool_name": "local_sha256",
+            "arguments": {"data": "auth"},
+            "active_scope": "verify",
+        }
+    ).encode("utf-8")
+    try:
+        assert server.auth_required is True
+        health_status, _, health = _http_request(f"{base_url}/healthz")
+        assert health_status == 200
+        assert health["status"] == "ALIVE"
+
+        missing_status, missing_headers, missing = _http_request(
+            f"{base_url}/verify",
+            method="POST",
+            body=body,
+            headers={"Content-Type": "application/json"},
+        )
+        assert missing_status == 401
+        assert missing["error"] == "UNAUTHORIZED"
+        assert missing["admitted"] is False
+        assert missing_headers.get("www-authenticate") == 'Bearer realm="supela"'
+        assert token not in json.dumps(missing)
+
+        wrong_status, _, wrong = _http_request(
+            f"{base_url}/verify",
+            method="POST",
+            body=body,
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": "Bearer wrong-token",
+            },
+        )
+        assert wrong_status == 401
+        assert wrong["error"] == "UNAUTHORIZED"
+        assert "wrong-token" not in json.dumps(wrong)
+
+        basic_status, _, _basic = _http_request(
+            f"{base_url}/verify",
+            method="POST",
+            body=body,
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Basic {token}",
+            },
+        )
+        assert basic_status == 401
+
+        ok_status, _, ok = _http_request(
+            f"{base_url}/verify",
+            method="POST",
+            body=body,
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {token}",
+            },
+        )
+        assert ok_status == 200
+        assert ok["state"] == [1, 1, 1, 1]
+        assert ok["admitted"] is True
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2.0)
+
+
+def test_explicit_token_overrides_env(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("SUPELA_BEARER_TOKEN", "from-env")
+    server = create_server(host="127.0.0.1", port=0, auth_token="from-arg", rate_limit=0)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    base_url = f"http://127.0.0.1:{server.server_address[1]}"
+    body = json.dumps(
+        {
+            "tool_name": "local_sha256",
+            "arguments": {"data": "override"},
+            "active_scope": "verify",
+        }
+    ).encode("utf-8")
+    try:
+        denied, _, _ = _http_request(
+            f"{base_url}/verify",
+            method="POST",
+            body=body,
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": "Bearer from-env",
+            },
+        )
+        assert denied == 401
+        allowed, _, payload = _http_request(
+            f"{base_url}/verify",
+            method="POST",
+            body=body,
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": "Bearer from-arg",
+            },
+        )
+        assert allowed == 200
+        assert payload["admitted"] is True
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2.0)
+
+
+def test_rate_limit_returns_429() -> None:
+    server = create_server(
+        host="127.0.0.1",
+        port=0,
+        auth_token="",
+        rate_limit=2,
+        rate_limit_window_seconds=60,
+    )
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    base_url = f"http://127.0.0.1:{server.server_address[1]}"
+    try:
+        first, _, _ = _http_request(f"{base_url}/healthz")
+        second, _, _ = _http_request(f"{base_url}/healthz")
+        third, headers, data = _http_request(f"{base_url}/healthz")
+        assert first == 200
+        assert second == 200
+        assert third == 429
+        assert data["error"] == "RATE_LIMITED"
+        assert data["admitted"] is False
+        assert headers.get("retry-after") == "60"
+        assert headers.get("connection") == "close"
+        # Le serveur reste joignable : la réponse est un refus, pas un crash.
+        again, _, again_data = _http_request(f"{base_url}/healthz")
+        assert again == 429
+        assert again_data["error"] == "RATE_LIMITED"
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2.0)
+
+
+def test_invalid_rate_limit_env_is_rejected(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("SUPELA_RATE_LIMIT", "beaucoup")
+    with pytest.raises(ValueError, match="SUPELA_RATE_LIMIT"):
+        create_server(host="127.0.0.1", port=0)
+
+
+def test_explicit_wildcard_bind_accepts_loopback_clients() -> None:
+    server = create_server(host="0.0.0.0", port=0, auth_token="", rate_limit=0)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    port = server.server_address[1]
+    try:
+        assert server.server_address[0] == "0.0.0.0"
+        status, _, data = _http_request(f"http://127.0.0.1:{port}/healthz")
+        assert status == 200
+        assert data["status"] == "ALIVE"
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2.0)
+
+
+@pytest.mark.parametrize(
+    ("host_env", "expected_host"),
+    [(None, "127.0.0.1"), ("0.0.0.0", "0.0.0.0")],
+)
+def test_main_bind_follows_host_env(host_env: str | None, expected_host: str) -> None:
+    free_port = _find_free_port()
+    env = os.environ.copy()
+    env["PORT"] = str(free_port)
+    env["PYTHONPATH"] = ""
+    env["PYTHONUTF8"] = "1"
+    env.pop("SUPELA_BEARER_TOKEN", None)
+    env.pop("SUPELA_RATE_LIMIT", None)
+    env.pop("SUPELA_RATE_LIMIT_WINDOW_SECONDS", None)
+    if host_env is None:
+        env.pop("HOST", None)
+    else:
+        env["HOST"] = host_env
+
+    proc = _spawn_standalone(env)
+    try:
+        startup = _read_standalone_startup(proc)
+        assert startup["status"] == "LISTENING"
+        assert startup["host"] == expected_host
+        assert startup["port"] == free_port
+        assert startup["tls"] == "terminated-at-proxy"
+        assert startup["auth_required"] is False
+        status, _, data = _http_request(f"http://127.0.0.1:{free_port}/healthz")
+        assert status == 200
+        assert data["status"] == "ALIVE"
+    finally:
+        _stop_process(proc)
+
+
+def test_dockerfile_opts_into_all_interfaces_for_the_proxy() -> None:
+    dockerfile = (Path(__file__).resolve().parents[1] / "Dockerfile").read_text(encoding="utf-8")
+    assert "HOST=0.0.0.0" in dockerfile
+    lowered = dockerfile.lower()
+    assert "tls" in lowered
+    assert "proxy" in lowered

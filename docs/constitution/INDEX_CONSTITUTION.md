@@ -7,7 +7,7 @@ Ce répertoire rassemble les artefacts normatifs, schémas JSON Draft 2020-12, m
 - [LICENSE](../../LICENSE) — Licence open-source internationale SPDX `Apache-2.0` (clause brevet + attribution).
 - [NOTICE](../../NOTICE) — Notice légale d'attribution souveraine (Jean-François Gadbois · ORCID `0009-0001-5361-6795` · Supela K Omega).
 - [CITATION.cff](../../CITATION.cff) — Métadonnées de citation académique normalisées (CFF v1.2.0 / BibTeX / ORCID / Zenodo).
-- [SECURITY.md](../../SECURITY.md) — Politique de sécurité, divulgation coordonnée (RFC 9116 / NIST SSDF) et frontière honnête des garanties CI vs silicium.
+- [SECURITY.md](../../SECURITY.md) — Divulgation privée via GitHub Security Advisories, accusé de réception sous 7 jours, aucune certification. Objectif seulement : en convergence vers ISO/IEC 27001 et ITSG-33.
 - [.gitattributes](../../.gitattributes) — Normalisation déterministe des fins de ligne (`LF` pour Rego/Python/Rust/Makefile, `CRLF` pour PowerShell).
 - [.editorconfig](../../.editorconfig) — Convention de formatage inter-IDE déterministe (`UTF-8`, `LF`, `tab` pour Rego/Makefile, compatible VSCodium/VS Code).
 - [FORMALISATION_MATHEMATIQUE_UNIFIEE.md](FORMALISATION_MATHEMATIQUE_UNIFIEE.md) — Monographie mathématique unifiée (`MAT-00..MAT-08`, treillis $G_0..G_4$, théorème d'agrégation `VR-Fractal-Ω`, `GENERIC n-D` $M \succeq 0$, simplexe exact `SGG_v2`, contraction `TZI`, `GRPO`).
@@ -119,10 +119,12 @@ Ce répertoire rassemble les artefacts normatifs, schémas JSON Draft 2020-12, m
 ## 5. Politiques OPA Rego v1 & CI (`policies/`, `tests/rego/`, `.github/workflows/`)
 - `policies/omega_zero_invariants.rego` — Contrôle de cohérence `coherence_satisfied` (`sup_ici_01_satisfied`, `grpo_guardrails_satisfied`) et barrière `allow_human_review`.
 - `tests/rego/omega_zero_invariants_test.rego` — Suite de réfutation OPA (22 tests : 3 cas positifs + 19 cas négatifs).
-- `.github/workflows/omega-zero-ci.yml` — Pipeline GitHub Actions Python 3.11 + Draft 2020-12 + OPA Rego v1 + Cosign v3 + Sigstore Fulcio/OIDC & Rekor keyless + PowerShell Pester + `vr_compliance_check` + `omega-network`.
+- `.github/workflows/omega-zero-ci.yml` — Pipeline GitHub Actions Python 3.11 + Draft 2020-12 + OPA Rego v1 + Cosign v3 + Sigstore Fulcio/OIDC & Rekor keyless + PowerShell Pester + `vr_compliance_check` + `omega-network`. Permission workflow `contents: read`. Planification hebdomadaire le lundi 06:00 UTC. Actions tierces épinglées par commit.
 - `.github/workflows/pages-encyclopedie.yml` — Workflow GitHub Pages (`push` sur `main` et `workflow_dispatch`) séparant trace versionnée et publication après validation parité/JS. Un commit qui n'est plus la pointe de `main` ne remplace pas la surface déjà publiée.
 - `.github/workflows/release-provenance-zenodo.yml` — Workflow de provenance sur GitHub Release (`release: published`) générant `SHA256SUMS.txt`, signant en mode keyless via Sigstore Fulcio/OIDC + Rekor et joignant le bundle vérifiable à la Release (complémentaire à l'archivage DOI Zenodo).
 - `.github/workflows/vr-governance-triage.yml` — Audit continu `VR-01..VR-20` et triage automatique des issues `VR-BUG..VR-GOVERNANCE`.
+- `.github/workflows/codeql.yml` — CodeQL Python et Rust, plus audit `pip-audit` / `cargo audit` (l'étape d'audit est en continue-on-error).
+- `.github/dependabot.yml` — Mises à jour hebdomadaires Dependabot pour github-actions, pip et cargo.
 
 ## 6. Règles, Environnement Cloud, Configuration MCP & Skills (`.agents/`)
 - `.agents/environment.json` — Provisionnement cloud idempotent et non-interactif (`.venv`, `.[dev]`, `opa` v1.22.4 & `cosign` v3.1.4 vérifiés SHA-256).
@@ -242,10 +244,10 @@ Ce répertoire rassemble les artefacts normatifs, schémas JSON Draft 2020-12, m
 - `reports/theses_orcid_0009/deposit_manifest.json` — Manifeste complet horodaté UTC et signé Ed25519.
 
 ## 11. Sas Agent Ready (GEAR) & Déploiement Cloud Run 0$ PMU
-- [Dockerfile](../../Dockerfile) — Image conteneur minimale `python:3.12-slim` non-root écoutant `0.0.0.0:$PORT` sans dépendance tierce.
+- [Dockerfile](../../Dockerfile) — Image `python:3.12-slim` non-root. Le processus écoute `127.0.0.1` par défaut ; l'image fixe `HOST=0.0.0.0` pour le proxy Cloud Run, qui termine le TLS. Aucune dépendance tierce.
 - [.dockerignore](../../.dockerignore) — Exclusion des artefacts locaux, tests, caches et clés pour maintenir le registre sous le seuil gratuit.
 - [requirements.txt](../../requirements.txt) — Manifeste Python vide (0 dépendance externe, 100 % stdlib).
 - `src/omega_zero/supela_agent_ready_engine.py` — Moteur d'orchestration agentique fail-closed (`SupelaAgentRuntime`, `ToolSpec`, chaîne WORM SHA-256).
-- `src/omega_zero/server.py` — Serveur HTTP 100 % Python stdlib pour Cloud Run (`GET /healthz`, `POST /verify`).
+- `src/omega_zero/server.py` — Serveur HTTP stdlib (`GET /healthz`, `POST /verify`). Écoute `127.0.0.1` sauf `HOST`. Jeton `SUPELA_BEARER_TOKEN` optionnel, comparaison à temps constant, limite en mémoire. TLS attendu au proxy.
 - `tests/test_agent_ready_engine.py` — Banc d'épreuve du sas Agent Ready (`(1,1,1,1)` vs $\Pi_0 \implies (0,0,0,0)$).
-- `tests/test_server.py` — Tests HTTP `/healthz`, `/verify` et test subprocess autonome sans dépendance externe.
+- `tests/test_server.py` — Tests HTTP `/healthz`, `/verify`, jeton bearer, limite de débit, hôte d'écoute et sous-processus sans dépendance externe.

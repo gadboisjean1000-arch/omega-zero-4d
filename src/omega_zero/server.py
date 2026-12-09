@@ -1,13 +1,26 @@
-"""Serveur HTTP 100 % stdlib (0$ PMU) pour Google Cloud Run et sas Agent Ready."""
+"""Serveur HTTP 100 % stdlib (0$ PMU) pour un sas local et Cloud Run.
+
+Le processus écoute ``127.0.0.1`` par défaut. ``HOST`` (lu par ``main``) permet
+à un conteneur ou à Cloud Run de fixer ``0.0.0.0``. Ce module parle HTTP en
+clair : la terminaison TLS est attendue au proxy (Cloud Run ou reverse proxy).
+
+Si ``SUPELA_BEARER_TOKEN`` est non vide, toutes les routes sauf ``GET /healthz``
+exigent ``Authorization: Bearer``. La comparaison est à temps constant.
+``GET /healthz`` reste anonyme pour les sondes de vivacité.
+"""
 
 from __future__ import annotations
 
+import hashlib
+import hmac
 import importlib.util
 import json
+import math
 import os
 import signal
 import sys
 import threading
+import time
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -21,6 +34,10 @@ if TYPE_CHECKING:
 MAX_BODY_BYTES = 65_536
 REQUEST_TIMEOUT_SECONDS = 10.0
 DEFAULT_MAX_WORKERS = 32
+DEFAULT_BIND_HOST = "127.0.0.1"
+DEFAULT_RATE_LIMIT = 60
+DEFAULT_RATE_WINDOW_SECONDS = 60.0
+_MAX_TRACKED_CLIENTS = 4096
 
 
 def _load_engine() -> ModuleType:
@@ -49,10 +66,144 @@ def _reject_json_constant(token: str) -> Any:
     raise ValueError(f"Constante JSON non standard refusée : {token}")
 
 
+def _bind_host(raw: str | None = None) -> str:
+    """Hôte d'écoute. Chaîne vide ou absente : boucle locale."""
+    if raw is None:
+        raw = os.environ.get("HOST", "")
+    return raw.strip() or DEFAULT_BIND_HOST
+
+
+def _bearer_matches(presented: str, expected: str) -> bool:
+    """Compare deux jetons sans fuite de longueur ni de contenu.
+
+    Les empreintes SHA-256 ont une taille fixe. ``hmac.compare_digest`` les
+    compare alors en temps constant.
+    """
+    presented_digest = hashlib.sha256(presented.encode("utf-8")).digest()
+    expected_digest = hashlib.sha256(expected.encode("utf-8")).digest()
+    return hmac.compare_digest(presented_digest, expected_digest)
+
+
+def _extract_bearer(header: str | None) -> str:
+    if header is None:
+        return ""
+    scheme, separator, credential = header.strip().partition(" ")
+    if separator == "" or scheme.lower() != "bearer":
+        return ""
+    return credential.strip()
+
+
+def _parse_non_negative_int(raw: str, name: str) -> int:
+    try:
+        value = int(raw)
+    except ValueError as exc:
+        raise ValueError(f"{name} doit être un entier >= 0.") from exc
+    if value < 0:
+        raise ValueError(f"{name} doit être un entier >= 0.")
+    return value
+
+
+def _parse_positive_float(raw: str, name: str) -> float:
+    try:
+        value = float(raw)
+    except ValueError as exc:
+        raise ValueError(f"{name} doit être un nombre > 0.") from exc
+    if not math.isfinite(value) or value <= 0:
+        raise ValueError(f"{name} doit être un nombre > 0.")
+    return value
+
+
+def _resolve_auth_token(explicit: str | None) -> str | None:
+    """Jeton effectif. ``None`` ou chaîne vide : authentification désactivée.
+
+    Un argument explicite (y compris ``""``) l'emporte sur l'environnement,
+    afin que les tests et les appelants ne héritent pas d'un jeton ambiant.
+    """
+    if explicit is not None:
+        token = explicit.strip()
+        return token or None
+    token = os.environ.get("SUPELA_BEARER_TOKEN", "").strip()
+    return token or None
+
+
+def _resolve_rate_limit(explicit: int | None) -> int:
+    if explicit is not None:
+        if explicit < 0:
+            raise ValueError("rate_limit doit être un entier >= 0.")
+        return explicit
+    raw = os.environ.get("SUPELA_RATE_LIMIT")
+    if raw is None or raw.strip() == "":
+        return DEFAULT_RATE_LIMIT
+    return _parse_non_negative_int(raw.strip(), "SUPELA_RATE_LIMIT")
+
+
+def _resolve_rate_window(explicit: float | None) -> float:
+    if explicit is not None:
+        return _parse_positive_float(str(explicit), "rate_limit_window_seconds")
+    raw = os.environ.get("SUPELA_RATE_LIMIT_WINDOW_SECONDS")
+    if raw is None or raw.strip() == "":
+        return DEFAULT_RATE_WINDOW_SECONDS
+    return _parse_positive_float(raw.strip(), "SUPELA_RATE_LIMIT_WINDOW_SECONDS")
+
+
+class _SlidingWindowRateLimiter:
+    """Compteur en mémoire par adresse TCP, non partagé entre processus."""
+
+    def __init__(self, max_requests: int, window_seconds: float) -> None:
+        if max_requests < 0:
+            raise ValueError("rate_limit doit être un entier >= 0.")
+        if not math.isfinite(window_seconds) or window_seconds <= 0:
+            raise ValueError("rate_limit_window_seconds doit être > 0.")
+        self._max_requests = max_requests
+        self._window_seconds = window_seconds
+        self._hits: dict[str, list[float]] = {}
+        self._lock = threading.Lock()
+
+    @property
+    def max_requests(self) -> int:
+        return self._max_requests
+
+    @property
+    def window_seconds(self) -> float:
+        return self._window_seconds
+
+    def allow(self, key: str, now: float | None = None) -> bool:
+        if self._max_requests == 0:
+            return True
+        moment = time.monotonic() if now is None else now
+        cutoff = moment - self._window_seconds
+        with self._lock:
+            hits = self._hits.get(key)
+            if hits is None:
+                self._drop_stale_unlocked(cutoff)
+                if key not in self._hits and len(self._hits) >= _MAX_TRACKED_CLIENTS:
+                    return False
+                hits = []
+                self._hits[key] = hits
+            kept = [stamp for stamp in hits if stamp > cutoff]
+            if len(kept) >= self._max_requests:
+                self._hits[key] = kept
+                return False
+            kept.append(moment)
+            self._hits[key] = kept
+            return True
+
+    def _drop_stale_unlocked(self, cutoff: float) -> None:
+        stale = [
+            client
+            for client, stamps in self._hits.items()
+            if not any(stamp > cutoff for stamp in stamps)
+        ]
+        for client in stale:
+            del self._hits[client]
+
+
 class SupelaHttpServer(ThreadingHTTPServer):
     allow_reuse_address = True
     daemon_threads = True
     runtime: Any
+    auth_required: bool
+    rate_limiter: _SlidingWindowRateLimiter
 
     def __init__(
         self,
@@ -84,6 +235,9 @@ class SupelaHttpServer(ThreadingHTTPServer):
 def _make_handler(
     runtime: Any,
     allowed_scopes: frozenset[str] | None,
+    *,
+    auth_token: str | None,
+    rate_limiter: _SlidingWindowRateLimiter,
 ) -> type[BaseHTTPRequestHandler]:
     class SupelaAgentRequestHandler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
@@ -91,6 +245,46 @@ def _make_handler(
 
         def log_message(self, format: str, *args: Any) -> None:
             return
+
+        def _peer_key(self) -> str:
+            address = self.client_address
+            if isinstance(address, tuple) and len(address) >= 1:
+                return str(address[0])
+            return "unknown"
+
+        def _authorized(self) -> bool:
+            if auth_token is None:
+                return True
+            presented = _extract_bearer(self.headers.get("Authorization"))
+            return _bearer_matches(presented, auth_token)
+
+        def _guard(self, *, allow_anonymous: bool) -> bool:
+            if not rate_limiter.allow(self._peer_key()):
+                retry_after = str(max(1, int(rate_limiter.window_seconds)))
+                self._send_json(
+                    HTTPStatus.TOO_MANY_REQUESTS,
+                    {
+                        "state": [0, 0, 0, 0],
+                        "admitted": False,
+                        "error": "RATE_LIMITED",
+                        "doctrine": "0$ PMU",
+                    },
+                    extra_headers={"Retry-After": retry_after},
+                )
+                return False
+            if allow_anonymous or self._authorized():
+                return True
+            self._send_json(
+                HTTPStatus.UNAUTHORIZED,
+                {
+                    "state": [0, 0, 0, 0],
+                    "admitted": False,
+                    "error": "UNAUTHORIZED",
+                    "doctrine": "0$ PMU",
+                },
+                extra_headers={"WWW-Authenticate": 'Bearer realm="supela"'},
+            )
+            return False
 
         def _send_json(
             self,
@@ -269,7 +463,11 @@ def _make_handler(
         def do_GET(self) -> None:
             path = urlparse(self.path).path
             if path == "/healthz":
+                if not self._guard(allow_anonymous=True):
+                    return
                 self._send_json(HTTPStatus.OK, {"status": "ALIVE", "doctrine": "0$ PMU"})
+                return
+            if not self._guard(allow_anonymous=False):
                 return
             if path == "/verify":
                 self._method_not_allowed("POST")
@@ -277,6 +475,8 @@ def _make_handler(
             self._not_found()
 
         def do_POST(self) -> None:
+            if not self._guard(allow_anonymous=False):
+                return
             path = urlparse(self.path).path
             if path == "/verify":
                 self._handle_verify()
@@ -287,6 +487,8 @@ def _make_handler(
             self._not_found()
 
         def _handle_disallowed_method(self) -> None:
+            if not self._guard(allow_anonymous=False):
+                return
             path = urlparse(self.path).path
             if path == "/healthz":
                 self._method_not_allowed("GET")
@@ -312,14 +514,27 @@ def _make_handler(
 
 
 def create_server(
-    host: str = "0.0.0.0",
+    host: str = DEFAULT_BIND_HOST,
     port: int = 8080,
     runtime: SupelaAgentRuntime | None = None,
     *,
     allowed_scopes: frozenset[str] | None = None,
     max_workers: int = DEFAULT_MAX_WORKERS,
+    auth_token: str | None = None,
+    rate_limit: int | None = None,
+    rate_limit_window_seconds: float | None = None,
 ) -> SupelaHttpServer:
-    """Instancie le serveur HTTP stdlib Cloud Run (0$ PMU)."""
+    """Instancie le serveur HTTP stdlib.
+
+    ``host`` vaut ``127.0.0.1`` sauf argument explicite. ``main`` lit ``HOST``.
+    Le TLS n'est pas terminé dans ce processus.
+    """
+    resolved_token = _resolve_auth_token(auth_token)
+    limiter = _SlidingWindowRateLimiter(
+        _resolve_rate_limit(rate_limit),
+        _resolve_rate_window(rate_limit_window_seconds),
+    )
+
     if runtime is None:
         engine = _load_engine()
         active_runtime: Any = engine.build_default_runtime()
@@ -334,15 +549,22 @@ def create_server(
 
     server = SupelaHttpServer(
         (host, port),
-        _make_handler(active_runtime, resolved_scopes),
+        _make_handler(
+            active_runtime,
+            resolved_scopes,
+            auth_token=resolved_token,
+            rate_limiter=limiter,
+        ),
         max_workers=max_workers,
     )
     server.runtime = active_runtime
+    server.auth_required = resolved_token is not None
+    server.rate_limiter = limiter
     return server
 
 
 def main() -> int:
-    host = os.environ.get("HOST", "0.0.0.0")
+    host = _bind_host()
     port = int(os.environ.get("PORT", "8080"))
     server = create_server(host=host, port=port)
     bound_port = server.server_address[1]
@@ -362,6 +584,8 @@ def main() -> int:
                 "status": "LISTENING",
                 "host": host,
                 "port": bound_port,
+                "auth_required": server.auth_required,
+                "tls": "terminated-at-proxy",
                 "instance_id": server.runtime.instance_id,
                 "doctrine": "0$ PMU",
             },

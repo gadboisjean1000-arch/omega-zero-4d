@@ -5,15 +5,17 @@ on:
     types: [published]
 
 permissions:
-  contents: write
-  id-token: write
+  contents: read
 
 jobs:
   sign-release-fulcio-rekor:
     name: Release SHA256SUMS + Sigstore Fulcio/OIDC + Rekor (Zenodo-ready)
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Install Cosign v3.1.4 (SHA-256 verified)
         run: |

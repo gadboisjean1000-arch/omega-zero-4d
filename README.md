@@ -41,7 +41,7 @@ flowchart LR
 | [`docs/constitution/INTEGRATION_GIT_COLA_SUPELA.md`](docs/constitution/INTEGRATION_GIT_COLA_SUPELA.md) & [`scripts/setup_git_cola_supela.ps1`](scripts/setup_git_cola_supela.ps1) | Intégration souveraine [`git-cola`](https://github.com/git-cola/git-cola) (DAG Git, staging par bloc, signature GPG/SSH, actions `guitool.*` 0 $ PMU) |
 | [`docs/constitution/INTEGRATION_AZURE_FUNCTIONS_SUPELA.md`](docs/constitution/INTEGRATION_AZURE_FUNCTIONS_SUPELA.md) & [`serverless_laws_handler.py`](src/omega_zero/serverless_laws_handler.py) | Adaptateur serverless lecture seule compatible [`microsoft/vscode-azurefunctions`](https://github.com/microsoft/vscode-azurefunctions) (Python v2, OIDC sans secret, 0 verrouillage cloud) |
 | [`CITATION.cff`](CITATION.cff) & [`reports/theses_orcid_0009/`](reports/theses_orcid_0009/deposit_manifest.json) | Citation normalisée CFF 1.2.0, BibTeX, ORCID Work v3.0 et 6 thèses autonomes signées Ed25519 |
-| [`SECURITY.md`](SECURITY.md) & [`LICENSE`](LICENSE) | Politique de divulgation coordonnée (RFC 9116 / SSDF), modèle de menaces & licence `Apache-2.0` |
+| [`SECURITY.md`](SECURITY.md) & [`LICENSE`](LICENSE) | Divulgation privée (GitHub Security Advisories), aucune certification, licence `Apache-2.0` |
 | [`docs/constitution/INDEX_CONSTITUTION.md`](docs/constitution/INDEX_CONSTITUTION.md) | Bijection intégrale anti-orphelins (Règle A12) |
 
 ---
