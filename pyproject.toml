@@ -19,8 +19,8 @@ keywords = [
 ]
 requires-python = ">=3.11"
 dependencies = [
-    "cryptography>=44.0.0",
-    "jsonschema>=4.23.0",
+    "cryptography>=44.0.0,<52",
+    "jsonschema>=4.23.0,<5",
 ]
 
 [project.urls]
@@ -31,11 +31,11 @@ CompanionMonolith = "https://github.com/gadboisjean1000-arch/Supela-K3-Omega"
 
 [project.optional-dependencies]
 dev = [
-    "hypothesis>=6.100.0",
-    "mypy>=1.11.0",
-    "pytest>=8.3.0",
-    "ruff>=0.8.0",
-    "sympy>=1.13.0",
+    "hypothesis>=6.100.0,<7",
+    "mypy>=1.11.0,<3",
+    "pytest>=8.3.0,<10",
+    "ruff>=0.8.0,<1",
+    "sympy>=1.13.0,<2",
 ]
 
 [project.scripts]

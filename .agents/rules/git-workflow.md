@@ -18,7 +18,7 @@ Tout ticket / issue gouverné par `VR Structura Supela` reçoit au moins l'un de
 - `VR-GOVERNANCE` — Règles CTO/CTA/TI, seuils d'escalade humaine, conformité VR-01..VR-20.
 
 ## 3. Engagements Organisationnels d'Escalade (CTO / CTA / TI)
-> **Note d'honnêteté :** les délais ci-dessous constituent des **engagements de gouvernance humaine** appliqués lors de la revue CTO/CTA/TI (non vérifiables automatiquement par un commit CI) ; le workflow [`.github/workflows/vr-governance-triage.yml`](../../.github/workflows/vr-governance-triage.yml) automatise uniquement le triage des labels et l'audit statique VR.
+> **Note d'honnêteté :** les délais du tableau sont un objectif de gouvernance (**en convergence vers** une prise en charge graduée), pas une astreinte démontrée. L'accusé de réception public d'une vulnérabilité est celui de [`SECURITY.md`](../../SECURITY.md) : sous 7 jours, mainteneur unique. Le workflow [`.github/workflows/vr-governance-triage.yml`](../../.github/workflows/vr-governance-triage.yml) automatise le triage des labels et l'audit statique VR, pas ces délais.
 
 | Sévérité | Délai cible de prise en charge | Responsable d'escalade |
 |---|---|---|
