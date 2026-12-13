@@ -11,6 +11,15 @@ Ce répertoire rassemble les artefacts normatifs, schémas JSON Draft 2020-12, m
 - [BACKUP.md](../../BACKUP.md) — Sauvegarde hebdomadaire par bundle Git, essai de restauration, copie sur l'infrastructure GitHub et non hors site.
 - [KEY_MANAGEMENT.md](../../KEY_MANAGEMENT.md) — Règles sur les clés : pas de clé privée versionnée, clés d'essai jetables, pas d'identité de production dans le dépôt.
 - [MATRICE_VAGUE2.md](../conformite/MATRICE_VAGUE2.md) — Matrice normative de la vague 2 (A.8.4, A.8.13, A.8.24, A.5.1). Statuts `Partiel`. Aucune certification.
+- `docs/smsi/README.md` — Dossier SMSI, projet non approuvé, aucune certification. Objectif seulement : en convergence vers ISO/IEC 27001:2022.
+- `docs/smsi/01_contexte_perimetre.md` — Contexte et périmètre du SMSI. Projet, non approuvé.
+- `docs/smsi/02_politique_securite.md` — Politique de sécurité, modèle non signé.
+- `docs/smsi/03_appreciation_risques.md` — Appréciation des risques, seuil non approuvé.
+- `docs/smsi/04_traitement_risques.md` — Traitement des risques, modèle non signé.
+- `docs/smsi/05_declaration_applicabilite.md` — Déclaration d'applicabilité : 0 Couvert, 55 Partiel, 10 Absent, 28 Exclu.
+- `docs/smsi/06_objectifs_mesure.md` — Objectifs et mesures, aucun objectif déclaré atteint.
+- `docs/smsi/07_audit_interne_revue_direction.md` — Modèles d'audit interne et de revue de direction, non signés.
+- `docs/smsi/08_amelioration_nonconformites.md` — Amélioration et non-conformités, modèle non signé.
 - [.gitattributes](../../.gitattributes) — Normalisation déterministe des fins de ligne (`LF` pour Rego/Python/Rust/Makefile, `CRLF` pour PowerShell).
 - [.editorconfig](../../.editorconfig) — Convention de formatage inter-IDE déterministe (`UTF-8`, `LF`, `tab` pour Rego/Makefile, compatible VSCodium/VS Code).
 - [FORMALISATION_MATHEMATIQUE_UNIFIEE.md](FORMALISATION_MATHEMATIQUE_UNIFIEE.md) — Monographie mathématique unifiée (`MAT-00..MAT-08`, treillis $G_0..G_4$, théorème d'agrégation `VR-Fractal-Ω`, `GENERIC n-D` $M \succeq 0$, simplexe exact `SGG_v2`, contraction `TZI`, `GRPO`).
