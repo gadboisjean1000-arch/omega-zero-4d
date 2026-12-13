@@ -32,6 +32,14 @@ Il n'y a pas d'astreinte.
 - `GET /healthz` reste anonyme et n'entre pas dans le quota. Il ne renvoie aucun secret.
 - Limite en mémoire, deux compartiments par adresse TCP (authentifié / non authentifié), défaut 60 requêtes / 60 s. `SUPELA_RATE_LIMIT=0` désactive la limite. `Retry-After` est le délai jusqu'à l'expiration de la requête la plus ancienne, arrondi à la seconde supérieure. Une table pleine évince l'entrée la moins récente. Derrière un proxy, l'adresse vue est celle du pair TCP. `X-Forwarded-For` n'est pas lu : il est falsifiable sans proxy de confiance. Le compteur n'est pas partagé entre processus. Un refus `401` ou `429` écrit une ligne JSON sur stderr (`event`, `peer`) sans jeton.
 
+## Règles
+
+- Un signalement de vulnérabilité exploitable ne doit pas passer par une issue publique. Il doit passer par GitHub Private Vulnerability Reporting.
+- Ce dépôt ne doit pas être présenté comme certifié ISO/IEC 27001, ITSG-33, FIPS ou tout autre référentiel. « En convergence vers » ne doit désigner qu'un objectif.
+- Une sauvegarde doit suivre [BACKUP.md](BACKUP.md). Elle ne doit pas être décrite comme une copie hors site.
+- Une clé privée doit suivre [KEY_MANAGEMENT.md](KEY_MANAGEMENT.md). Elle ne doit pas être versionnée.
+- La matrice [docs/conformite/MATRICE_VAGUE2.md](docs/conformite/MATRICE_VAGUE2.md) doit garder le statut `Partiel` tant qu'un écart résiduel est écrit sur la ligne.
+
 ## Ce que le dépôt vérifie
 
 Le pipeline CI exécute les tests, des empreintes SHA-256 des binaires `opa` et `cosign`, CodeQL (Python, Rust) et des audits `pip-audit` / `cargo audit`. L'étape d'audit est en `continue-on-error` : un avis futur reste dans le journal et ne fait pas échouer le workflow à lui seul.

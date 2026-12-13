@@ -60,7 +60,7 @@
     "depots_github_forks": 11,
     "discussions_ia_google_docs": 54,
     "plateformes_ia_navigateurs": 9,
-    "fichiers_omega_zero_4d": 229,
+    "fichiers_omega_zero_4d": 234,
     "notebooks_colab": 4,
     "documents_drive_indexes": 494,
     "disques_locaux_suivis": 2,
@@ -1101,9 +1101,19 @@
         "taille_octets": 120
       },
       {
+        "chemin": ".github/CODEOWNERS",
+        "categorie": ".github",
+        "taille_octets": 186
+      },
+      {
         "chemin": ".github/dependabot.yml",
         "categorie": ".github",
         "taille_octets": 300
+      },
+      {
+        "chemin": ".github/workflows/backup.yml",
+        "categorie": ".github",
+        "taille_octets": 1794
       },
       {
         "chemin": ".github/workflows/codeql.yml",
@@ -1136,6 +1146,11 @@
         "taille_octets": 223
       },
       {
+        "chemin": "BACKUP.md",
+        "categorie": "root",
+        "taille_octets": 1646
+      },
+      {
         "chemin": "CITATION.cff",
         "categorie": "root",
         "taille_octets": 1750
@@ -1149,6 +1164,11 @@
         "chemin": "GEMINI.md",
         "categorie": "root",
         "taille_octets": 5600
+      },
+      {
+        "chemin": "KEY_MANAGEMENT.md",
+        "categorie": "root",
+        "taille_octets": 1703
       },
       {
         "chemin": "LICENSE",
@@ -1173,12 +1193,17 @@
       {
         "chemin": "SECURITY.md",
         "categorie": "root",
-        "taille_octets": 2992
+        "taille_octets": 3719
       },
       {
         "chemin": "docs/VERIFICATION_REPORT.md",
         "categorie": "docs",
         "taille_octets": 38470
+      },
+      {
+        "chemin": "docs/conformite/MATRICE_VAGUE2.md",
+        "categorie": "docs",
+        "taille_octets": 2684
       },
       {
         "chemin": "docs/constitution/BANC_MULTI_MOTEURS_SUPELA.md",
@@ -1203,7 +1228,7 @@
       {
         "chemin": "docs/constitution/ENCYCLOPEDIE_DICTIONNAIRE.html",
         "categorie": "docs",
-        "taille_octets": 323228
+        "taille_octets": 323638
       },
       {
         "chemin": "docs/constitution/ENCYCLOPEDIE_DICTIONNAIRE.md",
@@ -1223,7 +1248,7 @@
       {
         "chemin": "docs/constitution/INDEX_CONSTITUTION.md",
         "categorie": "docs",
-        "taille_octets": 34878
+        "taille_octets": 35717
       },
       {
         "chemin": "docs/constitution/INTEGRATION_AZURE_FUNCTIONS_SUPELA.md",
@@ -1483,7 +1508,7 @@
       {
         "chemin": "docs/constitution/supela-dictionnaire-encyclopedie-1.json",
         "categorie": "docs",
-        "taille_octets": 178463
+        "taille_octets": 179063
       },
       {
         "chemin": "omega.ps1",

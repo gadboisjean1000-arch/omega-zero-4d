@@ -1,0 +1,54 @@
+name: backup
+
+on:
+  pull_request:
+  schedule:
+    # Copie hebdomadaire, lundi 08:00 UTC (après les vérifications de 06:00 et 07:00).
+    - cron: "0 8 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mirror-bundle-and-restore:
+    name: Miroir git, bundle, empreinte et essai de restauration
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Cloner le miroir de toutes les références
+        env:
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          git clone --mirror "https://github.com/${REPO}.git" repo.git
+
+      - name: Créer le bundle et son empreinte SHA-256
+        run: |
+          set -euo pipefail
+          git -C repo.git bundle create "${GITHUB_WORKSPACE}/omega-zero-4d.bundle" --all
+          cd "${GITHUB_WORKSPACE}"
+          sha256sum omega-zero-4d.bundle | tee omega-zero-4d.bundle.sha256
+          sha256sum -c omega-zero-4d.bundle.sha256
+
+      - name: Essai de restauration depuis le bundle
+        run: |
+          set -euo pipefail
+          cd "${GITHUB_WORKSPACE}"
+          git -C repo.git bundle verify "${GITHUB_WORKSPACE}/omega-zero-4d.bundle"
+          git clone omega-zero-4d.bundle restore
+          origin_head="$(git -C repo.git rev-parse HEAD)"
+          restore_head="$(git -C restore rev-parse HEAD)"
+          echo "origin ${origin_head}"
+          echo "restore ${restore_head}"
+          test -n "${origin_head}"
+          test "${origin_head}" = "${restore_head}"
+
+      - name: Publier le bundle et l'empreinte
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: git-bundle
+          retention-days: 90
+          path: |
+            omega-zero-4d.bundle
+            omega-zero-4d.bundle.sha256
