@@ -1,9 +1,13 @@
 # syntax=docker/dockerfile:1
 FROM python:3.12-slim
 
+# HOST explicite : sans cette variable le processus n'écoute que 127.0.0.1.
+# Le proxy Cloud Run termine le TLS et joint le conteneur sur 0.0.0.0.
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    SUPELA_MODE=PRODUCTION_DETERMINISTIC
+    SUPELA_MODE=PRODUCTION_DETERMINISTIC \
+    HOST=0.0.0.0 \
+    PORT=8080
 
 WORKDIR /app
 
