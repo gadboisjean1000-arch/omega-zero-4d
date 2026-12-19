@@ -8,6 +8,18 @@ Ce répertoire rassemble les artefacts normatifs, schémas JSON Draft 2020-12, m
 - [NOTICE](../../NOTICE) — Notice légale d'attribution souveraine (Jean-François Gadbois · ORCID `0009-0001-5361-6795` · Supela K Omega).
 - [CITATION.cff](../../CITATION.cff) — Métadonnées de citation académique normalisées (CFF v1.2.0 / BibTeX / ORCID / Zenodo).
 - [SECURITY.md](../../SECURITY.md) — Divulgation privée via GitHub Security Advisories, accusé de réception sous 7 jours, aucune certification. Objectif seulement : en convergence vers ISO/IEC 27001 et ITSG-33.
+- [BACKUP.md](../../BACKUP.md) — Sauvegarde hebdomadaire par bundle Git, essai de restauration, copie sur l'infrastructure GitHub et non hors site.
+- [KEY_MANAGEMENT.md](../../KEY_MANAGEMENT.md) — Règles sur les clés : pas de clé privée versionnée, clés d'essai jetables, pas d'identité de production dans le dépôt.
+- [MATRICE_VAGUE2.md](../conformite/MATRICE_VAGUE2.md) — Matrice normative de la vague 2 (A.8.4, A.8.13, A.8.24, A.5.1). Statuts `Partiel`. Aucune certification.
+- `docs/smsi/README.md` — Dossier SMSI, projet non approuvé, aucune certification. Objectif seulement : en convergence vers ISO/IEC 27001:2022.
+- `docs/smsi/01_contexte_perimetre.md` — Contexte et périmètre du SMSI. Projet, non approuvé.
+- `docs/smsi/02_politique_securite.md` — Politique de sécurité, modèle non signé.
+- `docs/smsi/03_appreciation_risques.md` — Appréciation des risques, seuil non approuvé.
+- `docs/smsi/04_traitement_risques.md` — Traitement des risques, modèle non signé.
+- `docs/smsi/05_declaration_applicabilite.md` — Déclaration d'applicabilité : 0 Couvert, 55 Partiel, 10 Absent, 28 Exclu.
+- `docs/smsi/06_objectifs_mesure.md` — Objectifs et mesures, aucun objectif déclaré atteint.
+- `docs/smsi/07_audit_interne_revue_direction.md` — Modèles d'audit interne et de revue de direction, non signés.
+- `docs/smsi/08_amelioration_nonconformites.md` — Amélioration et non-conformités, modèle non signé.
 - [.gitattributes](../../.gitattributes) — Normalisation déterministe des fins de ligne (`LF` pour Rego/Python/Rust/Makefile, `CRLF` pour PowerShell).
 - [.editorconfig](../../.editorconfig) — Convention de formatage inter-IDE déterministe (`UTF-8`, `LF`, `tab` pour Rego/Makefile, compatible VSCodium/VS Code).
 - [FORMALISATION_MATHEMATIQUE_UNIFIEE.md](FORMALISATION_MATHEMATIQUE_UNIFIEE.md) — Monographie mathématique unifiée (`MAT-00..MAT-08`, treillis $G_0..G_4$, théorème d'agrégation `VR-Fractal-Ω`, `GENERIC n-D` $M \succeq 0$, simplexe exact `SGG_v2`, contraction `TZI`, `GRPO`).
@@ -124,7 +136,9 @@ Ce répertoire rassemble les artefacts normatifs, schémas JSON Draft 2020-12, m
 - `.github/workflows/release-provenance-zenodo.yml` — Workflow de provenance sur GitHub Release (`release: published`) générant `SHA256SUMS.txt`, signant en mode keyless via Sigstore Fulcio/OIDC + Rekor et joignant le bundle vérifiable à la Release (complémentaire à l'archivage DOI Zenodo).
 - `.github/workflows/vr-governance-triage.yml` — Audit continu `VR-01..VR-20` et triage automatique des issues `VR-BUG..VR-GOVERNANCE`.
 - `.github/workflows/codeql.yml` — CodeQL Python et Rust, plus audit `pip-audit` / `cargo audit` (l'étape d'audit est en continue-on-error).
+- `.github/workflows/backup.yml` — Miroir Git, bundle, empreinte SHA-256 et essai de restauration (`pull_request`, lundi 08:00 UTC et `workflow_dispatch`). Artefact 90 jours sur GitHub.
 - `.github/dependabot.yml` — Mises à jour hebdomadaires Dependabot pour github-actions, pip et cargo.
+- `.github/CODEOWNERS` — Propriétaire de revue par défaut `@gadboisjean1000-arch`. L'application dépend de la protection de branche, hors de ce dépôt.
 
 ## 6. Règles, Environnement Cloud, Configuration MCP & Skills (`.agents/`)
 - `.agents/environment.json` — Provisionnement cloud idempotent et non-interactif (`.venv`, `.[dev]`, `opa` v1.22.4 & `cosign` v3.1.4 vérifiés SHA-256).
