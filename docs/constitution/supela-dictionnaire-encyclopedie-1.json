@@ -1108,7 +1108,7 @@
       {
         "chemin": ".github/dependabot.yml",
         "categorie": ".github",
-        "taille_octets": 300
+        "taille_octets": 387
       },
       {
         "chemin": ".github/workflows/backup.yml",
